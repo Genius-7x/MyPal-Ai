@@ -65,7 +65,6 @@
       right: 0;
     }
 
-    /* Menu header inside slide menu */
     .slide-menu .menu-header {
       font-weight: bold;
       font-size: 1.1rem;
@@ -74,7 +73,6 @@
       cursor: default;
     }
 
-    /* Menu button (fixed top-right) */
     .menu-btn {
       background: none;
       border: none;
@@ -151,7 +149,6 @@
       animation: fadeInUp 2s ease-in-out;
     }
 
-    /* ===== Animations ===== */
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
@@ -191,8 +188,9 @@
 
   <section class="hero">
     <h2>Create Your Personalized AI Companion</h2>
-    <p>MyPal AI lets you build your own virtual assistant that thinks, speaks, and adapts to you. All offline and privacy-focused.</p>
+    <p>MyPal AI lets you build your own virtual assistant that thinks, speaks, and adapts to you — online and privacy-focused.</p>
     <a class="btn" href="create.html">Get Started</a>
+    <button class="btn" id="installBtn" style="display:none;">⬇ Download App</button>
   </section>
 
   <section class="features">
@@ -205,8 +203,8 @@
       <p>Speak and listen with voice-based conversation support.</p>
     </div>
     <div class="feature-box">
-      <h3>Offline Memory</h3>
-      <p>All preferences and memory are saved locally — no internet needed.</p>
+      <h3>Smart Memory</h3>
+      <p>Your AI remembers preferences and adapts to your style securely.</p>
     </div>
     <div class="feature-box">
       <h3>Safe & Ethical</h3>
@@ -221,6 +219,26 @@
         .then(() => console.log("Service Worker registered"))
         .catch(err => console.error("Service Worker failed:", err));
     }
+  </script>
+
+  <!-- ✅ Install App Prompt -->
+  <script>
+    let deferredPrompt;
+    const installBtn = document.getElementById("installBtn");
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = "inline-block";
+
+      installBtn.addEventListener("click", () => {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(() => {
+          deferredPrompt = null;
+          installBtn.style.display = "none";
+        });
+      });
+    });
   </script>
 
   <!-- ✅ Firebase Initialization -->
@@ -250,13 +268,11 @@
     function updateMenu(user) {
       slideMenu.innerHTML = "";
 
-      // Menu header with ☰ Menu
       const menuHeader = document.createElement("div");
       menuHeader.className = "menu-header";
       menuHeader.textContent = " Menu";
       slideMenu.appendChild(menuHeader);
 
-      // Common links
       const links = [
         { name: "Home", href: "index.html" },
         { name: "Create", href: "create.html" },
@@ -312,7 +328,6 @@
       }
     }
 
-    // Toggle menu open/close
     menuBtn.onclick = () => {
       slideMenu.classList.toggle("menu-open");
       updateMenu(auth.currentUser);
@@ -326,4 +341,3 @@
   </footer>
 </body>
 </html>
-<!-- redeploy test -->
