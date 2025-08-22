@@ -15,9 +15,9 @@
       "type": "image/webp"
     },
     {
-      "src": "assets/images/download.jpeg",
+      "src": "assets/images/icon2.webp",
       "sizes": "512x512",
-      "type": "image/jpeg"
+      "type": "image/webp"
     }
   ]
 }
