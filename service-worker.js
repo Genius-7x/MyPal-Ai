@@ -5,6 +5,7 @@ const urlsToCache = [
   '/create.html',
   '/results.html',
   '/settings.html',
+  '/about.html',  
   '/offline.html',
   '/manifest.json',
   '/assets/css/styles.css',
