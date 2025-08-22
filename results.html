@@ -1,0 +1,260 @@
+<!-- results.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your AI | MyPal AI</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <meta name="theme-color" content="#00ffc3" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0d0d0d;
+      color: #f2f2f2;
+    }
+
+    header {
+      background: linear-gradient(to right, #0f0f0f, #1a1a1a);
+      padding: 4rem 2rem 2rem 2rem;
+      text-align: center;
+      position: relative;
+      animation: fadeInDown 1s ease-in-out;
+    }
+
+    header h1 { font-size: 2.5rem; margin: 0; color: #ffffff; }
+    header p { margin-top: 0.5rem; color: #00ffc3; }
+
+    main, .ai-output {
+      max-width: 600px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: #1a1a1a;
+      border-radius: 12px;
+      box-shadow: 0 0 10px #00ffc3;
+      animation: fadeIn 2s ease-in;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+      background: #efebeb;
+      color: #100f0f;
+    }
+
+    .btn {
+      margin-top: 2rem;
+      padding: 0.6rem 1.2rem;
+      background: #00ffc3;
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 0.95rem;
+      transition: background 0.3s ease;
+      display: inline-block;
+    }
+
+    .btn:hover { background: #00ccaa; }
+
+    footer {
+      background: #0f0f0f;
+      text-align: center;
+      padding: 1rem;
+      color: #00ffc3;
+      font-size: 0.9rem;
+      animation: fadeInUp 2s ease-in-out;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ===== Slide-in Right Menu ===== */
+    .slide-menu {
+      position: fixed;
+      top: 0;
+      right: -220px;
+      width: 220px;
+      height: 100%;
+      background-color: #1a1a1a;
+      padding-top: 4rem;
+      box-shadow: -2px 0 12px rgba(0,0,0,0.5);
+      transition: right 0.3s ease;
+      z-index: 1000;
+    }
+
+    .slide-menu a {
+      display: block;
+      padding: 12px 20px;
+      text-decoration: none;
+      color: #00ffc3;
+      font-weight: 500;
+      border-bottom: 1px solid #333;
+      transition: background 0.2s;
+    }
+
+    .slide-menu a:hover { background-color: #333; }
+
+    .menu-open { right: 0; }
+
+    .slide-menu .menu-header {
+      font-weight: bold;
+      font-size: 1.1rem;
+      padding: 12px 20px;
+      border-bottom: 1px solid #333;
+      cursor: default;
+    }
+
+    /* Hamburger Menu Button */
+    .menu-btn {
+      background: none;
+      border: none;
+      color: #00ffc3;
+      font-size: 1.8rem;
+      cursor: pointer;
+      position: fixed;
+      top: 25px;
+      right: 20px;
+      z-index: 1100;
+    }
+
+    /* Mobile Chat Bar */
+    @media (max-width: 768px) {
+      .input-box {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        margin-top: 1rem;
+      }
+
+      #mic-btn,
+      #userInput,
+      #sendBtn {
+        margin-top: 0;
+        border-radius: 6px;
+        height: 45px;
+      }
+
+      #mic-btn { padding: 0 0.8rem; font-size: 0.9rem; flex-shrink: 0; }
+      #userInput { flex: 1; padding: 0 0.8rem; font-size: 1rem; }
+      #sendBtn { padding: 0 1rem; flex-shrink: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hamburger Menu Button -->
+  <button class="menu-btn" id="menuBtn">☰</button>
+
+  <!-- Slide-in Menu -->
+  <div class="slide-menu" id="slideMenu"></div>
+
+  <header class="main-header">
+    <h1>Your <span class="highlight">MyPal AI</span></h1>
+    <p id="welcome-text">Say hello to your new AI companion!</p>
+  </header>
+
+  <section class="ai-output">
+    <div id="aiResponse" class="response-box">
+      <p><em>Loading your AI...</em></p>
+    </div>
+
+    <div class="input-box">
+      <button id="mic-btn" class="btn" onclick="startListening(handleVoiceCommand)">🎤</button>
+      <input type="text" id="userInput" placeholder="Say or type something..." />
+      <button id="sendBtn" class="btn">Send</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 MyPal AI. All rights reserved.</p>
+  </footer>
+
+  <!-- Firebase + Auth + Slide Menu -->
+  <script type="module">
+    import { auth, login, signup, logout } from "./assets/js/auth.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+    const menuBtn = document.getElementById("menuBtn");
+    const slideMenu = document.getElementById("slideMenu");
+
+    function updateMenu(user) {
+      slideMenu.innerHTML = "";
+      const menuHeader = document.createElement("div");
+      menuHeader.className = "menu-header";
+      menuHeader.textContent = " Menu";
+      slideMenu.appendChild(menuHeader);
+
+      const links = [
+        { name: "Home", href: "index.html" },
+        { name: "Create", href: "create.html" },
+        { name: "Your AI", href: "results.html" },
+        { name: "Settings", href: "settings.html" },
+        { name: "About", href: "about.html" }
+      ];
+      links.forEach(link => {
+        const a = document.createElement("a");
+        a.href = link.href;
+        a.textContent = link.name;
+        slideMenu.appendChild(a);
+      });
+
+      if (user) {
+        const dashboard = document.createElement("a");
+        dashboard.href = "dashboard.html";
+        dashboard.textContent = "Dashboard";
+        slideMenu.appendChild(dashboard);
+
+        const signOut = document.createElement("a");
+        signOut.href = "#";
+        signOut.textContent = "Sign Out";
+        signOut.onclick = async () => {
+          await logout();
+          alert("Logged out");
+          slideMenu.classList.remove("menu-open");
+        };
+        slideMenu.appendChild(signOut);
+      } else {
+        const loginLink = document.createElement("a");
+        loginLink.href = "#";
+        loginLink.textContent = "Sign In";
+        loginLink.onclick = async () => {
+          const email = prompt("Enter email:");
+          const password = prompt("Enter password:");
+          try { await login(email, password); alert("Logged in!"); slideMenu.classList.remove("menu-open"); }
+          catch(err) { alert(err.message); }
+        };
+        slideMenu.appendChild(loginLink);
+
+        const signupLink = document.createElement("a");
+        signupLink.href = "#";
+        signupLink.textContent = "Sign Up";
+        signupLink.onclick = async () => {
+          const email = prompt("Enter email:");
+          const password = prompt("Enter password:");
+          try { await signup(email, password); alert("Signed up!"); slideMenu.classList.remove("menu-open"); }
+          catch(err) { alert(err.message); }
+        };
+        slideMenu.appendChild(signupLink);
+      }
+    }
+
+    menuBtn.onclick = () => {
+      slideMenu.classList.toggle("menu-open");
+      updateMenu(auth.currentUser);
+    };
+
+    onAuthStateChanged(auth, (user) => { updateMenu(user); });
+  </script>
+
+  <!-- Main AI logic and mic support -->
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

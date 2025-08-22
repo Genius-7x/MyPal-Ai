@@ -1,0 +1,272 @@
+<!-- settings.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings | MyPal AI</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0d0d0d;
+      color: #f2f2f2;
+    }
+
+    header {
+      background: linear-gradient(to right, #0f0f0f, #1a1a1a);
+      padding: 4rem 2rem 2rem 2rem;
+      text-align: center;
+      position: relative;
+      animation: fadeInDown 1s ease-in-out;
+    }
+
+    header h1 { font-size: 2rem; margin: 0; color: #ffffff; }
+    main, .form-section {
+      max-width: 600px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: #1a1a1a;
+      border-radius: 12px;
+      box-shadow: 0 0 10px #00ffc3;
+      animation: fadeIn 2s ease-in;
+    }
+
+    label {
+      display: block;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+      color: #00ffc3;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+      background: #efebeb;
+      color: #100f0f;
+    }
+
+    .btn {
+      margin-top: 2rem;
+      padding: 0.6rem 1.2rem;
+      background: #00ffc3;
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 0.95rem;
+      transition: background 0.3s ease;
+      display: inline-block;
+    }
+
+    .btn:hover { background: #00ccaa; }
+
+    .preview-box {
+      margin-top: 2rem;
+      padding: 1rem;
+      background: #0f0f0f;
+      border-radius: 8px;
+      color: #00ffc3;
+    }
+
+    footer {
+      background: #0f0f0f;
+      text-align: center;
+      padding: 1rem;
+      color: #00ffc3;
+      font-size: 0.9rem;
+      animation: fadeInUp 2s ease-in-out;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ===== Slide-in Right Menu ===== */
+    .slide-menu {
+      position: fixed;
+      top: 0;
+      right: -220px;
+      width: 220px;
+      height: 100%;
+      background-color: #1a1a1a;
+      padding-top: 4rem;
+      box-shadow: -2px 0 12px rgba(0,0,0,0.5);
+      transition: right 0.3s ease;
+      z-index: 1000;
+    }
+
+    .slide-menu a {
+      display: block;
+      padding: 12px 20px;
+      text-decoration: none;
+      color: #00ffc3;
+      font-weight: 500;
+      border-bottom: 1px solid #333;
+      transition: background 0.2s;
+    }
+
+    .slide-menu a:hover { background-color: #333; }
+
+    .slide-menu .menu-header {
+      font-weight: bold;
+      font-size: 1.1rem;
+      padding: 12px 20px;
+      border-bottom: 1px solid #333;
+      cursor: default;
+    }
+
+    .menu-open { right: 0; }
+
+    /* Hamburger Menu Button */
+    .menu-btn {
+      background: none;
+      border: none;
+      color: #00ffc3;
+      font-size: 1.8rem;
+      cursor: pointer;
+      position: fixed;
+      top: 25px;
+      right: 20px;
+      z-index: 1100;
+    }
+  </style>
+</head>
+<body>
+  <!-- Hamburger Menu Button -->
+  <button class="menu-btn" id="menuBtn">☰</button>
+
+  <!-- Slide-in Menu -->
+  <div class="slide-menu" id="slideMenu"></div>
+
+  <header>
+    <h1>MyPal AI Settings</h1>
+  </header>
+
+  <section class="form-section">
+    <form id="settingsForm">
+      <div class="form-group">
+        <label for="aiNameInput">AI Name:</label>
+        <input type="text" id="aiNameInput" name="aiName" placeholder="e.g. Nova" required />
+      </div>
+
+      <div class="form-group">
+        <label for="voice">Voice Type:</label>
+        <select id="voice" name="voice" required>
+          <option value="default">Default</option>
+          <option value="Google UK English Female">Female</option>
+          <option value="Google UK English Male">Male</option>
+          <option value="Google US English">Robotic</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="personality">Personality Style:</label>
+        <select id="personality" name="personality" required>
+          <option value="confident">Confident</option>
+          <option value="calm">Calm</option>
+          <option value="playful">Playful</option>
+          <option value="empathetic">Empathetic</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn">Save Settings</button>
+      <button type="button" class="btn" id="resetBtn">Reset to Default</button>
+    </form>
+
+    <div class="preview-box">
+      <h3>Preview:</h3>
+      <p id="previewMessage">Hello! I'm your new AI companion 💬</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 MyPal AI. All rights reserved.</p>
+  </footer>
+
+  <!-- Firebase + Auth + Slide Menu -->
+  <script type="module">
+    import { auth, login, signup, logout } from "./assets/js/auth.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+    const menuBtn = document.getElementById("menuBtn");
+    const slideMenu = document.getElementById("slideMenu");
+
+    function updateMenu(user) {
+      slideMenu.innerHTML = "";
+      const menuHeader = document.createElement("div");
+      menuHeader.className = "menu-header";
+      menuHeader.textContent = " Menu";
+      slideMenu.appendChild(menuHeader);
+
+      const links = [
+        { name: "Home", href: "index.html" },
+        { name: "Create", href: "create.html" },
+        { name: "Your AI", href: "results.html" },
+        { name: "Settings", href: "settings.html" },
+        { name: "About", href: "about.html" }
+      ];
+      links.forEach(link => {
+        const a = document.createElement("a");
+        a.href = link.href;
+        a.textContent = link.name;
+        slideMenu.appendChild(a);
+      });
+
+      if (user) {
+        const dashboard = document.createElement("a");
+        dashboard.href = "dashboard.html";
+        dashboard.textContent = "Dashboard";
+        slideMenu.appendChild(dashboard);
+
+        const signOut = document.createElement("a");
+        signOut.href = "#";
+        signOut.textContent = "Sign Out";
+        signOut.onclick = async () => {
+          await logout();
+          alert("Logged out");
+          slideMenu.classList.remove("menu-open");
+        };
+        slideMenu.appendChild(signOut);
+      } else {
+        const loginLink = document.createElement("a");
+        loginLink.href = "#";
+        loginLink.textContent = "Sign In";
+        loginLink.onclick = async () => {
+          const email = prompt("Enter email:");
+          const password = prompt("Enter password:");
+          try { await login(email, password); alert("Logged in!"); slideMenu.classList.remove("menu-open"); }
+          catch(err) { alert(err.message); }
+        };
+        slideMenu.appendChild(loginLink);
+
+        const signupLink = document.createElement("a");
+        signupLink.href = "#";
+        signupLink.textContent = "Sign Up";
+        signupLink.onclick = async () => {
+          const email = prompt("Enter email:");
+          const password = prompt("Enter password:");
+          try { await signup(email, password); alert("Signed up!"); slideMenu.classList.remove("menu-open"); }
+          catch(err) { alert(err.message); }
+        };
+        slideMenu.appendChild(signupLink);
+      }
+    }
+
+    menuBtn.onclick = () => {
+      slideMenu.classList.toggle("menu-open");
+      updateMenu(auth.currentUser);
+    };
+
+    onAuthStateChanged(auth, (user) => { updateMenu(user); });
+  </script>
+
+  <script src="assets/js/settings.js"></script>
+  <script type="module" src="assets/js/firebase.js"></script>
+</body>
+</html>

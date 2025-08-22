@@ -1,0 +1,194 @@
+<!-- about.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | MyPal AI</title>
+  
+  <!-- Force fresh load to prevent caching -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css?v=1.0" />
+
+  <meta name="theme-color" content="#00ffc3" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0d0d0d;
+      color: #f2f2f2;
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(to right, #0f0f0f, #1a1a1a);
+      padding: 4rem 2rem 2rem;
+      text-align: center;
+      animation: fadeInDown 1s ease-in-out;
+    }
+    header h1 { font-size: 2.5rem; margin: 0; color: #fff; }
+
+    /* Slide-in Right Menu */
+    .slide-menu {
+      position: fixed;
+      top: 0; right: -220px;
+      width: 220px; height: 100%;
+      background-color: #1a1a1a;
+      padding-top: 4rem;
+      box-shadow: -2px 0 12px rgba(0,0,0,0.5);
+      transition: right 0.3s ease;
+      z-index: 1000;
+    }
+    .slide-menu a {
+      display: block; padding: 12px 20px;
+      text-decoration: none; color: #00ffc3;
+      font-weight: 500; border-bottom: 1px solid #333;
+    }
+    .slide-menu a:hover { background-color: #333; }
+    .menu-open { right: 0; }
+    .slide-menu .menu-header {
+      font-weight: bold; font-size: 1.1rem;
+      padding: 12px 20px; border-bottom: 1px solid #333;
+      cursor: default;
+    }
+    .menu-btn {
+      background: none; border: none; color: #00ffc3;
+      font-size: 1.8rem; cursor: pointer;
+      position: fixed; top: 25px; right: 20px; z-index: 1100;
+    }
+    main { padding: 2rem; animation: fadeIn 1.5s ease-in; }
+    .about-section h2 { margin-top: 2rem; color: #00ffc3; animation: fadeInUp 1s ease-in-out; }
+    .about-section p, .about-section ul { margin: 1rem 0; animation: fadeIn 2s ease; }
+    ul li { margin-left: 1.5rem; list-style-type: disc; }
+    footer { background: #0f0f0f; text-align: center; padding: 1rem; font-size: 0.9rem; color: #00ffc3; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 768px) { header h1 { font-size: 2rem; } }
+    @media (max-width: 480px) { header h1 { font-size: 1.6rem; } }
+  </style>
+</head>
+<body>
+
+  <!-- Hamburger Menu Button -->
+  <button class="menu-btn" id="menuBtn">☰</button>
+
+  <!-- Slide-in Menu -->
+  <div class="slide-menu" id="slideMenu"></div>
+
+  <header>
+    <h1>About MyPal AI</h1>
+  </header>
+
+  <main>
+    <section class="about-section">
+      <h2>What is MyPal AI?</h2>
+      <p>MyPal AI is your personalized digital companion. Whether you're looking for motivation, emotional support, or a daily chat buddy, MyPal AI adapts to your mood and personality preferences.</p>
+
+      <h2>Key Features</h2>
+      <ul>
+        <li>Fully customizable personality and tone</li>
+        <li>Offline functionality with local memory</li>
+        <li>Built-in restrictions for safety and ethics</li>
+        <li>Voice-based interaction (text-to-speech)</li>
+        <li>Modular design for future upgrades</li>
+      </ul>
+
+      <h2>How It Works</h2>
+      <p>Users complete a personality test and set preferences to create their own AI companion. All settings and conversations are saved locally to ensure privacy and offline support.</p>
+
+      <h2>Future Plans</h2>
+      <p>We're building toward advanced features like AI learning, cloud memory, plugin systems, and full API integration. Stay tuned!</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 MyPal AI. All rights reserved.</p>
+  </footer>
+
+  <!-- Slide Menu Handling -->
+  <script type="module">
+    import { auth, login, signup, logout } from './assets/js/auth.js';
+    import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
+
+    const menuBtn = document.getElementById("menuBtn");
+    const slideMenu = document.getElementById("slideMenu");
+
+    function updateMenu(user) {
+      slideMenu.innerHTML = "";
+
+      const menuHeader = document.createElement("div");
+      menuHeader.className = "menu-header";
+      menuHeader.textContent = " Menu";
+      slideMenu.appendChild(menuHeader);
+
+      const links = [
+        { name: "Home", href: "index.html" },
+        { name: "Create", href: "create.html" },
+        { name: "Your AI", href: "results.html" },
+        { name: "Settings", href: "settings.html" },
+        { name: "About", href: "about.html" }
+      ];
+
+      links.forEach(link => {
+        const a = document.createElement("a");
+        a.href = link.href;
+        a.textContent = link.name;
+        slideMenu.appendChild(a);
+      });
+
+      if(user) {
+        const dashboard = document.createElement("a");
+        dashboard.href = "dashboard.html";
+        dashboard.textContent = "Dashboard";
+        slideMenu.appendChild(dashboard);
+
+        const signOut = document.createElement("a");
+        signOut.href = "#";
+        signOut.textContent = "Sign Out";
+        signOut.onclick = async () => {
+          await logout();
+          alert("Logged out");
+          slideMenu.classList.remove("menu-open");
+        };
+        slideMenu.appendChild(signOut);
+      } else {
+        const loginLink = document.createElement("a");
+        loginLink.href = "#";
+        loginLink.textContent = "Sign In";
+        loginLink.onclick = async () => {
+          const email = prompt("Enter email:");
+          const password = prompt("Enter password:");
+          try { await login(email, password); alert("Logged in!"); slideMenu.classList.remove("menu-open"); }
+          catch(err) { alert(err.message); }
+        };
+        slideMenu.appendChild(loginLink);
+
+        const signupLink = document.createElement("a");
+        signupLink.href = "#";
+        signupLink.textContent = "Sign Up";
+        signupLink.onclick = async () => {
+          const email = prompt("Enter email:");
+          const password = prompt("Enter password:");
+          try { await signup(email, password); alert("Signed up!"); slideMenu.classList.remove("menu-open"); }
+          catch(err) { alert(err.message); }
+        };
+        slideMenu.appendChild(signupLink);
+      }
+    }
+
+    menuBtn.onclick = () => {
+      slideMenu.classList.toggle("menu-open");
+      updateMenu(auth.currentUser);
+    };
+
+    onAuthStateChanged(auth, user => updateMenu(user));
+  </script>
+</body>
+</html>

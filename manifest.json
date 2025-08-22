@@ -1,0 +1,22 @@
+{
+  "name": "MyPal AI",
+  "short_name": "MyPal",
+  "description": "Your personalized offline AI companion.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#0d0d0d",
+  "theme_color": "#00ffc3",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "assets/images/icon 1.webp",
+      "sizes": "192x192",
+      "type": "image/webp"
+    },
+    {
+      "src": "assets/images/icon 2.webp",
+      "sizes": "512x512",
+      "type": "image/webp"
+    }
+  ]
+}

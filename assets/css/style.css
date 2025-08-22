@@ -1,0 +1,98 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #0d0d0d;
+  color: #f2f2f2;
+  line-height: 1.6;
+}
+
+.main-header {
+  text-align: center;
+  padding: 2rem;
+  background: linear-gradient(to right, #0f0f0f, #1a1a1a);
+}
+
+.highlight {
+  color: #00ffc3;
+}
+
+nav a {
+  margin: 0 1rem;
+  text-decoration: none;
+  color: #00ffc3;
+}
+
+.hero {
+  text-align: center;
+  padding: 3rem;
+  background: #1a1a1a;
+}
+
+.btn {
+  padding: 1rem 2rem;
+  background: #00ffc3;
+  color: #000;
+  border: none;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background: #00ccaa;
+}
+
+.features {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  padding: 2rem;
+}
+
+.feature-box {
+  background: #141414;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin: 1rem;
+  flex: 1 1 250px;
+  max-width: 300px;
+  box-shadow: 0 0 10px #00ffc3;
+}
+
+footer {
+  text-align: center;
+  padding: 1rem;
+  background: #0f0f0f;
+}
+
+
+.ai-output {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 1rem;
+  background: #1a1a1a;
+  border-radius: 12px;
+  box-shadow: 0 0 10px #00ffc3;
+}
+
+.response-box {
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 1rem;
+  background: #121212;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+}
+
+.input-box {
+  display: flex;
+  gap: 1rem;
+}
+
+.input-box input {
+  flex: 1;
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: none;
+  font-size: 1rem;
+}
