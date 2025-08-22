@@ -6,185 +6,205 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MyPal AI | Home</title>
 
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <!-- PWA -->
+  <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#00ffc3" />
   <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <!-- Optional (iOS uses these, and prefers PNG) -->
+  <!-- <link rel="apple-touch-icon" href="/assets/images/icon-192.png"> -->
 
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: #0d0d0d;
-      color: #f2f2f2;
-    }
+  <link rel="stylesheet" href="assets/css/style.css" />
 
-    header {
-      background: linear-gradient(to right, #0f0f0f, #1a1a1a);
-      padding: 4rem 2rem 2rem 2rem;
-      text-align: center;
-      position: relative;
-      animation: fadeInDown 1s ease-in-out;
-    }
+<style>
+  /* ===== Base Styles ===== */
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0d0d0d;
+    color: #f2f2f2;
+  }
 
-    header h1 {
-      font-size: 2.5rem;
-      margin: 0;
-      color: #ffffff;
-    }
+  /* ===== Header ===== */
+  header {
+    background: linear-gradient(to right, #0f0f0f, #1a1a1a);
+    padding: 4rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    animation: fadeInDown 1s ease-in-out;
+  }
 
-    /* ===== Slide-in Right Menu ===== */
-    .slide-menu {
-      position: fixed;
-      top: 0;
-      right: -220px; /* hidden initially offscreen */
-      width: 220px; /* menu width */
-      height: 100%;
-      background-color: #1a1a1a;
-      padding-top: 4rem;
-      box-shadow: -2px 0 12px rgba(0,0,0,0.5);
-      transition: right 0.3s ease;
-      z-index: 1000;
-    }
+  header h1 {
+    font-size: 2.5rem;
+    margin: 0;
+    color: #fff;
+  }
 
-    .slide-menu a {
-      display: block;
-      padding: 12px 20px;
-      text-decoration: none;
-      color: #00ffc3;
-      font-weight: 500;
-      border-bottom: 1px solid #333;
-      transition: background 0.2s;
-    }
+  /* ===== Slide Menu ===== */
+  .slide-menu {
+    position: fixed;
+    top: 0;
+    right: -220px;
+    width: 220px;
+    height: 100%;
+    background-color: #1a1a1a;
+    padding-top: 4rem;
+    box-shadow: -2px 0 12px rgba(0, 0, 0, 0.5);
+    transition: right 0.3s ease;
+    z-index: 1000;
+  }
 
-    .slide-menu a:hover {
-      background-color: #333;
-    }
+  .slide-menu a {
+    display: block;
+    padding: 12px 20px;
+    text-decoration: none;
+    color: #00ffc3;
+    font-weight: 500;
+    border-bottom: 1px solid #333;
+    transition: background 0.2s;
+  }
 
-    .menu-open {
-      right: 0;
-    }
+  .slide-menu a:hover {
+    background-color: #333;
+  }
 
-    .slide-menu .menu-header {
-      font-weight: bold;
-      font-size: 1.1rem;
-      padding: 12px 20px;
-      border-bottom: 1px solid #333;
-      cursor: default;
-    }
+  .slide-menu .menu-header {
+    font-weight: bold;
+    font-size: 1.1rem;
+    padding: 12px 20px;
+    border-bottom: 1px solid #333;
+    cursor: default;
+  }
 
-    .menu-btn {
-      background: none;
-      border: none;
-      color: #00ffc3;
-      font-size: 1.8rem;
-      cursor: pointer;
-      position: fixed;
-      top: 25px;
-      right: 20px;
-      z-index: 1100;
-    }
+  .menu-open {
+    right: 0;
+  }
 
-    /* ===== Hero & Features ===== */
-    .hero {
-      text-align: center;
-      padding: 4rem 2rem;
-      animation: fadeIn 2s ease;
-    }
+  .menu-btn {
+    background: none;
+    border: none;
+    color: #00ffc3;
+    font-size: 1.8rem;
+    cursor: pointer;
+    position: fixed;
+    top: 25px;
+    right: 20px;
+    z-index: 1100;
+  }
 
-    .hero h2 {
-      font-size: 2rem;
-      margin-bottom: 1rem;
-      color: #00ffc3;
-    }
+  /* ===== Hero Section ===== */
+  .hero {
+    text-align: center;
+    padding: 4rem 2rem;
+    animation: fadeIn 2s ease;
+  }
 
-    .hero p {
-      font-size: 1rem;
-      max-width: 90%;
-      margin: auto;
-    }
+  .hero h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: #00ffc3;
+  }
 
-    .btn {
-      margin-top: 2rem;
-      padding: 0.6rem 1.2rem;
-      background: #00ffc3;
-      color: #000;
-      border: none;
-      text-decoration: none;
-      border-radius: 8px;
-      font-weight: bold;
-      font-size: 0.95rem;
-      transition: background 0.3s ease;
-      display: inline-block;
-      cursor: pointer;
-    }
+  .hero p {
+    font-size: 1rem;
+    max-width: 90%;
+    margin: auto;
+  }
 
-    .btn:hover { background: #00ccaa; }
+  /* ===== Buttons ===== */
+  .btn {
+    margin-top: 2rem;
+    padding: 0.6rem 1.2rem;
+    background: #00ffc3;
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    text-decoration: none;
+    display: inline-block;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
 
-    .features {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 1rem;
-      padding: 2rem 1rem;
-    }
+  .btn:hover {
+    background: #00ccaa;
+  }
 
-    .feature-box {
-      background: #141414;
-      border-radius: 12px;
-      padding: 1.5rem;
-      flex: 1 1 250px;
-      max-width: 280px;
-      text-align: center;
-      box-shadow: 0 0 10px #00ffc3;
-      animation: fadeInUp 1.5s ease-in-out;
-    }
+  /* ===== Features ===== */
+  .features {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    padding: 2rem 1rem;
+  }
 
-    footer {
-      background: #0f0f0f;
-      text-align: center;
-      padding: 1rem;
-      color: #00ffc3;
-      font-size: 0.9rem;
-      animation: fadeInUp 2s ease-in-out;
-    }
+  .feature-box {
+    background: #141414;
+    border-radius: 12px;
+    padding: 1.5rem;
+    flex: 1 1 250px;
+    max-width: 280px;
+    text-align: center;
+    box-shadow: 0 0 10px #00ffc3;
+    animation: fadeInUp 1.5s ease-in-out;
+  }
 
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  /* ===== Footer ===== */
+  footer {
+    background: #0f0f0f;
+    text-align: center;
+    padding: 1rem;
+    color: #00ffc3;
+    font-size: 0.9rem;
+    animation: fadeInUp 2s ease-in-out;
+  }
 
-    /* ===== Responsive ===== */
-    @media (max-width: 768px) {
-      header h1 { font-size: 2rem; }
-      .hero h2 { font-size: 1.6rem; }
-      .hero p { font-size: 0.95rem; }
-      .feature-box { max-width: 90%; padding: 1rem; }
-      .btn { font-size: 0.9rem; padding: 0.5rem 1rem; }
-      .menu-btn { font-size: 1.6rem; top: 20px; right: 15px; }
-      .slide-menu { width: 180px; }
-    }
+  /* ===== Animations ===== */
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
 
-    @media (max-width: 480px) {
-      header h1 { font-size: 1.6rem; }
-      .hero h2 { font-size: 1.3rem; }
-      .hero p { font-size: 0.9rem; }
-      .btn { font-size: 0.85rem; padding: 0.4rem 0.9rem; }
-      header { padding: 3rem 1rem 2rem 1rem; }
-      .menu-btn { font-size: 1.5rem; top: 15px; right: 10px; }
-      .slide-menu { width: 160px; }
-    }
-  </style>
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 768px) {
+    header h1 { font-size: 2rem; }
+    .hero h2 { font-size: 1.6rem; }
+    .hero p { font-size: 0.95rem; }
+    .feature-box { max-width: 90%; padding: 1rem; }
+    .btn { font-size: 0.9rem; padding: 0.5rem 1rem; }
+    .menu-btn { font-size: 1.6rem; top: 20px; right: 15px; }
+    .slide-menu { width: 180px; }
+  }
+
+  @media (max-width: 480px) {
+    header h1 { font-size: 1.6rem; }
+    .hero h2 { font-size: 1.3rem; }
+    .hero p { font-size: 0.9rem; }
+    header { padding: 3rem 1rem 2rem; }
+    .btn { font-size: 0.85rem; padding: 0.4rem 0.9rem; }
+    .menu-btn { font-size: 1.5rem; top: 15px; right: 10px; }
+    .slide-menu { width: 160px; }
+  }
+</style>
 </head>
 <body>
-  <!-- ✅ Hamburger Menu Button -->
   <button class="menu-btn" id="menuBtn">☰</button>
-
-  <!-- ✅ Slide-in Menu -->
   <div class="slide-menu" id="slideMenu"></div>
 
-  <header>
-    <h1>Welcome to MyPal AI</h1>
-  </header>
+  <header><h1>Welcome to MyPal AI</h1></header>
 
   <section class="hero">
     <h2>Create Your Personalized AI Companion</h2>
@@ -194,57 +214,49 @@
   </section>
 
   <section class="features">
-    <div class="feature-box">
-      <h3>Custom Personality</h3>
-      <p>Tailor your AI to match your energy, tone, and preferences.</p>
-    </div>
-    <div class="feature-box">
-      <h3>Voice Interaction</h3>
-      <p>Speak and listen with voice-based conversation support.</p>
-    </div>
-    <div class="feature-box">
-      <h3>Smart Memory</h3>
-      <p>Your AI remembers preferences and adapts to your style securely.</p>
-    </div>
-    <div class="feature-box">
-      <h3>Safe & Ethical</h3>
-      <p>Built-in content filtering and ethical AI guidelines included.</p>
-    </div>
+    <div class="feature-box"><h3>Custom Personality</h3><p>Tailor your AI to match your energy, tone, and preferences.</p></div>
+    <div class="feature-box"><h3>Voice Interaction</h3><p>Speak and listen with voice-based conversation support.</p></div>
+    <div class="feature-box"><h3>Smart Memory</h3><p>Your AI remembers preferences and adapts to your style securely.</p></div>
+    <div class="feature-box"><h3>Safe & Ethical</h3><p>Built-in content filtering and ethical AI guidelines included.</p></div>
   </section>
 
-  <!-- ✅ Service Worker -->
+  <!-- Service Worker (root scope) -->
   <script>
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('service-worker.js')
-        .then(() => console.log("Service Worker registered"))
-        .catch(err => console.error("Service Worker failed:", err));
+      navigator.serviceWorker.register('/service-worker.js')
+        .then(reg => console.log('SW registered:', reg.scope))
+        .catch(err => console.error('SW failed:', err));
     }
   </script>
 
-  <!-- ✅ Install App Prompt -->
+  <!-- Install App Prompt -->
   <script>
     let deferredPrompt;
-    const installBtn = document.getElementById("installBtn");
+    const installBtn = document.getElementById('installBtn');
 
-    window.addEventListener("beforeinstallprompt", (e) => {
+    window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
-      installBtn.style.display = "inline-block";
+      installBtn.style.display = 'inline-block';
+    });
 
-      installBtn.addEventListener("click", () => {
-        deferredPrompt.prompt();
-        deferredPrompt.userChoice.then(() => {
-          deferredPrompt = null;
-          installBtn.style.display = "none";
-        });
-      });
+    installBtn?.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBtn.style.display = 'none';
+    });
+
+    window.addEventListener('appinstalled', () => {
+      console.log('✅ App installed');
+      installBtn.style.display = 'none';
     });
   </script>
 
-  <!-- ✅ Firebase Initialization -->
+  <!-- Firebase Init -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-
     const firebaseConfig = {
       apiKey: "AIzaSyAnwJZ3vXmkt-yc_3SfS0tfsxdl3yfPkO8",
       authDomain: "mypal-ai-41bb7.firebaseapp.com",
@@ -253,11 +265,10 @@
       messagingSenderId: "402069506682",
       appId: "1:402069506682:web:72c558fcca81cfee3d49c3"
     };
-
     export const app = initializeApp(firebaseConfig);
   </script>
 
-  <!-- ✅ Auth + Slide Menu Handling -->
+  <!-- Auth + Slide Menu -->
   <script type="module">
     import { signup, login, logout, auth } from "./assets/js/auth.js";
     import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
@@ -267,7 +278,6 @@
 
     function updateMenu(user) {
       slideMenu.innerHTML = "";
-
       const menuHeader = document.createElement("div");
       menuHeader.className = "menu-header";
       menuHeader.textContent = " Menu";
@@ -280,7 +290,6 @@
         { name: "Settings", href: "settings.html" },
         { name: "About", href: "about.html" }
       ];
-
       links.forEach(link => {
         const a = document.createElement("a");
         a.href = link.href;
@@ -298,9 +307,7 @@
         signOut.href = "#";
         signOut.textContent = "Sign Out";
         signOut.onclick = async () => {
-          await logout();
-          alert("Logged out");
-          slideMenu.classList.remove("menu-open");
+          await logout(); alert("Logged out"); slideMenu.classList.remove("menu-open");
         };
         slideMenu.appendChild(signOut);
       } else {
@@ -308,8 +315,7 @@
         loginLink.href = "#";
         loginLink.textContent = "Sign In";
         loginLink.onclick = async () => {
-          const email = prompt("Enter email:");
-          const password = prompt("Enter password:");
+          const email = prompt("Enter email:"); const password = prompt("Enter password:");
           try { await login(email, password); alert("Logged in!"); slideMenu.classList.remove("menu-open"); }
           catch(err) { alert(err.message); }
         };
@@ -319,8 +325,7 @@
         signupLink.href = "#";
         signupLink.textContent = "Sign Up";
         signupLink.onclick = async () => {
-          const email = prompt("Enter email:");
-          const password = prompt("Enter password:");
+          const email = prompt("Enter email:"); const password = prompt("Enter password:");
           try { await signup(email, password); alert("Signed up!"); slideMenu.classList.remove("menu-open"); }
           catch(err) { alert(err.message); }
         };
@@ -328,16 +333,10 @@
       }
     }
 
-    menuBtn.onclick = () => {
-      slideMenu.classList.toggle("menu-open");
-      updateMenu(auth.currentUser);
-    };
-
+    menuBtn.onclick = () => { slideMenu.classList.toggle("menu-open"); updateMenu(auth.currentUser); };
     onAuthStateChanged(auth, (user) => { updateMenu(user); });
   </script>
 
-  <footer>
-    <p>© 2025 MyPal AI. All rights reserved.</p>
-  </footer>
+  <footer><p>© 2025 MyPal AI. All rights reserved.</p></footer>
 </body>
 </html>
