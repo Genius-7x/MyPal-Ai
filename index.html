@@ -12,8 +12,6 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <!-- Optional (iOS uses these, and prefers PNG) -->
-  <!-- <link rel="apple-touch-icon" href="/assets/images/icon-192.png"> -->
 
   <link rel="stylesheet" href="assets/css/style.css" />
 
@@ -65,21 +63,9 @@
     transition: background 0.2s;
   }
 
-  .slide-menu a:hover {
-    background-color: #333;
-  }
-
-  .slide-menu .menu-header {
-    font-weight: bold;
-    font-size: 1.1rem;
-    padding: 12px 20px;
-    border-bottom: 1px solid #333;
-    cursor: default;
-  }
-
-  .menu-open {
-    right: 0;
-  }
+  .slide-menu a:hover { background-color: #333; }
+  .slide-menu .menu-header { font-weight: bold; font-size: 1.1rem; padding: 12px 20px; border-bottom: 1px solid #333; cursor: default; }
+  .menu-open { right: 0; }
 
   .menu-btn {
     background: none;
@@ -94,23 +80,9 @@
   }
 
   /* ===== Hero Section ===== */
-  .hero {
-    text-align: center;
-    padding: 4rem 2rem;
-    animation: fadeIn 2s ease;
-  }
-
-  .hero h2 {
-    font-size: 2rem;
-    margin-bottom: 1rem;
-    color: #00ffc3;
-  }
-
-  .hero p {
-    font-size: 1rem;
-    max-width: 90%;
-    margin: auto;
-  }
+  .hero { text-align: center; padding: 4rem 2rem; animation: fadeIn 2s ease; }
+  .hero h2 { font-size: 2rem; margin-bottom: 1rem; color: #00ffc3; }
+  .hero p { font-size: 1rem; max-width: 90%; margin: auto; }
 
   /* ===== Buttons ===== */
   .btn {
@@ -127,56 +99,23 @@
     cursor: pointer;
     transition: background 0.3s ease;
   }
-
-  .btn:hover {
-    background: #00ccaa;
-  }
+  .btn:hover { background: #00ccaa; }
 
   /* ===== Features ===== */
-  .features {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1rem;
-    padding: 2rem 1rem;
-  }
-
+  .features { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; padding: 2rem 1rem; }
   .feature-box {
-    background: #141414;
-    border-radius: 12px;
-    padding: 1.5rem;
-    flex: 1 1 250px;
-    max-width: 280px;
-    text-align: center;
-    box-shadow: 0 0 10px #00ffc3;
-    animation: fadeInUp 1.5s ease-in-out;
+    background: #141414; border-radius: 12px; padding: 1.5rem;
+    flex: 1 1 250px; max-width: 280px; text-align: center;
+    box-shadow: 0 0 10px #00ffc3; animation: fadeInUp 1.5s ease-in-out;
   }
 
   /* ===== Footer ===== */
-  footer {
-    background: #0f0f0f;
-    text-align: center;
-    padding: 1rem;
-    color: #00ffc3;
-    font-size: 0.9rem;
-    animation: fadeInUp 2s ease-in-out;
-  }
+  footer { background: #0f0f0f; text-align: center; padding: 1rem; color: #00ffc3; font-size: 0.9rem; animation: fadeInUp 2s ease-in-out; }
 
   /* ===== Animations ===== */
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to   { opacity: 1; }
-  }
-
-  @keyframes fadeInDown {
-    from { opacity: 0; transform: translateY(-20px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px);} to { opacity: 1; transform: translateY(0);} }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px);} to { opacity: 1; transform: translateY(0);} }
 
   /* ===== Responsive ===== */
   @media (max-width: 768px) {
@@ -197,6 +136,109 @@
     .btn { font-size: 0.85rem; padding: 0.4rem 0.9rem; }
     .menu-btn { font-size: 1.5rem; top: 15px; right: 10px; }
     .slide-menu { width: 160px; }
+  }
+
+  /* ===== Modal (centered, spaced, responsive) ===== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: none;               /* toggled to grid in JS */
+    place-items: center;         /* perfect centering */
+    z-index: 2000;
+    padding: 16px;               /* breathing room on tiny screens */
+  }
+
+  .modal-box {
+    background: #111;
+    padding: 22px;
+    border-radius: 14px;
+    width: min(92vw, 360px);     /* responsive width */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    color: #fff;
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;                   /* clean internal spacing */
+  }
+
+  .modal-box h2 {
+    margin: 0;
+    color: #00f5a0;
+    letter-spacing: 0.3px;
+  }
+
+  .input-group {
+    position: relative;
+    width: 75%;                  /* shortened inputs */
+  }
+
+  .input-group input {
+    width: 85%;
+    padding: 10px 36px 10px 12px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    background: #1f1f1f;
+    color: #fff;
+    font-size: 0.95rem;
+  }
+
+  .input-group .toggle-pass {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #aaa;
+    user-select: none;
+  }
+
+  .modal-actions {
+    width: 75%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    gap: 8px;
+  }
+
+  .modal-actions a { color: #00f5a0; text-decoration: none; }
+
+  .submit-btn {
+    width: 75%;
+    padding: 10px 12px;
+    background: #00f5a0;
+    color: #000;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .06s ease;
+  }
+  .submit-btn:active { transform: translateY(1px); }
+
+  .close-btn {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #ddd;
+  }
+
+  .switch-auth {
+    margin-top: 2px;
+    font-size: 0.92rem;
+  }
+  .switch-auth a { color: #00f5a0; text-decoration: none; }
+
+  /* stack actions on very small screens */
+  @media (max-width: 360px) {
+    .modal-actions { flex-direction: column; align-items: flex-start; }
+    .modal-actions > * { width: 100%; }
   }
 </style>
 </head>
@@ -220,7 +262,35 @@
     <div class="feature-box"><h3>Safe & Ethical</h3><p>Built-in content filtering and ethical AI guidelines included.</p></div>
   </section>
 
-  <!-- Service Worker (root scope) -->
+  <!-- Floating Auth Modal -->
+  <div class="modal-overlay" id="authModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <span class="close-btn" onclick="closeModal()">×</span>
+      <h2 id="modalTitle">Login</h2>
+
+      <div class="input-group">
+        <input type="email" id="authEmail" placeholder="Email" required>
+      </div>
+
+      <div class="input-group">
+        <input type="password" id="authPassword" placeholder="Password" required>
+        <span class="toggle-pass" onclick="togglePassword()">👁</span>
+      </div>
+
+      <div class="modal-actions">
+        <label><input type="checkbox" id="rememberMe"> Remember me</label>
+        <a href="#">Forgot Password?</a>
+      </div>
+
+      <button class="submit-btn" id="authSubmit">Login</button>
+
+      <p class="switch-auth" id="switchAuthText">
+        Don't have an account? <a href="#" id="toggleAuthLink">Register</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Service Worker -->
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/service-worker.js')
@@ -233,25 +303,16 @@
   <script>
     let deferredPrompt;
     const installBtn = document.getElementById('installBtn');
-
     window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
+      e.preventDefault(); deferredPrompt = e;
       installBtn.style.display = 'inline-block';
     });
-
     installBtn?.addEventListener('click', async () => {
       if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-      deferredPrompt = null;
-      installBtn.style.display = 'none';
+      deferredPrompt.prompt(); await deferredPrompt.userChoice;
+      deferredPrompt = null; installBtn.style.display = 'none';
     });
-
-    window.addEventListener('appinstalled', () => {
-      console.log('✅ App installed');
-      installBtn.style.display = 'none';
-    });
+    window.addEventListener('appinstalled', () => { installBtn.style.display = 'none'; });
   </script>
 
   <!-- Firebase Init -->
@@ -275,6 +336,78 @@
 
     const menuBtn = document.getElementById("menuBtn");
     const slideMenu = document.getElementById("slideMenu");
+    const modal = document.getElementById("authModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const emailField = document.getElementById("authEmail");
+    const passField = document.getElementById("authPassword");
+    const submitBtn = document.getElementById("authSubmit");
+    const toggleAuthLink = document.getElementById("toggleAuthLink");
+    const switchAuthText = document.getElementById("switchAuthText");
+
+    let authMode = "Login";
+
+    function openModal(mode) {
+      authMode = mode;
+      modalTitle.textContent = mode;
+      submitBtn.textContent = mode;
+      updateSwitchText();
+      modal.style.display = "grid";          // centered overlay
+    }
+    window.openModal = openModal;
+
+    window.closeModal = () => { modal.style.display = "none"; };
+
+    // close when clicking outside the box
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    window.togglePassword = () => {
+      passField.type = passField.type === "password" ? "text" : "password";
+    };
+
+    function updateSwitchText() {
+      if (authMode === "Login") {
+        switchAuthText.innerHTML = `Don't have an account? <a href="#" id="toggleAuthLink">Register</a>`;
+      } else {
+        switchAuthText.innerHTML = `Already registered? <a href="#" id="toggleAuthLink">Sign In</a>`;
+      }
+      // re-bind toggle link after replacing HTML
+      document.getElementById("toggleAuthLink").onclick = (e) => {
+        e.preventDefault();
+        authMode = (authMode === "Login") ? "Register" : "Login";
+        modalTitle.textContent = authMode;
+        submitBtn.textContent = authMode;
+        updateSwitchText();
+      };
+    }
+
+    // initial bind for first render
+    toggleAuthLink.onclick = (e) => {
+      e.preventDefault();
+      authMode = "Register";
+      modalTitle.textContent = authMode;
+      submitBtn.textContent = authMode;
+      updateSwitchText();
+    };
+
+    submitBtn.onclick = async () => {
+      const email = emailField.value;
+      const password = passField.value;
+      try {
+        if (authMode === "Login") {
+          await login(email, password);
+          alert("Logged in!");
+        } else {
+          await signup(email, password);
+          alert("Signed up!");
+        }
+        closeModal();
+        slideMenu.classList.remove("menu-open");
+      } catch(err) {
+        alert(err.message);
+      }
+    };
 
     function updateMenu(user) {
       slideMenu.innerHTML = "";
@@ -307,33 +440,30 @@
         signOut.href = "#";
         signOut.textContent = "Sign Out";
         signOut.onclick = async () => {
-          await logout(); alert("Logged out"); slideMenu.classList.remove("menu-open");
+          await logout();
+          alert("Logged out");
+          slideMenu.classList.remove("menu-open");
         };
         slideMenu.appendChild(signOut);
       } else {
         const loginLink = document.createElement("a");
         loginLink.href = "#";
         loginLink.textContent = "Sign In";
-        loginLink.onclick = async () => {
-          const email = prompt("Enter email:"); const password = prompt("Enter password:");
-          try { await login(email, password); alert("Logged in!"); slideMenu.classList.remove("menu-open"); }
-          catch(err) { alert(err.message); }
-        };
+        loginLink.onclick = () => { openModal("Login"); };
         slideMenu.appendChild(loginLink);
 
         const signupLink = document.createElement("a");
         signupLink.href = "#";
         signupLink.textContent = "Sign Up";
-        signupLink.onclick = async () => {
-          const email = prompt("Enter email:"); const password = prompt("Enter password:");
-          try { await signup(email, password); alert("Signed up!"); slideMenu.classList.remove("menu-open"); }
-          catch(err) { alert(err.message); }
-        };
+        signupLink.onclick = () => { openModal("Register"); };
         slideMenu.appendChild(signupLink);
       }
     }
 
-    menuBtn.onclick = () => { slideMenu.classList.toggle("menu-open"); updateMenu(auth.currentUser); };
+    menuBtn.onclick = () => {
+      slideMenu.classList.toggle("menu-open");
+      updateMenu(auth.currentUser);
+    };
     onAuthStateChanged(auth, (user) => { updateMenu(user); });
   </script>
 
