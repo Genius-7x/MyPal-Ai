@@ -5,6 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Password Reset - MyPal AI</title>
   <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    .password-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .password-wrapper input {
+      width: 100%;
+      padding-right: 40px; /* space for toggle button */
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: #666;
+      user-select: none;
+    }
+
+    .toggle-password:hover {
+      color: #333;
+    }
+  </style>
 </head>
 <body class="reset-page">
   <div class="reset-container">
@@ -13,20 +39,26 @@
 
     <form id="resetForm">
       <label for="newPassword" class="sr-only">New Password</label>
-      <input 
-        type="password" 
-        id="newPassword" 
-        placeholder="Enter new password" 
-        required 
-      />
+      <div class="password-wrapper">
+        <input 
+          type="password" 
+          id="newPassword" 
+          placeholder="Enter new password" 
+          required 
+        />
+        <span class="toggle-password" onclick="togglePassword('newPassword', this)">👁️</span>
+      </div>
 
       <label for="confirmPassword" class="sr-only">Confirm Password</label>
-      <input 
-        type="password" 
-        id="confirmPassword" 
-        placeholder="Confirm new password" 
-        required 
-      />
+      <div class="password-wrapper">
+        <input 
+          type="password" 
+          id="confirmPassword" 
+          placeholder="Confirm new password" 
+          required 
+        />
+        <span class="toggle-password" onclick="togglePassword('confirmPassword', this)">👁️</span>
+      </div>
 
       <button type="submit">Update Password</button>
     </form>
@@ -35,5 +67,17 @@
   </div>
 
   <script type="module" src="js/reset.js"></script>
+  <script>
+    function togglePassword(inputId, toggleElement) {
+      const input = document.getElementById(inputId);
+      if (input.type === "password") {
+        input.type = "text";
+        toggleElement.textContent = "🙈";
+      } else {
+        input.type = "password";
+        toggleElement.textContent = "👁️";
+      }
+    }
+  </script>
 </body>
 </html>
