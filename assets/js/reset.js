@@ -1,6 +1,6 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
-import { getAuth, confirmPasswordReset } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
-import { firebaseConfig } from "./firebaseConfig.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+import { getAuth, confirmPasswordReset } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+import { firebaseConfig } from "./firebaseConfig.js";  // ✅ now this works
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
@@ -13,10 +13,6 @@ const oobCode = urlParams.get("oobCode");
 // Get form + message container
 const resetForm = document.getElementById("resetForm");
 const resetMessage = document.getElementById("resetMessage");
-
-if (!resetForm || !resetMessage) {
-  console.error("❌ Missing #resetForm or #resetMessage in your HTML!");
-}
 
 resetForm.addEventListener("submit", async (e) => {
   e.preventDefault();
