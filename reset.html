@@ -1,33 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Password Reset - MyPal AI</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <!-- Corrected file path -->
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="reset-page">
   <div class="reset-container">
     <h1 class="logo">MyPal Ai</h1>
     <h2>Reset Your Password</h2>
-
+    
     <form id="resetForm">
-      <label for="newPassword" class="sr-only">New Password</label>
-      <input 
-        type="password" 
-        id="newPassword" 
-        placeholder="Enter new password" 
-        required 
-      />
-
-      <label for="confirmPassword" class="sr-only">Confirm Password</label>
-      <input 
-        type="password" 
-        id="confirmPassword" 
-        placeholder="Confirm new password" 
-        required 
-      />
-
+      <input type="password" id="newPassword" placeholder="Enter new password" required>
+      <input type="password" id="confirmPassword" placeholder="Confirm new password" required>
       <button type="submit">Update Password</button>
     </form>
 
