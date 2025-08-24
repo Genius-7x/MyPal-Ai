@@ -10,26 +10,40 @@ const auth = getAuth(app);
 const urlParams = new URLSearchParams(window.location.search);
 const oobCode = urlParams.get("oobCode");
 
-// Form handling
+// Get form + message container
 const resetForm = document.getElementById("resetForm");
 const resetMessage = document.getElementById("resetMessage");
 
+if (!resetForm || !resetMessage) {
+  console.error("❌ Missing #resetForm or #resetMessage in your HTML!");
+}
+
 resetForm.addEventListener("submit", async (e) => {
   e.preventDefault();
-  
+
   const newPassword = document.getElementById("newPassword").value;
   const confirmPassword = document.getElementById("confirmPassword").value;
 
   if (newPassword !== confirmPassword) {
     resetMessage.textContent = "❌ Passwords do not match.";
+    resetMessage.style.color = "red";
+    return;
+  }
+
+  if (!oobCode) {
+    resetMessage.textContent = "⚠️ Invalid or expired reset link.";
+    resetMessage.style.color = "red";
     return;
   }
 
   try {
     await confirmPasswordReset(auth, oobCode, newPassword);
     resetMessage.textContent = "✅ Password updated successfully! You can now log in.";
+    resetMessage.style.color = "green";
     resetForm.reset();
   } catch (error) {
+    console.error(error);
     resetMessage.textContent = `⚠️ Error: ${error.message}`;
+    resetMessage.style.color = "red";
   }
 });
