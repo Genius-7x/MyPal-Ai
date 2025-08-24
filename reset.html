@@ -66,7 +66,9 @@
     <p id="resetMessage"></p>
   </div>
 
-  <script type="module" src="js/reset.js"></script>
+  <!-- ✅ Only include reset.js once -->
+  <script type="module" src="assets/js/reset.js"></script>
+
   <script>
     function togglePassword(inputId, toggleElement) {
       const input = document.getElementById(inputId);
@@ -79,6 +81,5 @@
       }
     }
   </script>
-<script type="module" src="assets/js/reset.js"></script>
 </body>
 </html>
