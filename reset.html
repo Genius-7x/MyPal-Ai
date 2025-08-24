@@ -4,7 +4,105 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Password Reset - MyPal AI</title>
-  <link rel="stylesheet" href="css/styles.css">
+
+  <style>
+    /* General page styling */
+    body.reset-page {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #f8fafc;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Container */
+    .reset-container {
+      background: rgba(30, 41, 59, 0.9);
+      padding: 2.5rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      text-align: center;
+      width: 100%;
+      max-width: 400px;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Logo/title */
+    .reset-container .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Sub-heading */
+    .reset-container h2 {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+      color: #e2e8f0;
+    }
+
+    /* Input fields */
+    .reset-container input[type="password"] {
+      width: 100%;
+      padding: 0.8rem;
+      margin: 0.5rem 0;
+      border: none;
+      border-radius: 10px;
+      outline: none;
+      background: #1e293b;
+      color: #f1f5f9;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+
+    .reset-container input[type="password"]:focus {
+      border: 2px solid #38bdf8;
+      background: #0f172a;
+    }
+
+    /* Button */
+    .reset-container button {
+      width: 100%;
+      padding: 0.9rem;
+      margin-top: 1rem;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .reset-container button:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    /* Message */
+    #resetMessage {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    #resetMessage.success {
+      color: #4ade80;
+    }
+
+    #resetMessage.error {
+      color: #f87171;
+    }
+  </style>
 </head>
 <body class="reset-page">
   <div class="reset-container">
