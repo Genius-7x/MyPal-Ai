@@ -4,10 +4,6 @@
     "personality": "playful"
   },
   {
-    "name": "David",
-    "personality": "calm"
-  },
-  {
     "name": "Java",
     "personality": "confident",
     "plugins": []
@@ -28,11 +24,6 @@
     ]
   },
   {
-    "name": "David",
-    "personality": "playful",
-    "plugins": []
-  },
-  {
     "name": "Nova",
     "personality": "calm",
     "plugins": []
@@ -54,41 +45,6 @@
   {
     "name": "Java",
     "personality": "confident",
-    "plugins": [
-      "Therapist Mode"
-    ]
-  },
-  {
-    "name": "David",
-    "personality": "playful",
-    "plugins": [
-      "Therapist Mode"
-    ]
-  },
-  {
-    "name": "David",
-    "personality": "playful",
-    "plugins": [
-      "Therapist Mode"
-    ]
-  },
-  {
-    "name": "David",
-    "personality": "playful",
-    "plugins": [
-      "Study Mode"
-    ]
-  },
-  {
-    "name": "David",
-    "personality": "playful",
-    "plugins": [
-      "Study Mode"
-    ]
-  },
-  {
-    "name": "David",
-    "personality": "playful",
     "plugins": [
       "Therapist Mode"
     ]
@@ -116,22 +72,6 @@
   {
     "name": "Java",
     "personality": "confident",
-    "plugins": [
-      "Therapist Mode",
-      "Study Mode"
-    ]
-  },
-  {
-    "name": "David",
-    "personality": "playful",
-    "plugins": [
-      "Therapist Mode",
-      "Study Mode"
-    ]
-  },
-  {
-    "name": "David",
-    "personality": "playful",
     "plugins": [
       "Therapist Mode",
       "Study Mode"
@@ -310,13 +250,6 @@
   {
     "name": "Nova",
     "personality": "calm",
-    "plugins": [
-      "Study Mode"
-    ]
-  },
-  {
-    "name": "David",
-    "personality": "playful",
     "plugins": [
       "Study Mode"
     ]
@@ -330,6 +263,18 @@
   },
   {
     "name": "Dave",
+    "personality": "empathetic",
+    "plugins": []
+  },
+  {
+    "name": "Lewa",
+    "voice": "Google UK English Female",
+    "personality": "playful",
+    "plugins": []
+  },
+  {
+    "name": "David",
+    "voice": "Google UK English Male",
     "personality": "empathetic",
     "plugins": []
   }

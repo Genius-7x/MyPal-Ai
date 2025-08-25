@@ -88,7 +88,7 @@ async function switchActiveProfile(profile) {
 }
 
 // ========================
-// Add new profile
+// Add new profile (dashboard UI)
 // ========================
 addProfileBtn.addEventListener("click", () => {
   const name = profileNameInput.value.trim();
@@ -176,7 +176,7 @@ function renderPlugins(profile) {
       }
 
       localStorage.setItem("myPalAICurrentProfile", JSON.stringify(profile));
-      localStorage.setItem("mypal_username", profile.name); // ✅ sync for results.html
+      localStorage.setItem("mypal_username", profile.name);
       await saveProfile(profile);
     });
 
@@ -220,6 +220,30 @@ function renderStats(profileName) {
     <p>Messages Sent: ${profileStats.messages}</p>
   `;
 }
+
+// ========================
+// Sync with settings.html (listen for changes)
+// ========================
+window.addEventListener("storage", e => {
+  if (e.key === "myPalAICurrentProfile" && e.newValue) {
+    const newProfile = JSON.parse(e.newValue);
+
+    // Ensure it's added to aiProfiles
+    const index = profiles.findIndex(p => p.name === newProfile.name);
+    if (index > -1) {
+      profiles[index] = newProfile;
+    } else {
+      profiles.push(newProfile);
+    }
+
+    localStorage.setItem("aiProfiles", JSON.stringify(profiles));
+    activeProfile = newProfile;
+
+    renderProfiles();
+    renderPlugins(newProfile);
+    renderStats(newProfile.name);
+  }
+});
 
 // ========================
 // Initial load

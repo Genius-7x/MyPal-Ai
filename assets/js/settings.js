@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function loadActiveProfile() {
     let profile = JSON.parse(localStorage.getItem("myPalAICurrentProfile"));
     if (!profile) {
-      profile = { name: "", voice: "default", personality: "confident" };
+      profile = { name: "", voice: "default", personality: "confident", plugins: [] };
       localStorage.setItem("myPalAICurrentProfile", JSON.stringify(profile));
     }
 
@@ -46,13 +46,47 @@ document.addEventListener("DOMContentLoaded", () => {
     form.voice.value = profile.voice || "default";
     form.personality.value = profile.personality || "confident";
 
-    // Sync name for main.js / results.html
+    // Sync name for results.html
     if (profile.name) localStorage.setItem("mypal_username", profile.name);
 
     updatePreview(profile, false);
   }
 
   loadActiveProfile();
+
+  // Save profile (sync with dashboard.js logic)
+  async function saveProfile(profile) {
+    let profiles = JSON.parse(localStorage.getItem("aiProfiles")) || [];
+
+    // normalize
+    profiles = profiles.map(p => ({ ...p, plugins: p.plugins || [] }));
+
+    const index = profiles.findIndex(p => p.name === profile.name);
+    if (index > -1) {
+      profiles[index] = profile;
+    } else {
+      profiles.push(profile);
+    }
+
+    localStorage.setItem("aiProfiles", JSON.stringify(profiles));
+    localStorage.setItem("myPalAICurrentProfile", JSON.stringify(profile));
+    localStorage.setItem("mypal_username", profile.name);
+
+    try {
+      await fetch("http://localhost:3000/api/profiles", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(profile)
+      });
+      await fetch("http://localhost:3000/api/profiles/active", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(profile)
+      });
+    } catch (err) {
+      console.warn("Backend save failed, local only.", err);
+    }
+  }
 
   // Save settings handler
   form.addEventListener("submit", async (e) => {
@@ -62,43 +96,19 @@ document.addEventListener("DOMContentLoaded", () => {
       name: aiNameInput.value.trim(),
       voice: form.voice.value,
       personality: form.personality.value,
+      plugins: JSON.parse(localStorage.getItem("myPalAICurrentProfile"))?.plugins || []
     };
 
-    // Update localStorage
-    localStorage.setItem("myPalAICurrentProfile", JSON.stringify(profile));
-    localStorage.setItem("mypal_username", profile.name); // ✅ sync for results.html
-
-    // Update backend profile
-    try {
-      await fetch("http://localhost:3000/api/profiles/active", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(profile)
-      });
-    } catch (err) {
-      console.warn("Backend update failed, saved locally only.", err);
-    }
-
+    await saveProfile(profile);
     updatePreview(profile, true);
     alert("Settings saved successfully!");
   });
 
   // Reset settings handler
   resetBtn.addEventListener("click", async () => {
-    const defaultProfile = { name: "", voice: "default", personality: "confident" };
-    localStorage.setItem("myPalAICurrentProfile", JSON.stringify(defaultProfile));
-    localStorage.setItem("mypal_username", ""); // ✅ reset for results.html
+    const defaultProfile = { name: "", voice: "default", personality: "confident", plugins: [] };
 
-    // Optionally reset backend profile
-    try {
-      await fetch("http://localhost:3000/api/profiles/active", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(defaultProfile)
-      });
-    } catch (err) {
-      console.warn("Backend reset failed, local only.", err);
-    }
+    await saveProfile(defaultProfile);
 
     aiNameInput.value = "";
     form.voice.value = "default";
