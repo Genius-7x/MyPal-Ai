@@ -277,5 +277,41 @@
     "voice": "Google UK English Male",
     "personality": "empathetic",
     "plugins": []
+  },
+  {
+    "name": "Dave",
+    "voice": "Google US English",
+    "personality": "playful",
+    "plugins": []
+  },
+  {
+    "name": "Java",
+    "voice": "Google UK English Male",
+    "personality": "confident",
+    "plugins": [
+      "Therapist Mode"
+    ]
+  },
+  {
+    "name": "Nova",
+    "voice": "Google UK English Female",
+    "personality": "calm",
+    "plugins": [
+      "Study Mode"
+    ]
+  },
+  {
+    "name": "Java",
+    "voice": "Google UK English Female",
+    "personality": "confident",
+    "plugins": [
+      "Therapist Mode"
+    ]
+  },
+  {
+    "name": "Dave",
+    "voice": "Google US English",
+    "personality": "empathetic",
+    "plugins": []
   }
 ]

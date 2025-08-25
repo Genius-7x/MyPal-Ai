@@ -15,8 +15,12 @@ const statsContainer = document.getElementById("statsContainer");
 let profiles = JSON.parse(localStorage.getItem("aiProfiles")) || [];
 let activeProfile = JSON.parse(localStorage.getItem("myPalAICurrentProfile"));
 
-// Normalize profiles to always have plugins
-profiles = profiles.map(p => ({ ...p, plugins: p.plugins || [] }));
+// Normalize profiles to always have plugins + voice
+profiles = profiles.map(p => ({ 
+  ...p, 
+  plugins: p.plugins || [], 
+  voice: p.voice || "default" 
+}));
 
 // ========================
 // Load profiles from backend
@@ -31,7 +35,8 @@ async function loadProfiles() {
       profiles = data.profiles.map(p => ({
         name: p.id,
         personality: p.personality,
-        plugins: p.plugins || []
+        plugins: p.plugins || [],
+        voice: p.voice || "default"   // ✅ include voice
       }));
       localStorage.setItem("aiProfiles", JSON.stringify(profiles));
     }
@@ -68,23 +73,23 @@ async function saveProfile(profile) {
 // Switch active profile
 // ========================
 async function switchActiveProfile(profile) {
-  activeProfile = profile;
-  localStorage.setItem("myPalAICurrentProfile", JSON.stringify(profile));
-  localStorage.setItem("mypal_username", profile.name); // ✅ sync for results.html
+  activeProfile = { ...profile, voice: profile.voice || "default" }; // ✅ ensure voice carried
+  localStorage.setItem("myPalAICurrentProfile", JSON.stringify(activeProfile));
+  localStorage.setItem("mypal_username", profile.name);
 
   try {
     await fetch("http://localhost:3000/api/profiles/active", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(profile)
+      body: JSON.stringify(activeProfile)
     });
   } catch (err) {
     console.error("Failed to update active profile on backend:", err);
   }
 
   renderProfiles();
-  renderPlugins(profile);
-  renderStats(profile.name);
+  renderPlugins(activeProfile);
+  renderStats(activeProfile.name);
 }
 
 // ========================
@@ -95,7 +100,8 @@ addProfileBtn.addEventListener("click", () => {
   const personality = profilePersonalitySelect.value;
   if (!name) return alert("Enter a name!");
 
-  const profile = { name, personality, plugins: [] };
+  // ✅ new profiles include voice = default
+  const profile = { name, personality, plugins: [], voice: "default" };
   saveProfile(profile);
   profileNameInput.value = "";
   switchActiveProfile(profile);
@@ -112,7 +118,8 @@ function renderProfiles() {
     div.className = "profile-item";
     if (activeProfile?.name === profile.name) div.style.border = "2px solid #00ffc3";
 
-    div.textContent = `${profile.name} (${profile.personality})`;
+    // ✅ show voice in listing
+    div.textContent = `${profile.name} (${profile.personality}, Voice: ${profile.voice || "default"})`;
 
     const switchBtn = document.createElement("button");
     switchBtn.textContent = "Switch";
@@ -250,11 +257,12 @@ window.addEventListener("storage", e => {
 // ========================
 (async function init() {
   await loadProfiles();
-  profiles = profiles.map(p => ({ ...p, plugins: p.plugins || [] })); // normalize
+  profiles = profiles.map(p => ({ ...p, plugins: p.plugins || [], voice: p.voice || "default" })); // normalize
   renderProfiles();
 
   if (activeProfile) {
     activeProfile.plugins = activeProfile.plugins || [];
+    activeProfile.voice = activeProfile.voice || "default"; // ✅ ensure voice
     renderPlugins(activeProfile);
     renderStats(activeProfile.name);
   } else if (profiles.length > 0) {
