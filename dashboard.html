@@ -8,151 +8,198 @@
   <meta name="theme-color" content="#00ffc3" />
 
   <style>
-    /* ===== Body & Layout ===== */
-    body {
-      margin: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: #0d0d0d;
-      color: #f2f2f2;
-      line-height: 1.6;
-    }
+  /* ===== Body & Layout ===== */
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0d0d0d;
+    color: #f2f2f2;
+    line-height: 1.6;
+  }
 
+  header {
+    background: linear-gradient(to right, #0f0f0f, #1a1a1a);
+    padding: 4rem 2rem 2rem;
+    text-align: center;
+    animation: fadeInDown 1s ease-in-out;
+  }
+
+  header h1 {
+    font-size: 2.5rem;
+    margin: 0;
+    color: #fff;
+  }
+
+  main {
+    padding: 2rem;
+    animation: fadeIn 1.5s ease-in;
+    max-width: 600px;
+    margin: 2rem auto;
+  }
+
+  .form-section {
+    background: #1a1a1a;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 0 10px #00ffc3;
+    margin-bottom: 2rem;
+  }
+
+  label {
+    display: block;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    color: #00ffc3;
+  }
+
+  input[type="text"],
+  select {
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 8px;
+    border: none;
+    font-size: 1rem;
+    background: #efebeb;
+    color: #100f0f;
+  }
+
+  .btn {
+    margin-top: 1rem;
+    padding: 0.6rem 1.2rem;
+    background: #00ffc3;
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .btn:hover {
+    background: #00ccaa;
+  }
+
+  .profile-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.8rem;
+    padding: 0.5rem;
+    background: #111;
+    border-radius: 8px;
+  }
+
+  /* ===== Slide Menu ===== */
+  .slide-menu {
+    position: fixed;
+    top: 0;
+    right: -220px;
+    width: 220px;
+    height: 100%;
+    background-color: #1a1a1a;
+    padding-top: 4rem;
+    box-shadow: -2px 0 12px rgba(0,0,0,0.5);
+    transition: right 0.3s ease;
+    z-index: 1000;
+  }
+
+  .slide-menu a {
+    display: block;
+    padding: 12px 20px;
+    text-decoration: none;
+    color: #00ffc3;
+    font-weight: 500;
+    border-bottom: 1px solid #333;
+  }
+
+  .slide-menu a:hover {
+    background-color: #333;
+  }
+
+  .slide-menu .menu-header {
+    font-weight: bold;
+    font-size: 1.1rem;
+    padding: 12px 20px;
+    border-bottom: 1px solid #333;
+    cursor: default;
+  }
+
+  .menu-open { right: 0; }
+
+  .menu-btn {
+    background: none;
+    border: none;
+    color: #00ffc3;
+    font-size: 1.8rem;
+    cursor: pointer;
+    position: fixed;
+    top: 25px;
+    right: 20px;
+    z-index: 1100;
+  }
+
+  footer {
+    background: #0f0f0f;
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.9rem;
+    color: #00ffc3;
+    margin-top: 2rem;
+  }
+
+  /* ===== Animations ===== */
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ===== Mobile Optimizations ===== */
+  @media (max-width: 768px) {
     header {
-      background: linear-gradient(to right, #0f0f0f, #1a1a1a);
-      padding: 4rem 2rem 2rem;
-      text-align: center;
-      animation: fadeInDown 1s ease-in-out;
+      padding: 2rem 1rem 1rem;
     }
 
     header h1 {
-      font-size: 2.5rem;
-      margin: 0;
-      color: #fff;
+      font-size: 1.8rem;
     }
 
     main {
-      padding: 2rem;
-      animation: fadeIn 1.5s ease-in;
-      max-width: 600px;
-      margin: 2rem auto;
+      padding: 1rem;
+      margin: 1rem auto;
     }
 
     .form-section {
-      background: #1a1a1a;
-      padding: 2rem;
-      border-radius: 12px;
-      box-shadow: 0 0 10px #00ffc3;
-      margin-bottom: 2rem;
-    }
-
-    label {
-      display: block;
-      margin-top: 1.5rem;
-      margin-bottom: 0.5rem;
-      font-weight: bold;
-      color: #00ffc3;
+      padding: 1rem;
     }
 
     input[type="text"],
     select {
-      width: 100%;
-      padding: 0.75rem;
-      border-radius: 8px;
-      border: none;
-      font-size: 1rem;
-      background: #efebeb;
-      color: #100f0f;
+      padding: 0.6rem;
+      font-size: 0.9rem;
     }
 
     .btn {
-      margin-top: 1rem;
-      padding: 0.6rem 1.2rem;
-      background: #00ffc3;
-      color: #000;
-      border: none;
-      border-radius: 8px;
-      font-weight: bold;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: 0.3s;
-    }
-
-    .btn:hover {
-      background: #00ccaa;
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+      width: 100%; /* full-width for easy tapping */
     }
 
     .profile-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 0.8rem;
-      padding: 0.5rem;
-      background: #111;
-      border-radius: 8px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.5rem;
     }
 
-    /* ===== Slide Menu ===== */
+    .profile-item button {
+      width: 100%;
+    }
+
     .slide-menu {
-      position: fixed;
-      top: 0;
-      right: -220px;
-      width: 220px;
-      height: 100%;
-      background-color: #1a1a1a;
-      padding-top: 4rem;
-      box-shadow: -2px 0 12px rgba(0,0,0,0.5);
-      transition: right 0.3s ease;
-      z-index: 1000;
+      width: 260px; /* a bit wider for finger comfort */
+      right: -260px;
     }
-
-    .slide-menu a {
-      display: block;
-      padding: 12px 20px;
-      text-decoration: none;
-      color: #00ffc3;
-      font-weight: 500;
-      border-bottom: 1px solid #333;
-    }
-
-    .slide-menu a:hover {
-      background-color: #333;
-    }
-
-    .slide-menu .menu-header {
-      font-weight: bold;
-      font-size: 1.1rem;
-      padding: 12px 20px;
-      border-bottom: 1px solid #333;
-      cursor: default;
-    }
-
-    .menu-open { right: 0; }
-
-    .menu-btn {
-      background: none;
-      border: none;
-      color: #00ffc3;
-      font-size: 1.8rem;
-      cursor: pointer;
-      position: fixed;
-      top: 25px;
-      right: 20px;
-      z-index: 1100;
-    }
-
-    footer {
-      background: #0f0f0f;
-      text-align: center;
-      padding: 1rem;
-      font-size: 0.9rem;
-      color: #00ffc3;
-      margin-top: 2rem;
-    }
-
-    /* ===== Animations ===== */
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
-  </style>
+  }
+</style>
 </head>
 <body>
 
