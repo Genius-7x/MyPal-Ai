@@ -95,14 +95,14 @@
   .slide-menu {
     position: fixed;
     top: 0;
-    right: -220px;
-    width: 220px;
+    right: -260px;
+    width: 260px;
     height: 100%;
     background-color: #1a1a1a;
     padding-top: 4rem;
     box-shadow: -2px 0 12px rgba(0,0,0,0.5);
     transition: right 0.3s ease;
-    z-index: 1000;
+    z-index: 2000; /* higher than everything */
   }
 
   .slide-menu a {
@@ -132,12 +132,12 @@
     background: none;
     border: none;
     color: #00ffc3;
-    font-size: 1.8rem;
+    font-size: 2rem;
     cursor: pointer;
     position: fixed;
-    top: 25px;
+    top: 20px;
     right: 20px;
-    z-index: 1100;
+    z-index: 2100; /* always above header/main */
   }
 
   footer {
@@ -181,7 +181,7 @@
     .btn {
       padding: 0.5rem 1rem;
       font-size: 0.9rem;
-      width: 100%; /* full-width for easy tapping */
+      width: 100%;
     }
 
     .profile-item {
@@ -192,11 +192,6 @@
 
     .profile-item button {
       width: 100%;
-    }
-
-    .slide-menu {
-      width: 260px; /* a bit wider for finger comfort */
-      right: -260px;
     }
   }
 </style>
@@ -214,38 +209,37 @@
   </header>
 
   <main>
-  <!-- AI Profiles Section -->
-  <section class="form-section" id="aiProfilesSection">
-    <h2>AI Profiles</h2>
-    <div id="profileList"></div>
+    <!-- AI Profiles Section -->
+    <section class="form-section" id="aiProfilesSection">
+      <h2>AI Profiles</h2>
+      <div id="profileList"></div>
 
-    <label for="profileNameInput">New AI Name:</label>
-    <input type="text" id="profileNameInput" placeholder="e.g. Nova" />
+      <label for="profileNameInput">New AI Name:</label>
+      <input type="text" id="profileNameInput" placeholder="e.g. Nova" />
 
-    <label for="profilePersonalitySelect">Personality Style:</label>
-    <select id="profilePersonalitySelect">
-      <option value="confident">Confident</option>
-      <option value="calm">Calm</option>
-      <option value="playful">Playful</option>
-      <option value="empathetic">Empathetic</option>
-    </select>
+      <label for="profilePersonalitySelect">Personality Style:</label>
+      <select id="profilePersonalitySelect">
+        <option value="confident">Confident</option>
+        <option value="calm">Calm</option>
+        <option value="playful">Playful</option>
+        <option value="empathetic">Empathetic</option>
+      </select>
 
-    <button class="btn" id="addProfileBtn">Add Profile</button>
-  </section>
+      <button class="btn" id="addProfileBtn">Add Profile</button>
+    </section>
 
-  <!-- Plugins Section -->
-  <section class="form-section" id="pluginsSection">
-    <h2>Plugins</h2>
-    <!-- Rendered dynamically -->
-  </section>
+    <!-- Plugins Section -->
+    <section class="form-section" id="pluginsSection">
+      <h2>Plugins</h2>
+      <!-- Rendered dynamically -->
+    </section>
 
-  <!-- Stats Section -->
-  <section class="form-section" id="statsContainer">
-    <h2>Memory & Interaction Stats</h2>
-    <!-- Rendered dynamically -->
-  </section>
-</main>
-
+    <!-- Stats Section -->
+    <section class="form-section" id="statsContainer">
+      <h2>Memory & Interaction Stats</h2>
+      <!-- Rendered dynamically -->
+    </section>
+  </main>
 
   <footer>
     <p>© 2025 MyPal AI. All rights reserved.</p>
@@ -265,7 +259,7 @@
       window.dispatchEvent(event);
     }
 
-    function updateMenu(user) {
+    function buildMenu(user) {
       slideMenu.innerHTML = "";
       const menuHeader = document.createElement("div");
       menuHeader.className = "menu-header";
@@ -277,7 +271,7 @@
         { name: "Create", href: "create.html" },
         { name: "Your AI", href: "results.html" },
         { name: "Settings", href: "settings.html" },
-        { name: "About", href: "about.html" }, // ✅ About page added
+        { name: "About", href: "about.html" },
         { name: "Dashboard", href: "dashboard.html" },
       ];
 
@@ -313,12 +307,13 @@
       }
     }
 
-    menuBtn.onclick = () => {
+    // Toggle menu open/close
+    menuBtn.addEventListener("click", () => {
       slideMenu.classList.toggle("menu-open");
-      updateMenu(auth.currentUser);
-    };
+    });
 
-    onAuthStateChanged(auth, user => updateMenu(user));
+    // Keep menu updated with user state
+    onAuthStateChanged(auth, user => buildMenu(user));
   </script>
 </body>
 </html>

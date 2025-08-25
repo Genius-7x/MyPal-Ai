@@ -350,5 +350,50 @@
     "voice": "Google UK English Male",
     "personality": "playful",
     "plugins": []
+  },
+  {
+    "name": "Dave",
+    "voice": "Google US English",
+    "personality": "empathetic",
+    "plugins": [
+      "Therapist Mode"
+    ]
+  },
+  {
+    "name": "Dave",
+    "voice": "Google US English",
+    "personality": "empathetic",
+    "plugins": []
+  },
+  {
+    "name": "Dave",
+    "voice": "Google US English",
+    "personality": "empathetic",
+    "plugins": [
+      "Therapist Mode"
+    ]
+  },
+  {
+    "name": "Dave",
+    "voice": "Google US English",
+    "personality": "empathetic",
+    "plugins": [
+      "Therapist Mode",
+      "Study Mode"
+    ]
+  },
+  {
+    "name": "Dave",
+    "voice": "Google US English",
+    "personality": "empathetic",
+    "plugins": [
+      "Therapist Mode"
+    ]
+  },
+  {
+    "name": "Dave",
+    "voice": "Google US English",
+    "personality": "empathetic",
+    "plugins": []
   }
 ]
