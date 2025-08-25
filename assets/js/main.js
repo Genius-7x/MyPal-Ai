@@ -125,11 +125,41 @@ function speak(text, callback) {
   synth.speak(utterance);
 }
 
+// === Unified Send Function ===
+async function sendMessage(userText, isVoice = false) {
+  if (!userText) return;
+
+  const responseBox = document.getElementById("aiResponse");
+  const displayName = localStorage.getItem("mypal_username") || "Friend";
+
+  responseBox.innerHTML += `<p><strong>You:</strong> ${userText}</p>`;
+  document.getElementById("userInput").value = "";
+
+  if (!isInputSafe(userText)) {
+    responseBox.innerHTML += `<p>${getWarningMessage()}</p>`;
+    return;
+  }
+
+  const loadingMsg = `<p><em>${displayName} is thinking...</em></p>`;
+  responseBox.innerHTML += loadingMsg;
+  responseBox.scrollTop = responseBox.scrollHeight;
+
+  const aiReply = await getAIResponse(userText);
+
+  responseBox.innerHTML = responseBox.innerHTML.replace(
+    loadingMsg,
+    `<p><strong>${displayName}:</strong> ${aiReply}</p>`
+  );
+  responseBox.scrollTop = responseBox.scrollHeight;
+
+  if (isVoice) speak(aiReply); // ✅ only speak if voice input
+}
+
 // === Voice Command Handler ===
 function handleVoiceCommand(transcript) {
   const inputBox = document.getElementById("userInput");
   inputBox.value = transcript;
-  document.getElementById("sendBtn").click();
+  sendMessage(transcript, true); // mark as voice input
 }
 window.handleVoiceCommand = handleVoiceCommand;
 
@@ -171,7 +201,6 @@ function startWakeWordListener() {
     const now = Date.now();
 
     if (!wakeActive) {
-      // Wake word mode
       if (
         (wakeWords.some(word => transcript.includes(`${word} ${wakeName}`)) || transcript === wakeName)
         && now - lastWakeTime > 2000
@@ -180,7 +209,6 @@ function startWakeWordListener() {
         wakeActive = true;
         lastWakeTime = now;
 
-        // Strip wake word + respond immediately
         let command = transcript.replace(`hey ${wakeName}`, "")
                                 .replace(`hi ${wakeName}`, "")
                                 .replace(`hello ${wakeName}`, "")
@@ -195,7 +223,6 @@ function startWakeWordListener() {
           return;
         }
 
-        // Auto-reset if no command within 10s
         clearTimeout(wakeTimeout);
         wakeTimeout = setTimeout(() => {
           console.log("⌛ No command detected, back to wake mode.");
@@ -203,7 +230,6 @@ function startWakeWordListener() {
         }, 10000);
       }
     } else {
-      // Command mode (after wake word reply)
       console.log("🎤 Command:", transcript);
       handleVoiceCommand(transcript);
       wakeActive = false;
@@ -232,35 +258,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const displayName = localStorage.getItem("mypal_username") || "Friend";
   responseBox.innerHTML = `<p>I'm <strong>${displayName}</strong>, your personal AI. Ask me anything!</p>`;
 
-  sendBtn.addEventListener("click", async () => {
-    const userText = inputBox.value.trim();
-    if (!userText) return;
-
-    responseBox.innerHTML += `<p><strong>You:</strong> ${userText}</p>`;
-    inputBox.value = "";
-
-    if (!isInputSafe(userText)) {
-      responseBox.innerHTML += `<p>${getWarningMessage()}</p>`;
-      return;
-    }
-
-    const loadingMsg = `<p><em>${displayName} is thinking...</em></p>`;
-    responseBox.innerHTML += loadingMsg;
-    responseBox.scrollTop = responseBox.scrollHeight;
-
-    const aiReply = await getAIResponse(userText);
-
-    responseBox.innerHTML = responseBox.innerHTML.replace(
-      loadingMsg,
-      `<p><strong>${displayName}:</strong> ${aiReply}</p>`
-    );
-    responseBox.scrollTop = responseBox.scrollHeight;
-
-    speak(aiReply);
-  });
-
+  sendBtn.addEventListener("click", () => sendMessage(inputBox.value, false));
   inputBox.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") sendBtn.click();
+    if (e.key === "Enter") sendMessage(inputBox.value, false);
   });
 
   // Start wake word listener automatically

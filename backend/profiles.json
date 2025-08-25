@@ -1,0 +1,336 @@
+[
+  {
+    "name": "java",
+    "personality": "playful"
+  },
+  {
+    "name": "David",
+    "personality": "calm"
+  },
+  {
+    "name": "Java",
+    "personality": "confident",
+    "plugins": []
+  },
+  {
+    "name": "Java",
+    "personality": "confident",
+    "plugins": [
+      "Study Mode"
+    ]
+  },
+  {
+    "name": "Java",
+    "personality": "confident",
+    "plugins": [
+      "Study Mode",
+      "Therapist Mode"
+    ]
+  },
+  {
+    "name": "David",
+    "personality": "playful",
+    "plugins": []
+  },
+  {
+    "name": "Nova",
+    "personality": "calm",
+    "plugins": []
+  },
+  {
+    "name": "Java",
+    "personality": "confident",
+    "plugins": [
+      "Therapist Mode"
+    ]
+  },
+  {
+    "name": "Java",
+    "personality": "confident",
+    "plugins": [
+      "Therapist Mode"
+    ]
+  },
+  {
+    "name": "Java",
+    "personality": "confident",
+    "plugins": [
+      "Therapist Mode"
+    ]
+  },
+  {
+    "name": "David",
+    "personality": "playful",
+    "plugins": [
+      "Therapist Mode"
+    ]
+  },
+  {
+    "name": "David",
+    "personality": "playful",
+    "plugins": [
+      "Therapist Mode"
+    ]
+  },
+  {
+    "name": "David",
+    "personality": "playful",
+    "plugins": [
+      "Study Mode"
+    ]
+  },
+  {
+    "name": "David",
+    "personality": "playful",
+    "plugins": [
+      "Study Mode"
+    ]
+  },
+  {
+    "name": "David",
+    "personality": "playful",
+    "plugins": [
+      "Therapist Mode"
+    ]
+  },
+  {
+    "name": "Nova",
+    "personality": "calm",
+    "plugins": [
+      "Study Mode"
+    ]
+  },
+  {
+    "name": "Java",
+    "personality": "confident",
+    "plugins": []
+  },
+  {
+    "name": "Java",
+    "personality": "confident",
+    "plugins": [
+      "Therapist Mode",
+      "Study Mode"
+    ]
+  },
+  {
+    "name": "Java",
+    "personality": "confident",
+    "plugins": [
+      "Therapist Mode",
+      "Study Mode"
+    ]
+  },
+  {
+    "name": "David",
+    "personality": "playful",
+    "plugins": [
+      "Therapist Mode",
+      "Study Mode"
+    ]
+  },
+  {
+    "name": "David",
+    "personality": "playful",
+    "plugins": [
+      "Therapist Mode",
+      "Study Mode"
+    ]
+  },
+  {
+    "name": "Nova",
+    "personality": "calm",
+    "plugins": [
+      "Study Mode",
+      "Therapist Mode"
+    ]
+  },
+  {
+    "name": "Nova",
+    "personality": "calm",
+    "plugins": [
+      "Study Mode",
+      "Therapist Mode"
+    ]
+  },
+  {
+    "name": "Nova",
+    "personality": "calm",
+    "plugins": [
+      "Study Mode",
+      "Therapist Mode"
+    ]
+  },
+  {
+    "name": "Nova",
+    "personality": "calm",
+    "plugins": [
+      "Therapist Mode"
+    ]
+  },
+  {
+    "name": "Nova",
+    "personality": "calm",
+    "plugins": []
+  },
+  {
+    "name": "Nova",
+    "personality": "calm",
+    "plugins": [
+      "Study Mode"
+    ]
+  },
+  {
+    "name": "Nova",
+    "personality": "calm",
+    "plugins": [
+      "Study Mode",
+      "Therapist Mode"
+    ]
+  },
+  {
+    "name": "Nova",
+    "personality": "calm",
+    "plugins": [
+      "Therapist Mode"
+    ]
+  },
+  {
+    "name": "Nova",
+    "personality": "calm",
+    "plugins": [
+      "Study Mode"
+    ]
+  },
+  {
+    "name": "Nova",
+    "personality": "calm",
+    "plugins": []
+  },
+  {
+    "name": "Nova",
+    "personality": "calm",
+    "plugins": [
+      "Study Mode"
+    ]
+  },
+  {
+    "name": "Nova",
+    "personality": "calm",
+    "plugins": []
+  },
+  {
+    "name": "Nova",
+    "personality": "calm",
+    "plugins": [
+      "Study Mode"
+    ]
+  },
+  {
+    "name": "Nova",
+    "personality": "calm",
+    "plugins": [
+      "Study Mode"
+    ]
+  },
+  {
+    "name": "Nova",
+    "personality": "calm",
+    "plugins": []
+  },
+  {
+    "name": "Nova",
+    "personality": "calm",
+    "plugins": [
+      "Study Mode",
+      "Therapist Mode"
+    ]
+  },
+  {
+    "name": "Nova",
+    "personality": "calm",
+    "plugins": [
+      "Study Mode"
+    ]
+  },
+  {
+    "name": "Nova",
+    "personality": "calm",
+    "plugins": [
+      "Therapist Mode"
+    ]
+  },
+  {
+    "name": "Nova",
+    "personality": "calm",
+    "plugins": [
+      "Therapist Mode",
+      "Study Mode"
+    ]
+  },
+  {
+    "name": "Nova",
+    "personality": "calm",
+    "plugins": [
+      "Therapist Mode"
+    ]
+  },
+  {
+    "name": "Nova",
+    "personality": "calm",
+    "plugins": []
+  },
+  {
+    "name": "Nova",
+    "personality": "calm",
+    "plugins": [
+      "Study Mode"
+    ]
+  },
+  {
+    "name": "Nova",
+    "personality": "calm",
+    "plugins": [
+      "Study Mode",
+      "Therapist Mode"
+    ]
+  },
+  {
+    "name": "Nova",
+    "personality": "calm",
+    "plugins": [
+      "Therapist Mode"
+    ]
+  },
+  {
+    "name": "Nova",
+    "personality": "calm",
+    "plugins": []
+  },
+  {
+    "name": "Nova",
+    "personality": "calm",
+    "plugins": [
+      "Study Mode"
+    ]
+  },
+  {
+    "name": "David",
+    "personality": "playful",
+    "plugins": [
+      "Study Mode"
+    ]
+  },
+  {
+    "name": "Java",
+    "personality": "confident",
+    "plugins": [
+      "Therapist Mode"
+    ]
+  },
+  {
+    "name": "Dave",
+    "personality": "empathetic",
+    "plugins": []
+  }
+]

@@ -85,15 +85,21 @@ footer {
 
 .input-box {
   display: flex;
-  gap: 1rem;
+  align-items: flex-end; /* aligns buttons with textarea */
+  gap: 0.5rem;
 }
 
-.input-box input {
+.input-box textarea {
   flex: 1;
   padding: 0.75rem;
   border-radius: 8px;
   border: none;
   font-size: 1rem;
+  resize: none;        /* user can’t manually drag; auto-grow handles it */
+  min-height: 75px;
+  max-height: 150px;   /* prevent excessive growth */
+  overflow-y: auto;
+  box-sizing: border-box;
 }
 
 /* ==============================

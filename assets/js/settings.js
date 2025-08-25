@@ -6,13 +6,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const synth = window.speechSynthesis;
   let voices = [];
 
-  // Load voices
+  // Load available voices
   function loadVoices() {
     voices = synth.getVoices();
   }
   window.speechSynthesis.onvoiceschanged = loadVoices;
+  loadVoices();
 
-  // Speak function
+  // Speak preview function
   function speakPreview(text, selectedVoiceName) {
     if (!text) return;
     const utterance = new SpeechSynthesisUtterance(text);
@@ -22,52 +23,86 @@ document.addEventListener("DOMContentLoaded", () => {
     synth.speak(utterance);
   }
 
-  // Update preview text (no personality style anymore)
-  function updatePreview(settings, speak = false) {
-    const name = settings.name || "MyPal";
-    const voice = settings.voice || "default";
+  // Update preview text and optionally speak
+  function updatePreview(profile, speak = false) {
+    const name = profile.name || "MyPal";
+    const voice = profile.voice || "default";
 
-    const message = `Hi! I'm ${name}, your AI companion.`; // ✅ cleaned up
+    const message = `Hi! I'm ${name}, your AI companion.`;
     previewBox.textContent = message;
 
-    if (speak) {
-      speakPreview(message, voice);
+    if (speak) speakPreview(message, voice);
+  }
+
+  // Load current profile or create default
+  function loadActiveProfile() {
+    let profile = JSON.parse(localStorage.getItem("myPalAICurrentProfile"));
+    if (!profile) {
+      profile = { name: "", voice: "default", personality: "confident" };
+      localStorage.setItem("myPalAICurrentProfile", JSON.stringify(profile));
     }
+
+    aiNameInput.value = profile.name || "";
+    form.voice.value = profile.voice || "default";
+    form.personality.value = profile.personality || "confident";
+
+    // Sync name for main.js / results.html
+    if (profile.name) localStorage.setItem("mypal_username", profile.name);
+
+    updatePreview(profile, false);
   }
 
-  // Load saved settings
-  const savedSettings = JSON.parse(localStorage.getItem("mypalSettings"));
-  if (savedSettings) {
-    aiNameInput.value = savedSettings.name || "";
-    form.voice.value = savedSettings.voice || "default";
-    form.personality.value = savedSettings.personality || "confident";
-    updatePreview(savedSettings, false); // just text, no voice
-  }
+  loadActiveProfile();
 
-  // Handle form submit (Save)
-  form.addEventListener("submit", (e) => {
+  // Save settings handler
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const aiName = aiNameInput.value.trim();
-    const settings = {
-      name: aiName,
+
+    const profile = {
+      name: aiNameInput.value.trim(),
       voice: form.voice.value,
-      personality: form.personality.value, // still saved but not shown in preview
+      personality: form.personality.value,
     };
 
-    localStorage.setItem("mypalSettings", JSON.stringify(settings));
-    localStorage.setItem("mypal_username", aiName);
+    // Update localStorage
+    localStorage.setItem("myPalAICurrentProfile", JSON.stringify(profile));
+    localStorage.setItem("mypal_username", profile.name); // ✅ sync for results.html
 
-    updatePreview(settings, true); // ✅ only speak here
+    // Update backend profile
+    try {
+      await fetch("http://localhost:3000/api/profiles/active", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(profile)
+      });
+    } catch (err) {
+      console.warn("Backend update failed, saved locally only.", err);
+    }
+
+    updatePreview(profile, true);
     alert("Settings saved successfully!");
   });
 
-  // Handle reset
-  resetBtn.addEventListener("click", () => {
+  // Reset settings handler
+  resetBtn.addEventListener("click", async () => {
+    const defaultProfile = { name: "", voice: "default", personality: "confident" };
+    localStorage.setItem("myPalAICurrentProfile", JSON.stringify(defaultProfile));
+    localStorage.setItem("mypal_username", ""); // ✅ reset for results.html
+
+    // Optionally reset backend profile
+    try {
+      await fetch("http://localhost:3000/api/profiles/active", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(defaultProfile)
+      });
+    } catch (err) {
+      console.warn("Backend reset failed, local only.", err);
+    }
+
     aiNameInput.value = "";
     form.voice.value = "default";
     form.personality.value = "confident";
-    localStorage.removeItem("mypalSettings");
-    localStorage.removeItem("mypal_username");
     previewBox.textContent = "Hello! I'm your new AI companion 💬";
   });
 });

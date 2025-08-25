@@ -2,200 +2,392 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Settings | MyPal AI</title>
-  <link rel="stylesheet" href="assets/css/style.css">
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: #0d0d0d;
-      color: #f2f2f2;
-    }
+  <link rel="stylesheet" href="assets/css/style.css" />
 
-    header {
-      background: linear-gradient(to right, #0f0f0f, #1a1a1a);
-      padding: 4rem 2rem 2rem 2rem;
-      text-align: center;
-      position: relative;
-      animation: fadeInDown 1s ease-in-out;
-    }
+  <meta name="theme-color" content="#00ffc3" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
-    header h1 { font-size: 2rem; margin: 0; color: #ffffff; }
-    main, .form-section {
-      max-width: 600px;
-      margin: 2rem auto;
-      padding: 2rem;
-      background: #1a1a1a;
-      border-radius: 12px;
-      box-shadow: 0 0 10px #00ffc3;
-      animation: fadeIn 2s ease-in;
-    }
+ <style>
+  /* ===== Body & Layout ===== */
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0d0d0d;
+    color: #f2f2f2;
+    line-height: 1.6;
+  }
 
-    label {
-      display: block;
-      margin-top: 1.5rem;
-      margin-bottom: 0.5rem;
-      font-weight: bold;
-      color: #00ffc3;
-    }
+  header {
+    background: linear-gradient(to right, #0f0f0f, #1a1a1a);
+    padding: 4rem 2rem 2rem;
+    text-align: center;
+    animation: fadeInDown 1s ease-in-out;
+  }
 
-    input[type="text"], select {
-      width: 100%;
-      padding: 0.75rem;
-      border-radius: 8px;
-      border: none;
-      font-size: 1rem;
-      background: #efebeb;
-      color: #100f0f;
-    }
+  header h1 {
+    font-size: 2.5rem;
+    margin: 0;
+    color: #fff;
+  }
 
-    .btn {
-      margin-top: 2rem;
-      padding: 0.6rem 1.2rem;
-      background: #00ffc3;
-      color: #000;
-      border: none;
-      border-radius: 8px;
-      font-weight: bold;
-      font-size: 0.95rem;
-      transition: background 0.3s ease;
-      display: inline-block;
-    }
+  main {
+    padding: 2rem;
+    animation: fadeIn 1.5s ease-in;
+    max-width: 600px;
+    margin: 2rem auto;
+  }
 
-    .btn:hover { background: #00ccaa; }
+  .form-section {
+    background: #1a1a1a;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 0 10px #00ffc3;
+  }
 
-    .preview-box {
-      margin-top: 2rem;
-      padding: 1rem;
-      background: #0f0f0f;
-      border-radius: 8px;
-      color: #00ffc3;
-    }
+  label {
+    display: block;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    color: #00ffc3;
+  }
 
-    footer {
-      background: #0f0f0f;
-      text-align: center;
-      padding: 1rem;
-      color: #00ffc3;
-      font-size: 0.9rem;
-      animation: fadeInUp 2s ease-in-out;
-    }
+  input[type="text"],
+  select {
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 8px;
+    border: none;
+    font-size: 1rem;
+    background: #efebeb;
+    color: #100f0f;
+  }
 
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .btn {
+    margin-top: 2rem;
+    padding: 0.6rem 1.2rem;
+    background: #00ffc3;
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    transition: background 0.3s ease;
+    cursor: pointer;
+  }
 
-    /* ===== Slide-in Right Menu ===== */
-    .slide-menu {
-      position: fixed;
-      top: 0;
-      right: -220px;
-      width: 220px;
-      height: 100%;
-      background-color: #1a1a1a;
-      padding-top: 4rem;
-      box-shadow: -2px 0 12px rgba(0,0,0,0.5);
-      transition: right 0.3s ease;
-      z-index: 1000;
-    }
+  .btn:hover {
+    background: #00ccaa;
+  }
 
-    .slide-menu a {
-      display: block;
-      padding: 12px 20px;
-      text-decoration: none;
-      color: #00ffc3;
-      font-weight: 500;
-      border-bottom: 1px solid #333;
-      transition: background 0.2s;
-    }
+  .preview-box {
+    margin-top: 2rem;
+    padding: 1rem;
+    background: #0f0f0f;
+    border-radius: 8px;
+    color: #00ffc3;
+  }
 
-    .slide-menu a:hover { background-color: #333; }
+  footer {
+    background: #0f0f0f;
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.9rem;
+    color: #00ffc3;
+  }
 
-    .slide-menu .menu-header {
-      font-weight: bold;
-      font-size: 1.1rem;
-      padding: 12px 20px;
-      border-bottom: 1px solid #333;
-      cursor: default;
-    }
+  /* ===== Animations ===== */
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
 
-    .menu-open { right: 0; }
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 
-    /* Hamburger Menu Button */
-    .menu-btn {
-      background: none;
-      border: none;
-      color: #00ffc3;
-      font-size: 1.8rem;
-      cursor: pointer;
-      position: fixed;
-      top: 25px;
-      right: 20px;
-      z-index: 1100;
-    }
-  </style>
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== Slide Menu ===== */
+  .slide-menu {
+    position: fixed;
+    top: 0;
+    right: -220px;
+    width: 220px;
+    height: 100%;
+    background-color: #1a1a1a;
+    padding-top: 4rem;
+    box-shadow: -2px 0 12px rgba(0,0,0,0.5);
+    transition: right 0.3s ease;
+    z-index: 1000;
+  }
+
+  .slide-menu a {
+    display: block;
+    padding: 12px 20px;
+    text-decoration: none;
+    color: #00ffc3;
+    font-weight: 500;
+    border-bottom: 1px solid #333;
+  }
+
+  .slide-menu a:hover {
+    background-color: #333;
+  }
+
+  .slide-menu .menu-header {
+    font-weight: bold;
+    font-size: 1.1rem;
+    padding: 12px 20px;
+    border-bottom: 1px solid #333;
+    cursor: default;
+  }
+
+  .menu-open {
+    right: 0;
+  }
+
+  .menu-btn {
+    background: none;
+    border: none;
+    color: #00ffc3;
+    font-size: 1.8rem;
+    cursor: pointer;
+    position: fixed;
+    top: 25px;
+    right: 20px;
+    z-index: 1100;
+  }
+
+  /* ===== Modal Auth ===== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    place-items: center;
+    z-index: 2000;
+    padding: 16px;
+  }
+
+  .modal-box {
+    background: #111;
+    padding: 22px;
+    border-radius: 14px;
+    width: min(92vw, 360px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    color: #fff;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+  }
+
+  .modal-box h2 {
+    margin: 0;
+    color: #00f5a0;
+    letter-spacing: 0.3px;
+  }
+
+  .input-group {
+    position: relative;
+    width: 75%;
+  }
+
+  .input-group input {
+    width: 85%;
+    padding: 10px 36px 10px 12px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    background: #1f1f1f;
+    color: #fff;
+    font-size: 0.95rem;
+  }
+
+  .input-group .toggle-pass {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #aaa;
+    user-select: none;
+  }
+
+  .modal-actions {
+    width: 75%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    gap: 8px;
+  }
+
+  .modal-actions a {
+    color: #00f5a0;
+    text-decoration: none;
+  }
+
+  .submit-btn {
+    width: 75%;
+    padding: 10px 12px;
+    background: #00f5a0;
+    color: #000;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.06s ease;
+  }
+
+  .submit-btn:active {
+    transform: translateY(1px);
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #ddd;
+  }
+
+  .switch-auth {
+    margin-top: 2px;
+    font-size: 0.92rem;
+  }
+
+  .switch-auth a {
+    color: #00f5a0;
+    text-decoration: none;
+  }
+</style>
+
 </head>
 <body>
-  <!-- Hamburger Menu Button -->
-  <button class="menu-btn" id="menuBtn">☰</button>
 
-  <!-- Slide-in Menu -->
+  <button class="menu-btn" id="menuBtn">☰</button>
   <div class="slide-menu" id="slideMenu"></div>
 
   <header>
     <h1>MyPal AI Settings</h1>
   </header>
 
-  <section class="form-section">
-    <form id="settingsForm">
-      <div class="form-group">
-        <label for="aiNameInput">AI Name:</label>
-        <input type="text" id="aiNameInput" name="aiName" placeholder="e.g. Nova" required />
+  <main>
+    <section class="form-section">
+      <form id="settingsForm">
+        <div class="form-group">
+          <label for="aiNameInput">AI Name:</label>
+          <input type="text" id="aiNameInput" name="aiName" placeholder="e.g. Nova" required />
+        </div>
+
+        <div class="form-group">
+          <label for="voice">Voice Type:</label>
+          <select id="voice" name="voice" required>
+            <option value="default">Default</option>
+            <option value="Google UK English Female">Female</option>
+            <option value="Google UK English Male">Male</option>
+            <option value="Google US English">Robotic</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="personality">Personality Style:</label>
+          <select id="personality" name="personality" required>
+            <option value="confident">Confident</option>
+            <option value="calm">Calm</option>
+            <option value="playful">Playful</option>
+            <option value="empathetic">Empathetic</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn">Save Settings</button>
+        <button type="button" class="btn" id="resetBtn">Reset to Default</button>
+      </form>
+
+      <div class="preview-box">
+        <h3>Preview:</h3>
+        <p id="previewMessage">Hello! I'm your new AI companion 💬</p>
       </div>
+    </section>
+  </main>
 
-      <div class="form-group">
-        <label for="voice">Voice Type:</label>
-        <select id="voice" name="voice" required>
-          <option value="default">Default</option>
-          <option value="Google UK English Female">Female</option>
-          <option value="Google UK English Male">Male</option>
-          <option value="Google US English">Robotic</option>
-        </select>
+  <!-- Auth Modal -->
+  <div class="modal-overlay" id="authModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <span class="close-btn" onclick="closeModal()">×</span>
+      <h2 id="modalTitle">Login</h2>
+      <div class="input-group"><input type="email" id="authEmail" placeholder="Email" required></div>
+      <div class="input-group"><input type="password" id="authPassword" placeholder="Password" required><span class="toggle-pass" onclick="togglePassword()">👁</span></div>
+      <div class="modal-actions">
+        <label><input type="checkbox" id="rememberMe"> Remember me</label>
       </div>
-
-      <div class="form-group">
-        <label for="personality">Personality Style:</label>
-        <select id="personality" name="personality" required>
-          <option value="confident">Confident</option>
-          <option value="calm">Calm</option>
-          <option value="playful">Playful</option>
-          <option value="empathetic">Empathetic</option>
-        </select>
-      </div>
-
-      <button type="submit" class="btn">Save Settings</button>
-      <button type="button" class="btn" id="resetBtn">Reset to Default</button>
-    </form>
-
-    <div class="preview-box">
-      <h3>Preview:</h3>
-      <p id="previewMessage">Hello! I'm your new AI companion 💬</p>
+      <button class="submit-btn" id="authSubmit">Login</button>
+      <p class="switch-auth" id="switchAuthText">Don't have an account? <a href="#" id="toggleAuthLink">Register</a></p>
     </div>
-  </section>
+  </div>
 
   <footer>
     <p>© 2025 MyPal AI. All rights reserved.</p>
   </footer>
 
-  <!-- Firebase + Auth + Slide Menu -->
   <script type="module">
-    import { auth, login, signup, logout } from "./assets/js/auth.js";
-    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+    import { auth, login, signup, logout } from './assets/js/auth.js';
+    import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
 
     const menuBtn = document.getElementById("menuBtn");
     const slideMenu = document.getElementById("slideMenu");
+    const modal = document.getElementById("authModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const emailField = document.getElementById("authEmail");
+    const passField = document.getElementById("authPassword");
+    const submitBtn = document.getElementById("authSubmit");
+    const switchAuthText = document.getElementById("switchAuthText");
+
+    let authMode = "Login";
+
+    function openModal(mode) {
+      authMode = mode;
+      modalTitle.textContent = mode;
+      submitBtn.textContent = mode;
+      updateSwitchText();
+      modal.style.display = "grid";
+    }
+    window.openModal = openModal;
+
+    window.closeModal = () => { modal.style.display = "none"; };
+    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+    window.togglePassword = () => { passField.type = passField.type === "password" ? "text" : "password"; };
+
+    function updateSwitchText() {
+      if (authMode === "Login") switchAuthText.innerHTML = `Don't have an account? <a href="#" id="toggleAuthLink">Register</a>`;
+      else switchAuthText.innerHTML = `Already registered? <a href="#" id="toggleAuthLink">Sign In</a>`;
+      document.getElementById("toggleAuthLink").onclick = e => { e.preventDefault(); authMode = (authMode === "Login") ? "Register" : "Login"; modalTitle.textContent = authMode; submitBtn.textContent = authMode; updateSwitchText(); };
+    }
+
+    submitBtn.onclick = async () => {
+      const email = emailField.value;
+      const password = passField.value;
+      try {
+        if(authMode === "Login") await login(email,password);
+        else await signup(email,password);
+        alert(authMode === "Login" ? "Logged in!" : "Signed up!");
+        closeModal();
+        slideMenu.classList.remove("menu-open");
+      } catch(err){ alert(err.message); }
+    };
 
     function updateMenu(user) {
       slideMenu.innerHTML = "";
@@ -211,62 +403,38 @@
         { name: "Settings", href: "settings.html" },
         { name: "About", href: "about.html" }
       ];
-      links.forEach(link => {
-        const a = document.createElement("a");
-        a.href = link.href;
-        a.textContent = link.name;
-        slideMenu.appendChild(a);
-      });
+      links.forEach(link => { const a = document.createElement("a"); a.href = link.href; a.textContent = link.name; slideMenu.appendChild(a); });
 
-      if (user) {
+      if(user) {
         const dashboard = document.createElement("a");
         dashboard.href = "dashboard.html";
         dashboard.textContent = "Dashboard";
         slideMenu.appendChild(dashboard);
-
         const signOut = document.createElement("a");
         signOut.href = "#";
         signOut.textContent = "Sign Out";
-        signOut.onclick = async () => {
-          await logout();
-          alert("Logged out");
-          slideMenu.classList.remove("menu-open");
-        };
+        signOut.onclick = async () => { await logout(); alert("Logged out"); slideMenu.classList.remove("menu-open"); };
         slideMenu.appendChild(signOut);
       } else {
         const loginLink = document.createElement("a");
         loginLink.href = "#";
         loginLink.textContent = "Sign In";
-        loginLink.onclick = async () => {
-          const email = prompt("Enter email:");
-          const password = prompt("Enter password:");
-          try { await login(email, password); alert("Logged in!"); slideMenu.classList.remove("menu-open"); }
-          catch(err) { alert(err.message); }
-        };
+        loginLink.onclick = () => openModal("Login");
         slideMenu.appendChild(loginLink);
 
         const signupLink = document.createElement("a");
         signupLink.href = "#";
         signupLink.textContent = "Sign Up";
-        signupLink.onclick = async () => {
-          const email = prompt("Enter email:");
-          const password = prompt("Enter password:");
-          try { await signup(email, password); alert("Signed up!"); slideMenu.classList.remove("menu-open"); }
-          catch(err) { alert(err.message); }
-        };
+        signupLink.onclick = () => openModal("Register");
         slideMenu.appendChild(signupLink);
       }
     }
 
-    menuBtn.onclick = () => {
-      slideMenu.classList.toggle("menu-open");
-      updateMenu(auth.currentUser);
-    };
-
-    onAuthStateChanged(auth, (user) => { updateMenu(user); });
+    menuBtn.onclick = () => { slideMenu.classList.toggle("menu-open"); updateMenu(auth.currentUser); };
+    onAuthStateChanged(auth, user => updateMenu(user));
   </script>
 
   <script src="assets/js/settings.js"></script>
-  <script type="module" src="assets/js/firebase.js"></script>
+  <script type="module" src="assets/js/firebaseConfig.js"></script>
 </body>
 </html>

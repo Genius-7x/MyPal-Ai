@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | MyPal AI</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <meta name="theme-color" content="#00ffc3" />
+
+  <style>
+    /* ===== Body & Layout ===== */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0d0d0d;
+      color: #f2f2f2;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(to right, #0f0f0f, #1a1a1a);
+      padding: 4rem 2rem 2rem;
+      text-align: center;
+      animation: fadeInDown 1s ease-in-out;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin: 0;
+      color: #fff;
+    }
+
+    main {
+      padding: 2rem;
+      animation: fadeIn 1.5s ease-in;
+      max-width: 600px;
+      margin: 2rem auto;
+    }
+
+    .form-section {
+      background: #1a1a1a;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 0 10px #00ffc3;
+      margin-bottom: 2rem;
+    }
+
+    label {
+      display: block;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+      color: #00ffc3;
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+      background: #efebeb;
+      color: #100f0f;
+    }
+
+    .btn {
+      margin-top: 1rem;
+      padding: 0.6rem 1.2rem;
+      background: #00ffc3;
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #00ccaa;
+    }
+
+    .profile-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.8rem;
+      padding: 0.5rem;
+      background: #111;
+      border-radius: 8px;
+    }
+
+    /* ===== Slide Menu ===== */
+    .slide-menu {
+      position: fixed;
+      top: 0;
+      right: -220px;
+      width: 220px;
+      height: 100%;
+      background-color: #1a1a1a;
+      padding-top: 4rem;
+      box-shadow: -2px 0 12px rgba(0,0,0,0.5);
+      transition: right 0.3s ease;
+      z-index: 1000;
+    }
+
+    .slide-menu a {
+      display: block;
+      padding: 12px 20px;
+      text-decoration: none;
+      color: #00ffc3;
+      font-weight: 500;
+      border-bottom: 1px solid #333;
+    }
+
+    .slide-menu a:hover {
+      background-color: #333;
+    }
+
+    .slide-menu .menu-header {
+      font-weight: bold;
+      font-size: 1.1rem;
+      padding: 12px 20px;
+      border-bottom: 1px solid #333;
+      cursor: default;
+    }
+
+    .menu-open { right: 0; }
+
+    .menu-btn {
+      background: none;
+      border: none;
+      color: #00ffc3;
+      font-size: 1.8rem;
+      cursor: pointer;
+      position: fixed;
+      top: 25px;
+      right: 20px;
+      z-index: 1100;
+    }
+
+    footer {
+      background: #0f0f0f;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+      color: #00ffc3;
+      margin-top: 2rem;
+    }
+
+    /* ===== Animations ===== */
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+
+  <!-- Menu Button -->
+  <button class="menu-btn" id="menuBtn">☰</button>
+
+  <!-- Slide Menu -->
+  <div class="slide-menu" id="slideMenu"></div>
+
+  <header>
+    <h1>MyPal AI Dashboard</h1>
+  </header>
+
+  <main>
+  <!-- AI Profiles Section -->
+  <section class="form-section" id="aiProfilesSection">
+    <h2>AI Profiles</h2>
+    <div id="profileList"></div>
+
+    <label for="profileNameInput">New AI Name:</label>
+    <input type="text" id="profileNameInput" placeholder="e.g. Nova" />
+
+    <label for="profilePersonalitySelect">Personality Style:</label>
+    <select id="profilePersonalitySelect">
+      <option value="confident">Confident</option>
+      <option value="calm">Calm</option>
+      <option value="playful">Playful</option>
+      <option value="empathetic">Empathetic</option>
+    </select>
+
+    <button class="btn" id="addProfileBtn">Add Profile</button>
+  </section>
+
+  <!-- Plugins Section -->
+  <section class="form-section" id="pluginsSection">
+    <h2>Plugins</h2>
+    <!-- Rendered dynamically -->
+  </section>
+
+  <!-- Stats Section -->
+  <section class="form-section" id="statsContainer">
+    <h2>Memory & Interaction Stats</h2>
+    <!-- Rendered dynamically -->
+  </section>
+</main>
+
+
+  <footer>
+    <p>© 2025 MyPal AI. All rights reserved.</p>
+  </footer>
+
+  <!-- ===== Scripts ===== -->
+  <script src="assets/js/dashboard.js"></script>
+  <script type="module">
+    import { auth, login, signup, logout } from './assets/js/auth.js';
+    import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
+
+    const menuBtn = document.getElementById("menuBtn");
+    const slideMenu = document.getElementById("slideMenu");
+
+    function openModal(mode) {
+      const event = new CustomEvent('openAuthModal', { detail: { mode } });
+      window.dispatchEvent(event);
+    }
+
+    function updateMenu(user) {
+      slideMenu.innerHTML = "";
+      const menuHeader = document.createElement("div");
+      menuHeader.className = "menu-header";
+      menuHeader.textContent = " Menu";
+      slideMenu.appendChild(menuHeader);
+
+      const links = [
+        { name: "Home", href: "index.html" },
+        { name: "Create", href: "create.html" },
+        { name: "Your AI", href: "results.html" },
+        { name: "Settings", href: "settings.html" },
+        { name: "About", href: "about.html" }, // ✅ About page added
+        { name: "Dashboard", href: "dashboard.html" },
+      ];
+
+      links.forEach(link => {
+        const a = document.createElement("a");
+        a.href = link.href;
+        a.textContent = link.name;
+        slideMenu.appendChild(a);
+      });
+
+      if (user) {
+        const signOut = document.createElement("a");
+        signOut.href = "#";
+        signOut.textContent = "Sign Out";
+        signOut.onclick = async () => {
+          await logout();
+          alert("Logged out");
+          slideMenu.classList.remove("menu-open");
+        };
+        slideMenu.appendChild(signOut);
+      } else {
+        const loginLink = document.createElement("a");
+        loginLink.href = "#";
+        loginLink.textContent = "Sign In";
+        loginLink.onclick = () => openModal("Login");
+        slideMenu.appendChild(loginLink);
+
+        const signupLink = document.createElement("a");
+        signupLink.href = "#";
+        signupLink.textContent = "Sign Up";
+        signupLink.onclick = () => openModal("Register");
+        slideMenu.appendChild(signupLink);
+      }
+    }
+
+    menuBtn.onclick = () => {
+      slideMenu.classList.toggle("menu-open");
+      updateMenu(auth.currentUser);
+    };
+
+    onAuthStateChanged(auth, user => updateMenu(user));
+  </script>
+</body>
+</html>

@@ -141,6 +141,96 @@
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ===== Modal (auth) ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      place-items: center;
+      z-index: 2000;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: #111;
+      padding: 22px;
+      border-radius: 14px;
+      width: min(92vw, 360px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      color: #fff;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .modal-box h2 {
+      margin: 0;
+      color: #00f5a0;
+      letter-spacing: 0.3px;
+    }
+
+    .input-group { position: relative; width: 75%; }
+
+    .input-group input {
+      width: 85%;
+      padding: 10px 36px 10px 12px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      background: #1f1f1f;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+
+    .input-group .toggle-pass {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #aaa;
+      user-select: none;
+    }
+
+    .modal-actions {
+      width: 75%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      gap: 8px;
+    }
+
+    .modal-actions a { color: #00f5a0; text-decoration: none; }
+
+    .submit-btn {
+      width: 75%;
+      padding: 10px 12px;
+      background: #00f5a0;
+      color: #000;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .06s ease;
+    }
+    .submit-btn:active { transform: translateY(1px); }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: #ddd;
+    }
+
+    .switch-auth { margin-top: 2px; font-size: 0.92rem; }
+    .switch-auth a { color: #00f5a0; text-decoration: none; }
   </style>
 </head>
 <body>
@@ -191,6 +281,29 @@
     </section>
   </main>
 
+  <!-- Auth Modal -->
+  <div class="modal-overlay" id="authModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <span class="close-btn" onclick="closeModal()">×</span>
+      <h2 id="modalTitle">Login</h2>
+      <div class="input-group">
+        <input type="email" id="authEmail" placeholder="Email" required>
+      </div>
+      <div class="input-group">
+        <input type="password" id="authPassword" placeholder="Password" required>
+        <span class="toggle-pass" onclick="togglePassword()">👁</span>
+      </div>
+      <div class="modal-actions">
+        <label><input type="checkbox" id="rememberMe"> Remember me</label>
+        <a href="#" id="forgotPasswordLink">Forgot Password?</a>
+      </div>
+      <button class="submit-btn" id="authSubmit">Login</button>
+      <p class="switch-auth" id="switchAuthText">
+        Don't have an account? <a href="#" id="toggleAuthLink">Register</a>
+      </p>
+    </div>
+  </div>
+
   <footer>
     <p>© 2025 MyPal AI. All rights reserved.</p>
   </footer>
@@ -225,10 +338,59 @@
 
     const menuBtn = document.getElementById("menuBtn");
     const slideMenu = document.getElementById("slideMenu");
+    const modal = document.getElementById("authModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const emailField = document.getElementById("authEmail");
+    const passField = document.getElementById("authPassword");
+    const submitBtn = document.getElementById("authSubmit");
+    const toggleAuthLink = document.getElementById("toggleAuthLink");
+    const switchAuthText = document.getElementById("switchAuthText");
+
+    let authMode = "Login";
+
+    function openModal(mode) {
+      authMode = mode;
+      modalTitle.textContent = mode;
+      submitBtn.textContent = mode;
+      updateSwitchText();
+      modal.style.display = "grid";
+    }
+    window.openModal = openModal;
+
+    window.closeModal = () => { modal.style.display = "none"; };
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+
+    window.togglePassword = () => { passField.type = passField.type === "password" ? "text" : "password"; };
+
+    function updateSwitchText() {
+      if (authMode === "Login") {
+        switchAuthText.innerHTML = `Don't have an account? <a href="#" id="toggleAuthLink">Register</a>`;
+      } else {
+        switchAuthText.innerHTML = `Already registered? <a href="#" id="toggleAuthLink">Sign In</a>`;
+      }
+      document.getElementById("toggleAuthLink").onclick = (e) => {
+        e.preventDefault();
+        authMode = (authMode === "Login") ? "Register" : "Login";
+        modalTitle.textContent = authMode;
+        submitBtn.textContent = authMode;
+        updateSwitchText();
+      };
+    }
+
+    submitBtn.onclick = async () => {
+      const email = emailField.value;
+      const password = passField.value;
+      try {
+        if (authMode === "Login") await login(email, password);
+        else await signup(email, password);
+        alert(authMode === "Login" ? "Logged in!" : "Signed up!");
+        closeModal();
+        slideMenu.classList.remove("menu-open");
+      } catch(err) { alert(err.message); }
+    };
 
     function updateMenu(user) {
       slideMenu.innerHTML = "";
-
       const menuHeader = document.createElement("div");
       menuHeader.className = "menu-header";
       menuHeader.textContent = " Menu";
@@ -241,13 +403,7 @@
         { name: "Settings", href: "settings.html" },
         { name: "About", href: "about.html" }
       ];
-
-      links.forEach(link => {
-        const a = document.createElement("a");
-        a.href = link.href;
-        a.textContent = link.name;
-        slideMenu.appendChild(a);
-      });
+      links.forEach(link => { const a = document.createElement("a"); a.href = link.href; a.textContent = link.name; slideMenu.appendChild(a); });
 
       if (user) {
         const dashboard = document.createElement("a");
@@ -258,42 +414,24 @@
         const signOut = document.createElement("a");
         signOut.href = "#";
         signOut.textContent = "Sign Out";
-        signOut.onclick = async () => {
-          await logout();
-          alert("Logged out");
-          slideMenu.classList.remove("menu-open");
-        };
+        signOut.onclick = async () => { await logout(); alert("Logged out"); slideMenu.classList.remove("menu-open"); };
         slideMenu.appendChild(signOut);
       } else {
         const loginLink = document.createElement("a");
         loginLink.href = "#";
         loginLink.textContent = "Sign In";
-        loginLink.onclick = async () => {
-          const email = prompt("Enter email:");
-          const password = prompt("Enter password:");
-          try { await login(email, password); alert("Logged in!"); slideMenu.classList.remove("menu-open"); }
-          catch(err) { alert(err.message); }
-        };
+        loginLink.onclick = () => openModal("Login");
         slideMenu.appendChild(loginLink);
 
         const signupLink = document.createElement("a");
         signupLink.href = "#";
         signupLink.textContent = "Sign Up";
-        signupLink.onclick = async () => {
-          const email = prompt("Enter email:");
-          const password = prompt("Enter password:");
-          try { await signup(email, password); alert("Signed up!"); slideMenu.classList.remove("menu-open"); }
-          catch(err) { alert(err.message); }
-        };
+        signupLink.onclick = () => openModal("Register");
         slideMenu.appendChild(signupLink);
       }
     }
 
-    menuBtn.onclick = () => {
-      slideMenu.classList.toggle("menu-open");
-      updateMenu(auth.currentUser);
-    };
-
+    menuBtn.onclick = () => { slideMenu.classList.toggle("menu-open"); updateMenu(auth.currentUser); };
     onAuthStateChanged(auth, (user) => { updateMenu(user); });
 
     // Personality Form Handling
