@@ -308,9 +308,10 @@
     }
 
     // Toggle menu open/close
-    menuBtn.addEventListener("click", () => {
-      slideMenu.classList.toggle("menu-open");
-    });
+  menuBtn.addEventListener("click", () => {
+  slideMenu.classList.toggle("menu-open");
+  buildMenu(auth.currentUser);
+});
 
     // Keep menu updated with user state
     onAuthStateChanged(auth, user => buildMenu(user));
