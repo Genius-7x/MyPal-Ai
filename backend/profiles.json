@@ -313,5 +313,42 @@
     "voice": "Google US English",
     "personality": "empathetic",
     "plugins": []
+  },
+  {
+    "name": "David",
+    "voice": "Google UK English Male",
+    "personality": "playful",
+    "plugins": []
+  },
+  {
+    "name": "David",
+    "voice": "Google UK English Male",
+    "personality": "playful",
+    "plugins": [
+      "Therapist Mode"
+    ]
+  },
+  {
+    "name": "David",
+    "voice": "Google UK English Male",
+    "personality": "playful",
+    "plugins": [
+      "Therapist Mode",
+      "Study Mode"
+    ]
+  },
+  {
+    "name": "David",
+    "voice": "Google UK English Male",
+    "personality": "playful",
+    "plugins": [
+      "Therapist Mode"
+    ]
+  },
+  {
+    "name": "David",
+    "voice": "Google UK English Male",
+    "personality": "playful",
+    "plugins": []
   }
 ]
