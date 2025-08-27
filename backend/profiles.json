@@ -395,5 +395,48 @@
     "voice": "Google US English",
     "personality": "empathetic",
     "plugins": []
+  },
+  {
+    "name": "David",
+    "voice": "Google UK English Male",
+    "personality": "playful",
+    "plugins": [
+      "Study Mode"
+    ]
+  },
+  {
+    "name": "David",
+    "voice": "Google UK English Male",
+    "personality": "playful",
+    "plugins": [
+      "Study Mode",
+      "Therapist Mode"
+    ]
+  },
+  {
+    "name": "David",
+    "voice": "Google UK English Male",
+    "personality": "playful",
+    "plugins": [
+      "Study Mode"
+    ]
+  },
+  {
+    "name": "David",
+    "voice": "Google UK English Male",
+    "personality": "playful",
+    "plugins": []
+  },
+  {
+    "name": "David",
+    "voice": "Google UK English Male",
+    "personality": "empathetic",
+    "plugins": []
+  },
+  {
+    "name": "David",
+    "voice": "Google US English",
+    "personality": "empathetic",
+    "plugins": []
   }
 ]

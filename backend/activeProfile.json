@@ -1,6 +1,8 @@
 {
-  "name": "David",
-  "voice": "Google UK English Male",
-  "personality": "playful",
-  "plugins": []
+  "name": "Java",
+  "voice": "Google UK English Female",
+  "personality": "confident",
+  "plugins": [
+    "Therapist Mode"
+  ]
 }

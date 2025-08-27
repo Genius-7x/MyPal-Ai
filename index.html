@@ -472,5 +472,15 @@
   </script>
 
   <footer><p>© 2025 MyPal AI. All rights reserved.</p></footer>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("showLogin") === "true" && typeof window.openModal === "function") {
+      openModal("Login");
+    }
+  });
+</script>
+
 </body>
 </html>
