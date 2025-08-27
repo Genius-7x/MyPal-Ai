@@ -262,11 +262,6 @@
     ]
   },
   {
-    "name": "Dave",
-    "personality": "empathetic",
-    "plugins": []
-  },
-  {
     "name": "Lewa",
     "voice": "Google UK English Female",
     "personality": "playful",
@@ -279,12 +274,6 @@
     "plugins": []
   },
   {
-    "name": "Dave",
-    "voice": "Google US English",
-    "personality": "playful",
-    "plugins": []
-  },
-  {
     "name": "Java",
     "voice": "Google UK English Male",
     "personality": "confident",
@@ -309,12 +298,6 @@
     ]
   },
   {
-    "name": "Dave",
-    "voice": "Google US English",
-    "personality": "empathetic",
-    "plugins": []
-  },
-  {
     "name": "David",
     "voice": "Google UK English Male",
     "personality": "playful",
@@ -349,51 +332,6 @@
     "name": "David",
     "voice": "Google UK English Male",
     "personality": "playful",
-    "plugins": []
-  },
-  {
-    "name": "Dave",
-    "voice": "Google US English",
-    "personality": "empathetic",
-    "plugins": [
-      "Therapist Mode"
-    ]
-  },
-  {
-    "name": "Dave",
-    "voice": "Google US English",
-    "personality": "empathetic",
-    "plugins": []
-  },
-  {
-    "name": "Dave",
-    "voice": "Google US English",
-    "personality": "empathetic",
-    "plugins": [
-      "Therapist Mode"
-    ]
-  },
-  {
-    "name": "Dave",
-    "voice": "Google US English",
-    "personality": "empathetic",
-    "plugins": [
-      "Therapist Mode",
-      "Study Mode"
-    ]
-  },
-  {
-    "name": "Dave",
-    "voice": "Google US English",
-    "personality": "empathetic",
-    "plugins": [
-      "Therapist Mode"
-    ]
-  },
-  {
-    "name": "Dave",
-    "voice": "Google US English",
-    "personality": "empathetic",
     "plugins": []
   },
   {
@@ -440,12 +378,6 @@
     "plugins": []
   },
   {
-    "name": "Dave",
-    "voice": "Google US English",
-    "personality": "confident",
-    "plugins": []
-  },
-  {
     "name": "Nova",
     "voice": "Google UK English Female",
     "personality": "calm",
@@ -455,14 +387,6 @@
     "name": "Nova",
     "voice": "Google UK English Female",
     "personality": "calm",
-    "plugins": [
-      "Study Mode"
-    ]
-  },
-  {
-    "name": "Dave",
-    "voice": "Google US English",
-    "personality": "confident",
     "plugins": [
       "Study Mode"
     ]
@@ -485,20 +409,35 @@
     ]
   },
   {
-    "name": "Dave",
+    "name": "Java",
     "voice": "Google US English",
-    "personality": "confident",
+    "personality": "empathetic",
     "plugins": [
-      "Study Mode",
-      "Therapist Mode"
+      "Study Mode"
     ]
   },
   {
-    "name": "Dave",
+    "name": "Java",
     "voice": "Google US English",
-    "personality": "confident",
+    "personality": "empathetic",
     "plugins": [
-      "Therapist Mode"
+      "Study Mode"
+    ]
+  },
+  {
+    "name": "Lewa",
+    "voice": "Google UK English Female",
+    "personality": "playful",
+    "plugins": [
+      "Study Mode"
+    ]
+  },
+  {
+    "name": "Lewa",
+    "voice": "Google UK English Female",
+    "personality": "playful",
+    "plugins": [
+      "Study Mode"
     ]
   }
 ]
