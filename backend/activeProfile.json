@@ -1,8 +1,8 @@
 {
-  "name": "Java",
+  "name": "Nova",
   "voice": "Google UK English Female",
-  "personality": "confident",
+  "personality": "calm",
   "plugins": [
-    "Therapist Mode"
+    "Study Mode"
   ]
 }

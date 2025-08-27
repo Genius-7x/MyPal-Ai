@@ -1,0 +1,33 @@
+# =============================
+# Ignore all user data and profiles
+# =============================
+
+# AI profiles folder
+profiles/
+
+# Local memory files
+js/memory.js
+
+# User settings
+js/settings.js
+settings.json
+
+# Any uploaded or generated files
+uploads/
+temp/
+cache/
+
+# Node.js / backend stuff
+node_modules/
+.env
+*.log
+
+# OS/system files
+.DS_Store
+Thumbs.db
+
+# IDE/editor configs
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
