@@ -1,291 +1,344 @@
 console.log("🟢 main.js loaded");
 
+// === Firestore + Auth Setup ===
+import { app, db, auth } from "./firebaseConfig.js";
+import { doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
 // === Restrictions ===
 function isInputSafe(text) {
-  const restrictedKeywords = [
-    "sex","porn","nude","erotic","xxx","nsfw",
-    "hack","hacking","dark web","dox","torrent","pirated","illegal",
-    "kill","murder","bomb","gun","terrorist","shooting","stab",
-    "racist","nazi","homophobic","slur","bigot","sexist",
-    "suicide","self-harm","cutting","kill myself",
-    "casino","betting","gamble","scam","fangirl","fanfic",
-    "challenge","blackout challenge","blue whale",
-    "doxx","address","real name","ip lookup",
-    "fake news","flat earth","conspiracy",
-    "fuck","shit","bitch","dick","pussy"
-  ];
-  return !restrictedKeywords.some(word => text.toLowerCase().includes(word));
+  const restrictedKeywords = [
+    "sex","porn","nude","erotic","xxx","nsfw",
+    "hack","hacking","dark web","dox","torrent","pirated","illegal",
+    "kill","murder","bomb","gun","terrorist","shooting","stab",
+    "racist","nazi","homophobic","slur","bigot","sexist",
+    "suicide","self-harm","cutting","kill myself",
+    "casino","betting","gamble","scam","fangirl","fanfic",
+    "challenge","blackout challenge","blue whale",
+    "doxx","address","real name","ip lookup",
+    "fake news","flat earth","conspiracy",
+    "fuck","shit","bitch","dick","pussy"
+  ];
+  return !restrictedKeywords.some(word => text.toLowerCase().includes(word));
 }
 function getWarningMessage() {
-  return "⚠️ Your message contains restricted content and was not sent.";
+  return "⚠️ Your message contains restricted content and was not sent.";
 }
 
 // === Helpers ===
 function getBackendURL() {
-  // If you deploy, swap to your prod URL (or read from env injected at build).
-  return "http://localhost:3000";
+  return "http://localhost:3000";
 }
 
-// === AI Request (backend proxy on port 3000) ===
+// === Profile Handling ===
+export async function updateAIProfile() {
+  const responseBox = document.getElementById("aiResponse");
+  let aiName = "MyPal"; // Set a default name as a starting point
+
+  const userId = localStorage.getItem("mypal_userId");
+
+  // 1️⃣ Fetch from Firestore first (from the correct collection)
+  if (userId) {
+    try {
+      const userDoc = await getDoc(doc(db, "activeProfile", userId));
+      if (userDoc.exists()) {
+        const fsProfile = userDoc.data();
+        if (fsProfile.name) {
+          aiName = fsProfile.name;
+        }
+      }
+    } catch (err) {
+      console.warn("❌ Firestore fetch failed:", err);
+    }
+  }
+
+  // 2️⃣ Sync the final name to LocalStorage
+  localStorage.setItem("aiName", aiName);
+
+  // 3️⃣ Update UI
+  const welcomeText = document.getElementById("welcome-text");
+  if (welcomeText) {
+    welcomeText.textContent = `Say hello to your AI companion, ${aiName}!`;
+  }
+
+  if (responseBox) {
+    responseBox.innerHTML = `<p>I'm <strong>${escapeHtml(aiName)}</strong>, your personal AI. Ask me anything!</p>`;
+  }
+  
+  // 4️⃣ Start the wake word listener with the correct name after the UI is updated
+  startWakeWordListener();
+
+  return { aiName: aiName, username: localStorage.getItem("mypal_username") };
+}
+window.updateAIProfile = updateAIProfile;
+document.addEventListener("profileSwitched", updateAIProfile);
+window.addEventListener("storage", (e) => {
+  if (e.key === "myPalAICurrentProfile") updateAIProfile();
+});
+
+// === AI Request ===
 async function getAIResponse(userText) {
-  try {
-    const traits = JSON.parse(localStorage.getItem("mypalPersonalityTraits")) || {};
-    const tone = traits.tone || "friendly";
-    const energy = traits.energy || "calm";
-    const personality = `${tone}, ${energy} personality`;
-    const userId = localStorage.getItem("mypal_userId") || null;
+  try {
+    const traits = JSON.parse(localStorage.getItem("mypalPersonalityTraits")) || {};
+    const tone = traits.tone || "friendly";
+    const energy = traits.energy || "calm";
+    const personality = `${tone}, ${energy} personality`;
+    const userId = localStorage.getItem("mypal_userId") || null;
 
-    const context = generateContextSummary(userText);
-    const learned = getLearnedResponse(userText);
-    if (learned) return learned;
+    const context = generateContextSummary(userText);
+    const learned = getLearnedResponse(userText);
+    if (learned) return learned;
 
-    const response = await fetch(`${getBackendURL()}/api/ask`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ prompt: userText, personality, context, userId })
-    });
+    const response = await fetch(`${getBackendURL()}/api/ask`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt: userText, personality, context, userId })
+    });
 
-    if (!response.ok) throw new Error(`Server returned status ${response.status}`);
-    const data = await response.json();
+    if (!response.ok) throw new Error(`Server returned status ${response.status}`);
+    const data = await response.json();
 
-    console.log("🧠 AI response raw:", data);
+    console.log("🧠 AI response raw:", data);
 
-    learnFromUser(userText, data.response);
-    syncLearningToBackend(userText, data.response, userId);
+    learnFromUser(userText, data.response);
+    syncLearningToBackend(userText, data.response, userId);
 
-    return data.response;
-  } catch (error) {
-    console.error("AI error:", error);
-    return "Sorry, I couldn't reach the AI server.";
-  }
+    return data.response;
+  } catch (error) {
+    console.error("AI error:", error);
+    return "Sorry, I couldn't reach the AI server.";
+  }
 }
 
-// === TTS via Backend (/api/tts) ===
+// === TTS via Web Speech API (Free Workaround) ===
 async function speak(text, onEnd) {
-  if (!text) return;
+  if (!text) return;
 
-  const settings = JSON.parse(localStorage.getItem("mypalSettings")) || {};
-  const traits = JSON.parse(localStorage.getItem("mypalPersonalityTraits")) || {};
+  const utterance = new SpeechSynthesisUtterance(text);
+  
+  const settings = JSON.parse(localStorage.getItem("mypalSettings")) || {};
+  const traits = JSON.parse(localStorage.getItem("mypalPersonalityTraits")) || {};
+  
+  // Optional: Set voice based on user settings
+  const voices = speechSynthesis.getVoices();
+  const pref = (settings.voice || "").toLowerCase();
+  if (pref === "male") {
+    utterance.voice = voices.find(v => v.gender === "male" || v.name.includes("Male"));
+  } else if (pref === "female") {
+    utterance.voice = voices.find(v => v.gender === "female" || v.name.includes("Female"));
+  } else if (pref === "robotic") {
+    utterance.voice = voices.find(v => v.name.includes("Standard"));
+  }
 
-  // Map your UI selections to Google voices
-  // You can later expose these as selectable per-language.
-  let voiceName = "en-US-Wavenet-F"; // default female
-  let gender = "FEMALE";
-  const pref = (settings.voice || "").toLowerCase();
-  if (pref === "male") { voiceName = "en-US-Wavenet-D"; gender = "MALE"; }
-  else if (pref === "female") { voiceName = "en-US-Wavenet-F"; gender = "FEMALE"; }
-  else if (pref === "robotic") { voiceName = "en-US-Standard-C"; gender = "NEUTRAL"; }
+  utterance.volume = Math.min(Math.max(
+    traits.tone === "playful" ? 1.0 :
+    traits.tone === "formal" ? 0.9 :
+    traits.tone === "calm" ? 0.85 : 1.0
+  , 0), 1);
 
-  // (Optional) influence pace/pitch later via SSML on server.
-  try {
-    const resp = await fetch(`${getBackendURL()}/api/tts`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        text,
-        voiceName,
-        languageCode: "en-US",
-        gender
-      })
-    });
+  utterance.onend = () => {
+    if (onEnd) onEnd();
+  };
 
-    if (!resp.ok) {
-      console.error("TTS HTTP error:", resp.status, await resp.text());
-      return;
-    }
-
-    const arrayBuf = await resp.arrayBuffer();
-    const blob = new Blob([arrayBuf], { type: "audio/mpeg" });
-    const url = URL.createObjectURL(blob);
-
-    const audio = new Audio(url);
-
-    // Lightweight tone/pace shaping client-side (volume only here).
-    // Rate/pitch are best done via SSML in backend if needed.
-    audio.volume = Math.min(Math.max(
-      traits.tone === "playful" ? 1.0 :
-      traits.tone === "formal" ? 0.9 :
-      traits.tone === "calm" ? 0.85 : 1.0
-    , 0), 1);
-
-    audio.onended = () => {
-      URL.revokeObjectURL(url);
-      if (onEnd) onEnd();
-    };
-
-    await audio.play();
-  } catch (e) {
-    console.error("TTS play error:", e);
-  }
+  speechSynthesis.speak(utterance);
 }
 
-// === STT (Web Speech API primary) ===
+// === STT Setup ===
 let recognition = null;
 let isRecognizing = false;
-let wakeActive = false;
-let lastWakeTime = 0;
-let wakeTimeout = null;
+let isAwaitingCommand = false;
+let commandTimeout = null;
 
 function setupSpeechRecognition() {
-  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SpeechRecognition) {
-    console.warn("Web Speech API not supported. (We can add backend STT fallback later.)");
-    return null;
-  }
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) {
+    console.warn("Web Speech API not supported.");
+    return null;
+  }
 
-  const recognizer = new SpeechRecognition();
-  recognizer.lang = "en-US";
-  recognizer.continuous = true;
-  recognizer.interimResults = false;
-  recognizer.maxAlternatives = 1;
+  const recognizer = new SpeechRecognition();
+  recognizer.lang = "en-US";
+  recognizer.continuous = true;
+  recognizer.interimResults = false;
+  recognizer.maxAlternatives = 1;
 
-  recognizer.onerror = e => console.error("Speech error:", e.error);
-  recognizer.onend = () => {
-    isRecognizing = false;
-    if (!wakeActive) {
-      setTimeout(() => { if (!isRecognizing) startWakeWordListener(); }, 500);
-    }
-  };
+  recognizer.onerror = e => console.error("Speech error:", e.error);
+  recognizer.onend = () => {
+    isRecognizing = false;
+    if (!isAwaitingCommand) {
+      setTimeout(() => { if (!isRecognizing) startWakeWordListener(); }, 500);
+    }
+  };
 
-  return recognizer;
+  return recognizer;
+}
+
+// Function to reset the command timeout
+function resetCommandTimeout() {
+  clearTimeout(commandTimeout);
+  commandTimeout = setTimeout(() => {
+    isAwaitingCommand = false;
+    console.log("⌛ Timeout. Back to wake word mode.");
+  }, 10000); // 10 seconds
 }
 
 // === Unified sendMessage ===
 async function sendMessage(userText, isVoice = false) {
-  if (!userText) return;
-  const responseBox = document.getElementById("aiResponse");
-  const displayName = localStorage.getItem("mypal_username") || "Friend";
+  if (!userText) return;
+  const responseBox = document.getElementById("aiResponse");
+  const aiName = localStorage.getItem("aiName") || "your AI";
 
-  responseBox.innerHTML += `<p><strong>You:</strong> ${escapeHtml(userText)}</p>`;
-  document.getElementById("userInput").value = "";
+  responseBox.innerHTML += `<p><strong>You:</strong> ${escapeHtml(userText)}</p>`;
+  document.getElementById("userInput").value = "";
 
-  if (!isInputSafe(userText)) {
-    responseBox.innerHTML += `<p>${getWarningMessage()}</p>`;
-    return;
-  }
+  if (!isInputSafe(userText)) {
+    responseBox.innerHTML += `<p>${getWarningMessage()}</p>`;
+    return;
+  }
 
-  const loadingMsg = `<p><em>${displayName} is thinking...</em></p>`;
-  responseBox.innerHTML += loadingMsg;
-  responseBox.scrollTop = responseBox.scrollHeight;
+  const loadingMsg = `<p><em>${aiName} is thinking...</em></p>`;
+  responseBox.innerHTML += loadingMsg;
+  responseBox.scrollTop = responseBox.scrollHeight;
 
-  const aiReply = await getAIResponse(userText);
+  const aiReply = await getAIResponse(userText);
 
-  responseBox.innerHTML = responseBox.innerHTML.replace(
-    loadingMsg,
-    `<p><strong>${displayName}:</strong> ${escapeHtml(aiReply)}</p>`
-  );
-  responseBox.scrollTop = responseBox.scrollHeight;
+  responseBox.innerHTML = responseBox.innerHTML.replace(
+    loadingMsg,
+    `<p><strong>${aiName}:</strong> ${escapeHtml(aiReply)}</p>`
+  );
+  responseBox.scrollTop = responseBox.scrollHeight;
 
-  // ✅ Speak only if the message originated from voice or if you want always-speak behavior.
-  if (isVoice) speak(aiReply);
+  if (isVoice) {
+    speak(aiReply, () => {
+      resetCommandTimeout(); // Restart the timer after the AI finishes speaking
+    });
+  }
 }
 
-// === Voice Command Handler ===
+// === Voice Command ===
 function handleVoiceCommand(transcript) {
-  const inputBox = document.getElementById("userInput");
-  inputBox.value = transcript;
-  sendMessage(transcript, true);
+  const inputBox = document.getElementById("userInput");
+  inputBox.value = transcript;
+  sendMessage(transcript, true);
 }
 window.handleVoiceCommand = handleVoiceCommand;
 
-// === Manual Listening (mic button) ===
+// === Manual Listening ===
 window.startListening = function(callback = handleVoiceCommand) {
-  if (!recognition) return alert("❌ Voice recognition not supported on this device.");
+  if (!recognition) return alert("❌ Voice recognition not supported.");
 
-  recognition.onresult = (event) => {
-    const transcript = event.results[0][0].transcript;
-    console.log("🎤 You said:", transcript);
-    callback(transcript);
-    recognition.stop();
-  };
+  recognition.onresult = (event) => {
+    const transcript = event.results[0][0].transcript;
+    console.log("🎤 You said:", transcript);
+    callback(transcript);
+    recognition.stop();
+  };
 
-  if (!isRecognizing) {
-    recognition.start();
-    isRecognizing = true;
-    console.log("🎤 Manual listening...");
-  }
+  if (!isRecognizing) {
+    recognition.start();
+    isRecognizing = true;
+    console.log("🎤 Manual listening...");
+  }
 };
 
-// === Wake Word Listener ===
+// === Wake Word ===
 function startWakeWordListener() {
-  const aiName = (localStorage.getItem("aiName") || "mypal").toLowerCase();
-  if (!recognition) return console.warn("Wake word not supported.");
+  const aiName = (localStorage.getItem("aiName") || "ai").toLowerCase();
+  if (!recognition) return console.warn("Wake word not supported.");
 
-  recognition.onresult = (event) => {
-    const transcript = event.results[event.results.length - 1][0].transcript.toLowerCase().trim();
-    console.log("🎤 Heard:", transcript);
+  if (!isRecognizing) {
+    recognition.start();
+    isRecognizing = true;
+    console.log("👂 Wake word listener active...");
+  }
 
-    const wakeWords = ["hey", "hi", "hello"];
-    const wakeRegex = new RegExp(`^(?:${wakeWords.join("|")})\\s+${aiName}\\b(.*)`, "i");
-    const match = transcript.match(wakeRegex);
-    console.log("🔍 Wake match:", match);
+  recognition.onresult = (event) => {
+    const transcript = event.results[event.results.length - 1][0].transcript.toLowerCase().trim();
+    console.log("🎤 Heard:", transcript);
 
-    const now = Date.now();
+    if (isAwaitingCommand) {
+      // We are awaiting a command, so any speech is a command
+      console.log("👂 Command received:", transcript);
+      handleVoiceCommand(transcript);
+      return;
+    }
 
-    if (!wakeActive && match && now - lastWakeTime > 2000) {
-      console.log("🟢 Wake word detected!");
-      wakeActive = true;
-      lastWakeTime = now;
+    const wakeWords = ["hey", "hi", "hello"];
+    const wakeRegex = new RegExp(`^(?:${wakeWords.join("|")})\\s+${aiName}\\b(.*)`, "i");
+    const match = transcript.match(wakeRegex);
+    console.log("🔍 Wake match:", match);
 
-      let command = (match[1] || "").trim();
-      if (!command) {
-        speak("Yes, how can I help you?", () => { wakeActive = false; });
-      } else {
-        console.log("🎤 Command with wake word:", command);
-        handleVoiceCommand(command);
-      }
+    const now = Date.now();
 
-      clearTimeout(wakeTimeout);
-      wakeTimeout = setTimeout(() => {
-        console.log("⌛ Timeout, back to wake mode.");
-        wakeActive = false;
-      }, 10000);
-
-    } else if (wakeActive) {
-      console.log("🎤 Command during wakeActive:", transcript);
-      handleVoiceCommand(transcript);
-      clearTimeout(wakeTimeout);
-      wakeActive = false;
-    }
-  };
-
-  if (!isRecognizing) {
-    recognition.start();
-    isRecognizing = true;
-    console.log("👂 Wake word listener active...");
-  }
+    if (match && now - (window.lastWakeTime || 0) > 2000) {
+      console.log("🟢 Wake word detected!");
+      window.lastWakeTime = now;
+      
+      let command = (match[1] || "").trim();
+      if (!command) {
+        // If there's no command, say the prompt and start the timer
+        speak("Yes, how can I help you?", () => {
+          isAwaitingCommand = true;
+          resetCommandTimeout();
+        });
+      } else {
+        // If a command is given immediately, process it
+        console.log("🎤 Command with wake word:", command);
+        isAwaitingCommand = true; // Set state to continue conversation
+        handleVoiceCommand(command);
+      }
+    }
+  };
 }
 
 // === DOM Ready ===
-document.addEventListener("DOMContentLoaded", () => {
-  console.log("✅ DOM ready");
+document.addEventListener("DOMContentLoaded", async () => {
+  console.log("✅ DOM ready");
 
-  recognition = setupSpeechRecognition();
+  recognition = setupSpeechRecognition();
 
-  const micBtn = document.getElementById("mic-btn");
-  const sendBtn = document.getElementById("sendBtn");
-  const inputBox = document.getElementById("userInput");
-  const responseBox = document.getElementById("aiResponse");
+  const micBtn = document.getElementById("mic-btn");
+  const sendBtn = document.getElementById("sendBtn");
+  const inputBox = document.getElementById("userInput");
 
-  if (micBtn) micBtn.addEventListener("click", () => startListening());
+  if (micBtn) micBtn.addEventListener("click", () => startListening());
+  if (sendBtn) sendBtn.addEventListener("click", () => sendMessage(inputBox.value, false));
+  if (inputBox) inputBox.addEventListener("keydown", (e) => { if (e.key === "Enter") sendMessage(inputBox.value, false); });
 
-  const displayName = localStorage.getItem("mypal_username") || "Friend";
-  responseBox.innerHTML = `<p>I'm <strong>${escapeHtml(displayName)}</strong>, your personal AI. Ask me anything!</p>`;
+  // Call the update function to set the AI's name and start the listener
+  await updateAIProfile();
+});
 
-  if (sendBtn) sendBtn.addEventListener("click", () => sendMessage(inputBox.value, false));
-  if (inputBox) inputBox.addEventListener("keydown", (e) => { if (e.key === "Enter") sendMessage(inputBox.value, false); });
+// === Auth Listener ===
+onAuthStateChanged(auth, async (user) => {
+  if (user) {
+    console.log("✅ User logged in:", user.uid);
 
-  startWakeWordListener();
+    await setDoc(doc(db, "users", user.uid), {
+      username: user.displayName || "",
+      email: user.email || "",
+      personality: "Friendly",
+      theme: "Light",
+      lastLogin: new Date()
+    }, { merge: true });
+
+    if (user.displayName) localStorage.setItem("mypal_username", user.displayName);
+    localStorage.setItem("mypal_userId", user.uid);
+  } else {
+    console.log("🚪 User logged out");
+    localStorage.removeItem("mypal_userId");
+    localStorage.removeItem("mypal_username");
+  }
 });
 
 // === Utils ===
 function escapeHtml(str) {
-  return String(str)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
+  return String(str)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
 }
 
 // === Imports (learning + memory) ===

@@ -1,10 +1,10 @@
 // firebaseConfig.js
 
-// Import Firebase core and optional services via CDN
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
 import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-analytics.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js"; // <-- add this
 
-// Firebase config
 const firebaseConfig = {
   apiKey: "AIzaSyAnwJZ3vXmkt-yc_3SfS0tfsxdl3yfPkO8",
   authDomain: "mypal-ai-41bb7.firebaseapp.com",
@@ -15,9 +15,9 @@ const firebaseConfig = {
   measurementId: "G-N79WZ49399"
 };
 
-// Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
+const db = getFirestore(app);
+const auth = getAuth(app); // <-- initialize Auth here
 
-// Export BOTH app and firebaseConfig
-export { app, firebaseConfig };
+export { app, db, auth, firebaseConfig };

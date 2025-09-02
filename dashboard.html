@@ -1,320 +1,376 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard | MyPal AI</title>
-  <link rel="stylesheet" href="assets/css/style.css" />
-  <meta name="theme-color" content="#00ffc3" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | MyPal AI</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <meta name="theme-color" content="#00ffc3" />
 
-  <style>
-  /* ===== Body & Layout ===== */
-  body {
-    margin: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: #0d0d0d;
-    color: #f2f2f2;
-    line-height: 1.6;
-  }
+  <style>
+/* ===== Body & Layout ===== */
+body {
+ margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+ background: #0d0d0d;
+ color: #f2f2f2;
+ line-height: 1.6;
+}
 
-  header {
-    background: linear-gradient(to right, #0f0f0f, #1a1a1a);
-    padding: 4rem 2rem 2rem;
-    text-align: center;
-    animation: fadeInDown 1s ease-in-out;
-  }
+header { background: linear-gradient(to right, #0f0f0f, #1a1a1a);
+ padding: 4rem 2rem 2rem; text-align: center; animation: fadeInDown 1s ease-in-out;
+}
 
-  header h1 {
-    font-size: 2.5rem;
-    margin: 0;
-    color: #fff;
-  }
+header h1 {
+font-size: 2.5rem;
+ margin: 0;
+ color: #fff;
+}
 
-  main {
-    padding: 2rem;
-    animation: fadeIn 1.5s ease-in;
-    max-width: 600px;
-    margin: 2rem auto;
-  }
+main {
+ padding: 2rem;
+ animation: fadeIn 1.5s ease-in;
+ max-width: 600px;
+ margin: 2rem auto;
+}
 
-  .form-section {
-    background: #1a1a1a;
-    padding: 2rem;
-    border-radius: 12px;
-    box-shadow: 0 0 10px #00ffc3;
-    margin-bottom: 2rem;
-  }
+.form-section {
+ background: #1a1a1a;
+ padding: 2rem;
+ border-radius: 12px;
+ box-shadow: 0 0 10px #00ffc3; 
+ margin-bottom: 2rem;
+}
 
-  label {
-    display: block;
-    margin-top: 1.5rem;
-    margin-bottom: 0.5rem;
-    font-weight: bold;
-    color: #00ffc3;
-  }
+label {
+ display: block;
+ margin-top: 1.5rem;
+ margin-bottom: 0.5rem;
+ font-weight: bold;
+ color: #00ffc3;
+}
 
-  input[type="text"],
-  select {
-    width: 100%;
-    padding: 0.75rem;
-    border-radius: 8px;
-    border: none;
-    font-size: 1rem;
-    background: #efebeb;
-    color: #100f0f;
-  }
+input[type="text"],
+select {
+ width: 100%;
+ padding: 0.75rem;
+ border-radius: 8px;
+ border: none;
+ font-size: 1rem;
+ background: #efebeb;
+ color: #100f0f;
+}
 
-  .btn {
-    margin-top: 1rem;
-    padding: 0.6rem 1.2rem;
-    background: #00ffc3;
-    color: #000;
-    border: none;
-    border-radius: 8px;
-    font-weight: bold;
-    font-size: 0.95rem;
-    cursor: pointer;
-    transition: 0.3s;
-  }
+.btn {
+ margin-top: 1rem;
+ padding: 0.6rem 1.2rem;
+ background: #00ffc3;
+ color: #000;
+ border: none;
+ border-radius: 8px;
+ font-weight: bold;
+ font-size: 0.95rem;
+ cursor: pointer;
+ transition: 0.3s;
+}
 
-  .btn:hover {
-    background: #00ccaa;
-  }
+.btn:hover {
+ background: #00ccaa;
+}
 
-  .profile-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 0.8rem;
-    padding: 0.5rem;
-    background: #111;
-    border-radius: 8px;
-  }
+/* ===== Profile Item Buttons ===== */
+.profile-item {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ margin-top: 0.8rem;
+ padding: 0.5rem 0.8rem;
+ background: #111;
+ border-radius: 8px;
+ gap: 1rem; /* space between text and buttons */
+}
 
-  /* ===== Slide Menu ===== */
-  .slide-menu {
-    position: fixed;
-    top: 0;
-    right: -260px;
-    width: 260px;
-    height: 100%;
-    background-color: #1a1a1a;
-    padding-top: 4rem;
-    box-shadow: -2px 0 12px rgba(0,0,0,0.5);
-    transition: right 0.3s ease;
-    z-index: 2000; /* higher than everything */
-  }
+.profile-item span {
+ flex: 1;
+ color: #f2f2f2;
+ font-size: 1rem;
+}
 
-  .slide-menu a {
-    display: block;
-    padding: 12px 20px;
-    text-decoration: none;
-    color: #00ffc3;
-    font-weight: 500;
-    border-bottom: 1px solid #333;
-  }
+/* Buttons inside profile item */
+.profile-item button {
+ padding: 0.5rem 1rem;
+ border: none;
+ border-radius: 6px;
+ cursor: pointer;
+ font-size: 0.9rem;
+ font-weight: bold;
+ transition: 0.3s;
+}
 
-  .slide-menu a:hover {
-    background-color: #333;
-  }
+/* Switch button style */
+.profile-item .switch-btn {
+ background: #00ffc3;
+ color: #000;
+}
 
-  .slide-menu .menu-header {
-    font-weight: bold;
-    font-size: 1.1rem;
-    padding: 12px 20px;
-    border-bottom: 1px solid #333;
-    cursor: default;
-  }
+.profile-item .switch-btn:hover {
+ background: #00ccaa;
+}
 
-  .menu-open { right: 0; }
+/* Delete button style */
+.profile-item .delete-btn {
+ background: #e63946;
+ color: #fff;
+}
 
-  .menu-btn {
-    background: none;
-    border: none;
-    color: #00ffc3;
-    font-size: 2rem;
-    cursor: pointer;
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    z-index: 2100; /* always above header/main */
-  }
+.profile-item .delete-btn:hover {
+ background: #c62828;
+}
 
-  footer {
-    background: #0f0f0f;
-    text-align: center;
-    padding: 1rem;
-    font-size: 0.9rem;
-    color: #00ffc3;
-    margin-top: 2rem;
-  }
+/* ===== Slide Menu ===== */
+.slide-menu {
+ position: fixed;
+ top: 0;
+ right: -260px;
+ width: 260px;
+ height: 100%;
+ background-color: #1a1a1a;
+ padding-top: 4rem;
+ box-shadow: -2px 0 12px rgba(0,0,0,0.5);
+ transition: right 0.3s ease;
+ z-index: 2000; /* higher than everything */
+}
 
-  /* ===== Animations ===== */
-  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+.slide-menu a {
+ display: block;
+ padding: 12px 20px;
+ text-decoration: none;
+ color: #00ffc3;
+ font-weight: 500;
+ border-bottom: 1px solid #333;
+}
 
-  /* ===== Mobile Optimizations ===== */
-  @media (max-width: 768px) {
-    header {
-      padding: 2rem 1rem 1rem;
-    }
+.slide-menu a:hover {
+ background-color: #333;
+}
 
-    header h1 {
-      font-size: 1.8rem;
-    }
+.slide-menu .menu-header {
+ font-weight: bold;
+ font-size: 1.1rem;
+ padding: 12px 20px;
+ border-bottom: 1px solid #333;
+ cursor: default;
+}
 
-    main {
-      padding: 1rem;
-      margin: 1rem auto;
-    }
+.menu-open { right: 0; }
 
-    .form-section {
-      padding: 1rem;
-    }
+.menu-btn {
+ background: none;
+ border: none;
+ color: #00ffc3;
+ font-size: 2rem;
+ cursor: pointer;
+ position: fixed;
+ top: 20px;
+ right: 20px;
+ z-index: 2100; /* always above header/main */
+}
 
-    input[type="text"],
-    select {
-      padding: 0.6rem;
-      font-size: 0.9rem;
-    }
+footer {
+ background: #0f0f0f;
+ text-align: center;
+ padding: 1rem;
+ font-size: 0.9rem;
+ color: #00ffc3;
+ margin-top: 2rem;
+}
 
-    .btn {
-      padding: 0.5rem 1rem;
-      font-size: 0.9rem;
-      width: 100%;
-    }
+/* ===== Animations ===== */
+@keyframes fadeIn { 
+ from { opacity: 0; } 
+ to { opacity: 1; } 
+}
 
-    .profile-item {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0.5rem;
-    }
+@keyframes fadeInDown { 
+ from { opacity: 0; transform: translateY(-20px); } 
+ to { opacity: 1; transform: translateY(0); } 
+}
 
-    .profile-item button {
-      width: 100%;
-    }
-  }
+/* ===== Mobile Optimizations ===== */
+@media (max-width: 768px) {
+ header {
+ padding: 2rem 1rem 1rem;
+ }
+
+ header h1 {
+ font-size: 1.8rem;
+ }
+
+ main {
+ padding: 1rem;
+ margin: 1rem auto;
+ }
+
+ .form-section {
+ padding: 1rem;
+ }
+
+ input[type="text"],
+ select {
+ padding: 0.6rem;
+ font-size: 0.9rem;
+ }
+
+ .btn {
+ padding: 0.5rem 1rem;
+ font-size: 0.9rem;
+ width: 100%;
+ }
+
+ .profile-item {
+ flex-direction: column;
+ align-items: stretch;
+ gap: 0.6rem;
+ }
+
+.profile-item button {
+ width: 100%;
+ font-size: 1rem;
+ padding: 0.7rem;
+ }
+}
+
+/* ===== Desktop ===== */
+@media (min-width: 769px) {
+ .profile-item {
+ flex-direction: row;
+ }
+
+ .profile-item button {
+ min-width: 100px;
+ }
+}
+
 </style>
 </head>
 <body>
 
-  <!-- Menu Button -->
-  <button class="menu-btn" id="menuBtn">☰</button>
+    <button class="menu-btn" id="menuBtn">☰</button>
 
-  <!-- Slide Menu -->
-  <div class="slide-menu" id="slideMenu"></div>
+    <div class="slide-menu" id="slideMenu"></div>
 
-  <header>
-    <h1>MyPal AI Dashboard</h1>
-  </header>
+  <header>
+    <h1>MyPal AI Dashboard</h1>
+  </header>
 
-  <main>
-    <!-- AI Profiles Section -->
-    <section class="form-section" id="aiProfilesSection">
-      <h2>AI Profiles</h2>
-      <div id="profileList"></div>
+  <main>
+        <section class="form-section" id="aiProfilesSection">
+      <h2>AI Profiles</h2>
+      <div id="profileList"></div>
 
-      <label for="profileNameInput">New AI Name:</label>
-      <input type="text" id="profileNameInput" placeholder="e.g. Nova" />
+      <label for="profileNameInput">New AI Name:</label>
+      <input type="text" id="profileNameInput" placeholder="e.g. Nova" />
 
-      <label for="profilePersonalitySelect">Personality Style:</label>
-      <select id="profilePersonalitySelect">
-        <option value="confident">Confident</option>
-        <option value="calm">Calm</option>
-        <option value="playful">Playful</option>
-        <option value="empathetic">Empathetic</option>
-      </select>
+      <label for="profilePersonalitySelect">Personality Style:</label>
+      <select id="profilePersonalitySelect">
+        <option value="confident">Confident</option>
+        <option value="calm">Calm</option>
+        <option value="playful">Playful</option>
+        <option value="empathetic">Empathetic</option>
+      </select>
 
-      <button class="btn" id="addProfileBtn">Add Profile</button>
-    </section>
+      <label for="profileVoiceSelect">Voice Type:</label>
+      <select id="profileVoiceSelect">
+        <option value="default">Default</option>
+        <option value="Google UK English Female">Female</option>
+        <option value="Google UK English Male">Male</option>
+        <option value="Google US English">Robotic</option>
+      </select>
 
-    <!-- Plugins Section -->
-    <section class="form-section" id="pluginsSection">
-      <h2>Plugins</h2>
-      <!-- Rendered dynamically -->
-    </section>
+      <button class="btn" id="addProfileBtn">Add Profile</button>
+    </section>
 
-    <!-- Stats Section -->
-    <section class="form-section" id="statsContainer">
-      <h2>Memory & Interaction Stats</h2>
-      <!-- Rendered dynamically -->
-    </section>
-  </main>
+        <section class="form-section" id="pluginsSection">
+      <h2>Plugins</h2>
+          </section>
 
-  <footer>
-    <p>© 2025 MyPal AI. All rights reserved.</p>
-  </footer>
+        <section class="form-section" id="statsContainer">
+      <h2>Memory & Interaction Stats</h2>
+          </section>
+  </main>
 
-  <!-- ===== Scripts ===== -->
-  <script src="assets/js/dashboard.js"></script>
-  <script type="module">
-    import { auth, login, signup, logout } from './assets/js/auth.js';
-    import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
+  <footer>
+    <p>© 2025 MyPal AI. All rights reserved.</p>
+  </footer>
 
-    const menuBtn = document.getElementById("menuBtn");
-    const slideMenu = document.getElementById("slideMenu");
+    <script type="module" src="assets/js/dashboard.js"></script>
+  <script type="module">
+    import { auth, login, signup, logout } from './assets/js/auth.js';
+    import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
 
-    function openModal(mode) {
-      const event = new CustomEvent('openAuthModal', { detail: { mode } });
-      window.dispatchEvent(event);
-    }
+    const menuBtn = document.getElementById("menuBtn");
+    const slideMenu = document.getElementById("slideMenu");
 
-    function buildMenu(user) {
-      slideMenu.innerHTML = "";
-      const menuHeader = document.createElement("div");
-      menuHeader.className = "menu-header";
-      menuHeader.textContent = " Menu";
-      slideMenu.appendChild(menuHeader);
+    function openModal(mode) {
+      const event = new CustomEvent('openAuthModal', { detail: { mode } });
+      window.dispatchEvent(event);
+    }
 
-      const links = [
-        { name: "Home", href: "index.html" },
-        { name: "Create", href: "create.html" },
-        { name: "Your AI", href: "results.html" },
-        { name: "Settings", href: "settings.html" },
-        { name: "About", href: "about.html" },
-        { name: "Dashboard", href: "dashboard.html" },
-      ];
+    function buildMenu(user) {
+      slideMenu.innerHTML = "";
+      const menuHeader = document.createElement("div");
+      menuHeader.className = "menu-header";
+      menuHeader.textContent = " Menu";
+      slideMenu.appendChild(menuHeader);
 
-      links.forEach(link => {
-        const a = document.createElement("a");
-        a.href = link.href;
-        a.textContent = link.name;
-        slideMenu.appendChild(a);
-      });
+      const links = [
+        { name: "Home", href: "index.html" },
+        { name: "Create", href: "create.html" },
+        { name: "Your AI", href: "results.html" },
+        { name: "Settings", href: "settings.html" },
+        { name: "About", href: "about.html" },
+        { name: "Dashboard", href: "dashboard.html" },
+      ];
 
-      if (user) {
-        const signOut = document.createElement("a");
-        signOut.href = "#";
-        signOut.textContent = "Sign Out";
-        signOut.onclick = async () => {
-          await logout();
-          alert("Logged out");
-          slideMenu.classList.remove("menu-open");
-        };
-        slideMenu.appendChild(signOut);
-      } else {
-        const loginLink = document.createElement("a");
-        loginLink.href = "#";
-        loginLink.textContent = "Sign In";
-        loginLink.onclick = () => openModal("Login");
-        slideMenu.appendChild(loginLink);
+      links.forEach(link => {
+        const a = document.createElement("a");
+        a.href = link.href;
+        a.textContent = link.name;
+        slideMenu.appendChild(a);
+      });
 
-        const signupLink = document.createElement("a");
-        signupLink.href = "#";
-        signupLink.textContent = "Sign Up";
-        signupLink.onclick = () => openModal("Register");
-        slideMenu.appendChild(signupLink);
-      }
-    }
+      if (user) {
+        const signOut = document.createElement("a");
+        signOut.href = "#";
+        signOut.textContent = "Sign Out";
+        signOut.onclick = async () => {
+          await logout();
+          alert("Logged out");
+          slideMenu.classList.remove("menu-open");
+        };
+        slideMenu.appendChild(signOut);
+      } else {
+        const loginLink = document.createElement("a");
+        loginLink.href = "#";
+        loginLink.textContent = "Sign In";
+        loginLink.onclick = () => openModal("Login");
+        slideMenu.appendChild(loginLink);
 
-    // Toggle menu open/close
-  menuBtn.addEventListener("click", () => {
-  slideMenu.classList.toggle("menu-open");
-  buildMenu(auth.currentUser);
+        const signupLink = document.createElement("a");
+        signupLink.href = "#";
+        signupLink.textContent = "Sign Up";
+        signupLink.onclick = () => openModal("Register");
+        slideMenu.appendChild(signupLink);
+      }
+    }
+
+    // Toggle menu open/close
+  menuBtn.addEventListener("click", () => {
+  slideMenu.classList.toggle("menu-open");
+  buildMenu(auth.currentUser);
 });
 
-    // Keep menu updated with user state
-    onAuthStateChanged(auth, user => buildMenu(user));
-  </script>
+    // Keep menu updated with user state
+    onAuthStateChanged(auth, user => buildMenu(user));
+  </script>
 </body>
 </html>

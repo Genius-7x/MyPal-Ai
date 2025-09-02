@@ -439,5 +439,69 @@
     "plugins": [
       "Study Mode"
     ]
+  },
+  {
+    "name": "Ola",
+    "voice": "Google UK English Male",
+    "personality": "playful",
+    "plugins": [
+      "Study Mode"
+    ]
+  },
+  {
+    "name": "Olamide",
+    "voice": "Google UK English Male",
+    "personality": "calm",
+    "plugins": [
+      "Study Mode"
+    ]
+  },
+  {
+    "name": "David",
+    "voice": "Google UK English Male",
+    "personality": "playful",
+    "plugins": [
+      "Therapist Mode"
+    ]
+  },
+  {
+    "name": "David",
+    "voice": "Google UK English Male",
+    "personality": "playful",
+    "plugins": []
+  },
+  {
+    "name": "Nova",
+    "voice": "Google UK English Female",
+    "personality": "calm",
+    "plugins": [
+      "Study Mode"
+    ]
+  },
+  {
+    "name": "Ore",
+    "voice": "Google UK English Male",
+    "personality": "calm",
+    "plugins": []
+  },
+  {
+    "name": "Java",
+    "voice": "Google US English",
+    "personality": "empathetic",
+    "plugins": []
+  },
+  {
+    "name": "Java",
+    "voice": "Google US English",
+    "personality": "empathetic",
+    "plugins": [
+      "Study Mode"
+    ]
+  },
+  {
+    "name": "Java",
+    "voice": "Google US English",
+    "personality": "empathetic",
+    "plugins": []
   }
 ]

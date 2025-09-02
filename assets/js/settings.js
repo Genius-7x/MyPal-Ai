@@ -1,19 +1,23 @@
+// settings.js
+import { db, auth } from "./firebaseConfig.js";
+import { doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("settingsForm");
   const resetBtn = document.getElementById("resetBtn");
   const previewBox = document.getElementById("previewMessage");
   const aiNameInput = document.getElementById("aiNameInput");
+
   const synth = window.speechSynthesis;
   let voices = [];
 
-  // Load available voices
   function loadVoices() {
     voices = synth.getVoices();
   }
   window.speechSynthesis.onvoiceschanged = loadVoices;
   loadVoices();
 
-  // Speak preview function
   function speakPreview(text, selectedVoiceName) {
     if (!text) return;
     const utterance = new SpeechSynthesisUtterance(text);
@@ -23,92 +27,98 @@ document.addEventListener("DOMContentLoaded", () => {
     synth.speak(utterance);
   }
 
-  // Update preview text and optionally speak
   function updatePreview(profile, speak = false) {
     const name = profile.name || "MyPal";
     const voice = profile.voice || "default";
-
     const message = `Hi! I'm ${name}, your AI companion.`;
     previewBox.textContent = message;
-
     if (speak) speakPreview(message, voice);
   }
 
-  // Load current profile or create default
-  function loadActiveProfile() {
-    let profile = JSON.parse(localStorage.getItem("myPalAICurrentProfile"));
-    if (!profile) {
-      profile = { name: "", voice: "default", personality: "confident", plugins: [] };
-      localStorage.setItem("myPalAICurrentProfile", JSON.stringify(profile));
+  function defaultProfile() {
+    return { id: "default", name: "", voice: "default", personality: "confident", plugins: [] };
+  }
+
+  async function loadActiveProfile(userId) {
+    let profile = defaultProfile();
+
+    try {
+      if (userId) {
+        const snap = await getDoc(doc(db, "activeProfile", userId));
+        if (snap.exists()) profile = snap.data();
+      }
+    } catch (err) {
+      console.warn("⚠️ Firestore fetch failed:", err);
     }
+
+    const cached = JSON.parse(localStorage.getItem("myPalAICurrentProfile"));
+    if (cached) profile = { ...profile, ...cached };
 
     aiNameInput.value = profile.name || "";
     form.voice.value = profile.voice || "default";
     form.personality.value = profile.personality || "confident";
 
-    // Sync name for results.html
     if (profile.name) localStorage.setItem("mypal_username", profile.name);
+    localStorage.setItem("myPalAICurrentProfile", JSON.stringify(profile));
 
     updatePreview(profile, false);
   }
 
-  loadActiveProfile();
-
-  // Save profile (sync with dashboard.js logic)
-  async function saveProfile(profile) {
-    let profiles = JSON.parse(localStorage.getItem("aiProfiles")) || [];
-
-    // normalize
-    profiles = profiles.map(p => ({ ...p, plugins: p.plugins || [] }));
-
-    const index = profiles.findIndex(p => p.name === profile.name);
-    if (index > -1) {
-      profiles[index] = profile;
-    } else {
-      profiles.push(profile);
+  async function saveProfile(profile, userId) {
+    try {
+      if (userId) {
+        // Save into list of profiles
+        await setDoc(doc(db, "profiles", userId, "list", profile.id), profile, { merge: true });
+        // Save as activeProfile
+        await setDoc(doc(db, "activeProfile", userId), profile, { merge: true });
+      }
+    } catch (err) {
+      console.warn("⚠️ Firestore save failed:", err);
     }
 
-    localStorage.setItem("aiProfiles", JSON.stringify(profiles));
     localStorage.setItem("myPalAICurrentProfile", JSON.stringify(profile));
     localStorage.setItem("mypal_username", profile.name);
 
-    try {
-      await fetch("http://localhost:3000/api/profiles", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(profile)
-      });
-      await fetch("http://localhost:3000/api/profiles/active", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(profile)
-      });
-    } catch (err) {
-      console.warn("Backend save failed, local only.", err);
-    }
+    // Broadcast
+    window.dispatchEvent(new StorageEvent("storage", {
+      key: "myPalAICurrentProfile",
+      newValue: JSON.stringify(profile)
+    }));
   }
 
-  // Save settings handler
+  onAuthStateChanged(auth, async (user) => {
+    if (user) {
+      console.log("✅ User logged in:", user.uid);
+      await loadActiveProfile(user.uid);
+    } else {
+      console.log("🚪 User logged out");
+      await loadActiveProfile(null);
+    }
+  });
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    const userId = auth.currentUser?.uid || null;
+    if (!userId) return alert("⚠️ Please login first");
 
     const profile = {
+      id: aiNameInput.value.trim() || "default",
       name: aiNameInput.value.trim(),
       voice: form.voice.value,
       personality: form.personality.value,
       plugins: JSON.parse(localStorage.getItem("myPalAICurrentProfile"))?.plugins || []
     };
 
-    await saveProfile(profile);
+    await saveProfile(profile, userId);
     updatePreview(profile, true);
-    alert("Settings saved successfully!");
+    alert("✅ Settings saved!");
   });
 
-  // Reset settings handler
   resetBtn.addEventListener("click", async () => {
-    const defaultProfile = { name: "", voice: "default", personality: "confident", plugins: [] };
+    const userId = auth.currentUser?.uid || null;
+    const profile = defaultProfile();
 
-    await saveProfile(defaultProfile);
+    await saveProfile(profile, userId);
 
     aiNameInput.value = "";
     form.voice.value = "default";

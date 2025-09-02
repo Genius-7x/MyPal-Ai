@@ -1,7 +1,7 @@
 {
-  "name": "Lewa",
-  "voice": "Google UK English Female",
-  "personality": "playful",
+  "name": "Olamide",
+  "voice": "Google UK English Male",
+  "personality": "calm",
   "plugins": [
     "Study Mode"
   ]
