@@ -55,7 +55,7 @@
     <section class="contact-section">
       <div class="contact-item">
         <h3>Email</h3>
-        <p><a href="mailto:oreadeyeye1@gmail.com">oreadeyeye1@gmail.com</a></p>
+        <p><a href="#" id="emailLink">oreadeyeye1@gmail.com</a></p>
       </div>
 
       <div class="contact-item">
@@ -135,6 +135,15 @@
       updateMenu(auth.currentUser); 
     };
     onAuthStateChanged(auth, user => updateMenu(user));
+
+    // Email link with app + web fallback
+    document.getElementById("emailLink").addEventListener("click", (e) => {
+      e.preventDefault();
+      window.location.href = "mailto:oreadeyeye1@gmail.com";
+      setTimeout(() => {
+        window.open("https://mail.google.com/mail/?view=cm&to=oreadeyeye1@gmail.com", "_blank");
+      }, 1500);
+    });
   </script>
 </body>
 </html>
