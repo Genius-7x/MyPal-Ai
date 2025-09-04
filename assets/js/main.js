@@ -33,11 +33,10 @@ function getBackendURL() {
 // === Profile Handling ===
 export async function updateAIProfile() {
   const responseBox = document.getElementById("aiResponse");
-  let aiName = "MyPal"; // Set a default name as a starting point
+  let aiName = "MyPal";
 
   const userId = localStorage.getItem("mypal_userId");
 
-  // 1️⃣ Fetch from Firestore first (from the correct collection)
   if (userId) {
     try {
       const userDoc = await getDoc(doc(db, "activeProfile", userId));
@@ -52,10 +51,8 @@ export async function updateAIProfile() {
     }
   }
 
-  // 2️⃣ Sync the final name to LocalStorage
   localStorage.setItem("aiName", aiName);
 
-  // 3️⃣ Update UI
   const welcomeText = document.getElementById("welcome-text");
   if (welcomeText) {
     welcomeText.textContent = `Say hello to your AI companion, ${aiName}!`;
@@ -65,7 +62,6 @@ export async function updateAIProfile() {
     responseBox.innerHTML = `<p>I'm <strong>${escapeHtml(aiName)}</strong>, your personal AI. Ask me anything!</p>`;
   }
   
-  // 4️⃣ Start the wake word listener with the correct name after the UI is updated
   startWakeWordListener();
 
   return { aiName: aiName, username: localStorage.getItem("mypal_username") };
@@ -111,15 +107,19 @@ async function getAIResponse(userText) {
 }
 
 // === TTS via Web Speech API (Free Workaround) ===
+let isSpeaking = false;
 async function speak(text, onEnd) {
   if (!text) return;
+  // 🚩 FIX: Stop recognition BEFORE speaking to prevent self-listening
+  if (recognition && isRecognizing) {
+    recognition.stop();
+  }
 
   const utterance = new SpeechSynthesisUtterance(text);
   
   const settings = JSON.parse(localStorage.getItem("mypalSettings")) || {};
   const traits = JSON.parse(localStorage.getItem("mypalPersonalityTraits")) || {};
   
-  // Optional: Set voice based on user settings
   const voices = speechSynthesis.getVoices();
   const pref = (settings.voice || "").toLowerCase();
   if (pref === "male") {
@@ -136,7 +136,14 @@ async function speak(text, onEnd) {
     traits.tone === "calm" ? 0.85 : 1.0
   , 0), 1);
 
+  utterance.onstart = () => {
+    isSpeaking = true;
+  };
+
   utterance.onend = () => {
+    isSpeaking = false;
+    // 🚩 FIX: Restart recognition after speaking is complete
+    startWakeWordListener();
     if (onEnd) onEnd();
   };
 
@@ -148,6 +155,8 @@ let recognition = null;
 let isRecognizing = false;
 let isAwaitingCommand = false;
 let commandTimeout = null;
+let restartTimeout = null;
+let isMicActive = false; // 🚩 NEW: Safety flag to prevent double-clicks
 
 function setupSpeechRecognition() {
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -158,28 +167,40 @@ function setupSpeechRecognition() {
 
   const recognizer = new SpeechRecognition();
   recognizer.lang = "en-US";
-  recognizer.continuous = true;
   recognizer.interimResults = false;
   recognizer.maxAlternatives = 1;
 
-  recognizer.onerror = e => console.error("Speech error:", e.error);
-  recognizer.onend = () => {
-    isRecognizing = false;
-    if (!isAwaitingCommand) {
-      setTimeout(() => { if (!isRecognizing) startWakeWordListener(); }, 500);
-    }
+  recognizer.onerror = e => {
+    console.error("Speech error:", e.error);
   };
 
   return recognizer;
 }
 
-// Function to reset the command timeout
+function restartRecognition() {
+  if (isRecognizing || isMicActive || (recognition && (recognition.state === 'listening' || recognition.state === 'starting'))) {
+    console.warn("🟡 Recognition is already active. Skipping restart.");
+    return;
+  }
+  try {
+    isMicActive = true; // 🚩 NEW: Set the safety flag
+    recognition.continuous = true;
+    recognition.start();
+    isRecognizing = true;
+    console.log("👂 Wake word listener active...");
+  } catch(e) {
+    console.error("❌ Failed to start recognition:", e);
+    isMicActive = false; // 🚩 NEW: Reset the safety flag on failure
+  }
+}
+
 function resetCommandTimeout() {
   clearTimeout(commandTimeout);
   commandTimeout = setTimeout(() => {
     isAwaitingCommand = false;
     console.log("⌛ Timeout. Back to wake word mode.");
-  }, 10000); // 10 seconds
+    recognition.stop();
+  }, 10000);
 }
 
 // === Unified sendMessage ===
@@ -210,58 +231,98 @@ async function sendMessage(userText, isVoice = false) {
 
   if (isVoice) {
     speak(aiReply, () => {
-      resetCommandTimeout(); // Restart the timer after the AI finishes speaking
+      resetCommandTimeout();
     });
   }
 }
 
 // === Voice Command ===
 function handleVoiceCommand(transcript) {
+  if (recognition) {
+    recognition.stop();
+  }
+  
   const inputBox = document.getElementById("userInput");
   inputBox.value = transcript;
   sendMessage(transcript, true);
+  resetCommandTimeout();
 }
 window.handleVoiceCommand = handleVoiceCommand;
 
-// === Manual Listening ===
-window.startListening = function(callback = handleVoiceCommand) {
-  if (!recognition) return alert("❌ Voice recognition not supported.");
-
-  recognition.onresult = (event) => {
-    const transcript = event.results[0][0].transcript;
-    console.log("🎤 You said:", transcript);
-    callback(transcript);
-    recognition.stop();
-  };
-
-  if (!isRecognizing) {
-    recognition.start();
-    isRecognizing = true;
-    console.log("🎤 Manual listening...");
+// === Manual Listening (PERMANENTLY FIXED) ===
+window.startListening = function() {
+  if (!recognition) {
+    alert("❌ Voice recognition not supported.");
+    return;
   }
+
+  // 🚩 NEW: Immediately check if the mic is already in use
+  if (isMicActive) {
+    console.warn("🟡 Mic is already active. Ignoring rapid click.");
+    return;
+  }
+
+  isMicActive = true; // 🚩 NEW: Set the safety flag
+  console.log("🟡 Manual mic button pressed. Stopping wake word listener...");
+  
+  recognition.stop();
+  
+  const waitForStop = new Promise((resolve) => {
+    const onEnd = () => {
+      console.log("✅ Previous session ended. Safe to start new one.");
+      recognition.removeEventListener('end', onEnd);
+      resolve();
+    };
+    recognition.addEventListener('end', onEnd);
+  });
+  
+  waitForStop.then(() => {
+    recognition.continuous = false;
+    recognition.onresult = (event) => {
+      const transcript = event.results[0][0].transcript;
+      console.log("🎤 Manual command heard:", transcript);
+      handleVoiceCommand(transcript);
+      isMicActive = false; // 🚩 NEW: Reset the flag after a successful command
+    };
+    
+    recognition.onend = () => {
+      console.log("🎤 Manual listening session ended. Restoring wake word listener...");
+      isMicActive = false; // 🚩 NEW: Reset the flag on end
+      startWakeWordListener();
+    };
+  
+    try {
+      recognition.start();
+      isRecognizing = true;
+      console.log("🎤 Manual listening active...");
+    } catch (e) {
+      console.error("❌ Failed to start manual recognition:", e);
+      isMicActive = false; // 🚩 NEW: Reset the flag on failure
+      startWakeWordListener();
+    }
+  });
 };
 
 // === Wake Word ===
 function startWakeWordListener() {
   const aiName = (localStorage.getItem("aiName") || "ai").toLowerCase();
   if (!recognition) return console.warn("Wake word not supported.");
-
-  if (!isRecognizing) {
-    recognition.start();
-    isRecognizing = true;
-    console.log("👂 Wake word listener active...");
-  }
-
+  
+  recognition.onend = () => {
+    isRecognizing = false;
+    isMicActive = false; // 🚩 NEW: Reset on end for wake word as well
+    console.log("🎤 Recognition ended. Restarting...");
+    restartTimeout = setTimeout(restartRecognition, 500);
+  };
+  
   recognition.onresult = (event) => {
-    const transcript = event.results[event.results.length - 1][0].transcript.toLowerCase().trim();
-    console.log("🎤 Heard:", transcript);
-
-    if (isAwaitingCommand) {
-      // We are awaiting a command, so any speech is a command
-      console.log("👂 Command received:", transcript);
-      handleVoiceCommand(transcript);
+    if (isSpeaking) {
+      console.log("🟡 Ignoring result while AI is speaking.");
       return;
     }
+
+    const transcript = event.results[event.results.length - 1][0].transcript.toLowerCase().trim();
+    console.log("🎤 Heard:", transcript);
 
     const wakeWords = ["hey", "hi", "hello"];
     const wakeRegex = new RegExp(`^(?:${wakeWords.join("|")})\\s+${aiName}\\b(.*)`, "i");
@@ -276,19 +337,22 @@ function startWakeWordListener() {
       
       let command = (match[1] || "").trim();
       if (!command) {
-        // If there's no command, say the prompt and start the timer
+        isAwaitingCommand = true;
         speak("Yes, how can I help you?", () => {
-          isAwaitingCommand = true;
           resetCommandTimeout();
         });
       } else {
-        // If a command is given immediately, process it
         console.log("🎤 Command with wake word:", command);
-        isAwaitingCommand = true; // Set state to continue conversation
+        isAwaitingCommand = true;
         handleVoiceCommand(command);
       }
+    } else if (isAwaitingCommand) {
+      console.log("👂 Command received:", transcript);
+      handleVoiceCommand(transcript);
     }
   };
+  
+  restartRecognition();
 }
 
 // === DOM Ready ===
@@ -301,11 +365,10 @@ document.addEventListener("DOMContentLoaded", async () => {
   const sendBtn = document.getElementById("sendBtn");
   const inputBox = document.getElementById("userInput");
 
-  if (micBtn) micBtn.addEventListener("click", () => startListening());
+  if (micBtn) micBtn.addEventListener("click", () => window.startListening());
   if (sendBtn) sendBtn.addEventListener("click", () => sendMessage(inputBox.value, false));
   if (inputBox) inputBox.addEventListener("keydown", (e) => { if (e.key === "Enter") sendMessage(inputBox.value, false); });
 
-  // Call the update function to set the AI's name and start the listener
   await updateAIProfile();
 });
 

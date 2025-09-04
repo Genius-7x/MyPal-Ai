@@ -1,0 +1,162 @@
+<!-- faq.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ | MyPal AI</title>
+  
+  <!-- Prevent caching -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <meta name="theme-color" content="#00ffc3" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <style>
+    body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0d0d0d; color: #f2f2f2; line-height: 1.6; }
+    header { background: linear-gradient(to right, #0f0f0f, #1a1a1a); padding: 4rem 2rem 2rem; text-align: center; }
+    header h1 { font-size: 2.5rem; margin: 0; color: #fff; }
+
+    /* Accordion FAQ */
+    .faq-section { padding: 2rem; max-width: 800px; margin: auto; }
+    .faq-item { margin-bottom: 1rem; border: 1px solid #333; border-radius: 10px; overflow: hidden; background: #111; }
+    .faq-question { padding: 1rem; cursor: pointer; background: #1a1a1a; color: #00ffc3; font-weight: 600; }
+    .faq-answer { padding: 1rem; display: none; color: #f2f2f2; background: #0f0f0f; }
+    .faq-item.active .faq-answer { display: block; }
+
+    /* Slide-in menu */
+    .slide-menu { position: fixed; top: 0; right: -220px; width: 220px; height: 100%; background-color: #1a1a1a; padding-top: 4rem; box-shadow: -2px 0 12px rgba(0,0,0,0.5); transition: right 0.3s ease; z-index: 1000; }
+    .slide-menu a { display: block; padding: 12px 20px; text-decoration: none; color: #00ffc3; border-bottom: 1px solid #333; }
+    .slide-menu a:hover { background-color: #333; }
+    .menu-open { right: 0; }
+    .menu-btn { background: none; border: none; color: #00ffc3; font-size: 1.8rem; cursor: pointer; position: fixed; top: 25px; right: 20px; z-index: 1100; }
+
+    footer { background: #0f0f0f; text-align: center; padding: 1rem; font-size: 0.9rem; color: #00ffc3; }
+  </style>
+</head>
+<body>
+  <!-- Hamburger Menu Button -->
+  <button class="menu-btn" id="menuBtn">☰</button>
+
+  <!-- Slide-in Menu -->
+  <div class="slide-menu" id="slideMenu"></div>
+
+  <header>
+    <h1>Frequently Asked Questions</h1>
+  </header>
+
+  <main>
+    <section class="faq-section">
+      <div class="faq-item">
+        <div class="faq-question">What is MyPal AI?</div>
+        <div class="faq-answer">MyPal AI is your personal AI companion, designed to adapt to your mood, preferences, and personality settings. It works fully online with cloud sync support.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">How do I get started?</div>
+        <div class="faq-answer">Simply go to the Create page, take the personality test, and set up your preferences. Once done, your AI companion will be ready instantly.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Do I need an account?</div>
+        <div class="faq-answer">Yes. MyPal AI is fully online. Your preferences and AI personality are linked to your account so you can log in anywhere and keep everything synced.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Can I customize my AI?</div>
+        <div class="faq-answer">Absolutely. You can change your AI’s name, voice type, and personality traits anytime in the Settings page.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Is MyPal AI safe?</div>
+        <div class="faq-answer">Yes. MyPal AI has built-in restrictions against harmful content and ensures ethical use.</div>
+      </div>
+
+     <div class="faq-item">
+  <div class="faq-question">What’s already available now?</div>
+  <div class="faq-answer">MyPal AI already supports personalization, plugins, cloud-based memory, and seamless sync across your devices — so your AI is always up to date wherever you go.</div>
+</div>
+
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 MyPal AI. All rights reserved.</p>
+  </footer>
+
+  <!-- Script -->
+  <script type="module">
+    import { auth, login, signup, logout } from './assets/js/auth.js';
+    import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
+
+    const menuBtn = document.getElementById("menuBtn");
+    const slideMenu = document.getElementById("slideMenu");
+
+    function updateMenu(user) {
+      slideMenu.innerHTML = "";
+      const links = [
+        { name: "Home", href: "index.html" },
+        { name: "Create", href: "create.html" },
+        { name: "Your AI", href: "results.html" },
+        { name: "Settings", href: "settings.html" },
+        { name: "About", href: "about.html" },
+        { name: "FAQ", href: "faq.html" },
+        { name: "Contact", href: "contact.html" }
+      ];
+      links.forEach(link => { 
+        const a = document.createElement("a"); 
+        a.href = link.href; 
+        a.textContent = link.name; 
+        slideMenu.appendChild(a); 
+      });
+      if(user){
+        const dashboard = document.createElement("a");
+        dashboard.href = "dashboard.html";
+        dashboard.textContent = "Dashboard";
+        slideMenu.appendChild(dashboard);
+        const signOut = document.createElement("a");
+        signOut.href = "#";
+        signOut.textContent = "Sign Out";
+        signOut.onclick = async () => { 
+          await logout(); 
+          alert("Logged out"); 
+          slideMenu.classList.remove("menu-open"); 
+        };
+        slideMenu.appendChild(signOut);
+      } else {
+        const loginLink = document.createElement("a");
+        loginLink.href = "#";
+        loginLink.textContent = "Sign In";
+        loginLink.onclick = () => alert("Open login modal here");
+        slideMenu.appendChild(loginLink);
+
+        const signupLink = document.createElement("a");
+        signupLink.href = "#";
+        signupLink.textContent = "Sign Up";
+        signupLink.onclick = () => alert("Open signup modal here");
+        slideMenu.appendChild(signupLink);
+      }
+    }
+
+    menuBtn.onclick = () => { 
+      slideMenu.classList.toggle("menu-open"); 
+      updateMenu(auth.currentUser); 
+    };
+    onAuthStateChanged(auth, user => updateMenu(user));
+
+    // FAQ accordion
+    document.querySelectorAll(".faq-question").forEach(q => {
+      q.addEventListener("click", () => {
+        const item = q.parentElement;
+        item.classList.toggle("active");
+      });
+    });
+  </script>
+</body>
+</html>
