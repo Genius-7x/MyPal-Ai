@@ -1,9 +1,12 @@
+const chatInput_grow = document.getElementById("userInput");
+
 console.log("🟢 main.js loaded");
 
 // === Firestore + Auth Setup ===
 import { app, db, auth } from "./firebaseConfig.js";
 import { doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+import { tryCreateReminderFromText } from "./reminders.js";
 
 // === Restrictions ===
 function isInputSafe(text) {
@@ -211,23 +214,34 @@ async function sendMessage(userText, isVoice = false) {
 
   responseBox.innerHTML += `<p><strong>You:</strong> ${escapeHtml(userText)}</p>`;
   document.getElementById("userInput").value = "";
+  if (responseBox) {
+    responseBox.scrollTop = responseBox.scrollHeight;
+    // ensure page also scrolls so the growing input is visible
+    window.scrollTo(0, document.body.scrollHeight);
+  }
 
   if (!isInputSafe(userText)) {
     responseBox.innerHTML += `<p>${getWarningMessage()}</p>`;
     return;
   }
+  
+  // Try to create a reminder if the message starts with "remind me..."
+  tryCreateReminderFromText(userText);
 
   const loadingMsg = `<p><em>${aiName} is thinking...</em></p>`;
   responseBox.innerHTML += loadingMsg;
-  responseBox.scrollTop = responseBox.scrollHeight;
-
+  
   const aiReply = await getAIResponse(userText);
 
   responseBox.innerHTML = responseBox.innerHTML.replace(
     loadingMsg,
     `<p><strong>${aiName}:</strong> ${escapeHtml(aiReply)}</p>`
   );
-  responseBox.scrollTop = responseBox.scrollHeight;
+  if (responseBox) {
+    responseBox.scrollTop = responseBox.scrollHeight;
+    // ensure page also scrolls so the growing input is visible
+    window.scrollTo(0, document.body.scrollHeight);
+  }
 
   if (isVoice) {
     speak(aiReply, () => {
@@ -361,13 +375,44 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   recognition = setupSpeechRecognition();
 
+  const chatForm = document.getElementById("chat-form");
+  const chatInput = document.getElementById("userInput");
+
+  if (chatForm && chatInput) {
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = chatInput.value.trim();
+      if (!text) return;
+
+      sendMessage(text, false);
+      chatInput.value = "";
+    });
+  }
+  
+  // auto-grow & keep page scrolled so user sees what they type
+  const chatInput_grow = document.getElementById("chat-input") || document.getElementById("userInput");
+  const aiResponse_grow = document.getElementById("aiResponse");
+  if (chatInput_grow) {
+    chatInput_grow.style.overflow = "hidden";
+    const resize = () => {
+      chatInput_grow.style.height = "auto";
+      chatInput_grow.style.height = chatInput_grow.scrollHeight + "px";
+      // keep page scrolled down to show typing area
+      window.scrollTo(0, document.body.scrollHeight);
+      // also keep chat box scrolled to bottom
+      if (aiResponse_grow) aiResponse_grow.scrollTop = aiResponse_grow.scrollHeight;
+    };
+    chatInput_grow.addEventListener("input", resize);
+    // call once to initialize correct height
+    setTimeout(resize, 0);
+  }
+  
   const micBtn = document.getElementById("mic-btn");
   const sendBtn = document.getElementById("sendBtn");
-  const inputBox = document.getElementById("userInput");
-
+  
   if (micBtn) micBtn.addEventListener("click", () => window.startListening());
-  if (sendBtn) sendBtn.addEventListener("click", () => sendMessage(inputBox.value, false));
-  if (inputBox) inputBox.addEventListener("keydown", (e) => { if (e.key === "Enter") sendMessage(inputBox.value, false); });
+  if (sendBtn) sendBtn.addEventListener("click", () => sendMessage(chatInput.value, false));
+  if (chatInput) chatInput.addEventListener("keydown", (e) => { if (e.key === "Enter") sendMessage(chatInput.value, false); });
 
   await updateAIProfile();
 });
@@ -408,3 +453,9 @@ function escapeHtml(str) {
 import { learnFromUser, getLearnedResponse } from './learning.js';
 import { generateContextSummary } from './contextEngine.js';
 import { syncLearningToBackend } from './backendBrain.js';
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js")
+    .then(() => console.log("✅ Service Worker registered"))
+    .catch(err => console.error("❌ Service Worker failed:", err));
+}

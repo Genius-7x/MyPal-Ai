@@ -288,34 +288,43 @@
   <main>
     <section class="form-section">
       <form id="settingsForm">
-        <div class="form-group">
-          <label for="aiNameInput">AI Name:</label>
-          <input type="text" id="aiNameInput" name="aiName" placeholder="e.g. Nova" required />
-        </div>
+  <div class="form-group">
+    <label for="aiNameInput">AI Name:</label>
+    <input type="text" id="aiNameInput" name="aiName" placeholder="e.g. Nova" required />
+  </div>
 
-        <div class="form-group">
-          <label for="voice">Voice Type:</label>
-          <select id="voice" name="voice" required>
-            <option value="default">Default</option>
-            <option value="Google UK English Female">Female</option>
-            <option value="Google UK English Male">Male</option>
-            <option value="Google US English">Robotic</option>
-          </select>
-        </div>
+  <div class="form-group">
+    <label for="voice">Voice Type:</label>
+    <select id="voice" name="voice" required>
+      <option value="default">Default</option>
+      <option value="Google UK English Female">Female</option>
+      <option value="Google UK English Male">Male</option>
+      <option value="Google US English">Robotic</option>
+    </select>
+  </div>
 
-        <div class="form-group">
-          <label for="personality">Personality Style:</label>
-          <select id="personality" name="personality" required>
-            <option value="confident">Confident</option>
-            <option value="calm">Calm</option>
-            <option value="playful">Playful</option>
-            <option value="empathetic">Empathetic</option>
-          </select>
-        </div>
+  <div class="form-group">
+    <label for="personality">Personality Style:</label>
+    <select id="personality" name="personality" required>
+      <option value="confident">Confident</option>
+      <option value="calm">Calm</option>
+      <option value="playful">Playful</option>
+      <option value="empathetic">Empathetic</option>
+    </select>
+  </div>
 
-        <button type="submit" class="btn">Save Settings</button>
-        <button type="button" class="btn" id="resetBtn">Reset to Default</button>
-      </form>
+  <!-- 🔹 New Reminders Toggle -->
+  <div class="form-group">
+    <label for="remindersToggle">Enable Reminders & Notifications:</label>
+    <select id="remindersToggle" name="reminders" required>
+      <option value="on">On</option>
+      <option value="off">Off</option>
+    </select>
+  </div>
+
+  <button type="submit" class="btn">Save Settings</button>
+  <button type="button" class="btn" id="resetBtn">Reset to Default</button>
+</form>
 
       <div class="preview-box">
         <h3>Preview:</h3>

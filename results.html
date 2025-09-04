@@ -10,117 +10,126 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
 <style>
-  body {
-    margin: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: #0d0d0d;
-    color: #f2f2f2;
-  }
+	body {
+		margin: 0;
+		font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+		background: #0d0d0d;
+		color: #f2f2f2;
+	}
 
-  header {
-    background: linear-gradient(to right, #0f0f0f, #1a1a1a);
-    padding: 4rem 2rem 2rem 2rem;
-    text-align: center;
-    position: relative;
-    animation: fadeInDown 1s ease-in-out;
-  }
+	header {
+		background: linear-gradient(to right, #0f0f0f, #1a1a1a);
+		padding: 4rem 2rem 2rem 2rem;
+		text-align: center;
+		position: relative;
+		animation: fadeInDown 1s ease-in-out;
+	}
 
-  header h1 {
-    font-size: 2.5rem;
-    margin: 0;
-    color: #ffffff;
-  }
+	header h1 {
+		font-size: 2.5rem;
+		margin: 0;
+		color: #ffffff;
+	}
 
-  header p {
-    margin-top: 0.5rem;
-    color: #00ffc3;
-  }
+	header p {
+		margin-top: 0.5rem;
+		color: #00ffc3;
+	}
 
-  main, .ai-output {
-    max-width: 600px;
-    margin: 2rem auto;
-    padding: 2rem;
-    background: #1a1a1a;
-    border-radius: 12px;
-    box-shadow: 0 0 10px #00ffc3;
-    animation: fadeIn 2s ease-in;
-  }
+	main, .ai-output {
+		max-width: 600px;
+		margin: 2rem auto;
+		padding: 2rem;
+		background: #1a1a1a;
+		border-radius: 12px;
+		box-shadow: 0 0 10px #00ffc3;
+		animation: fadeIn 2s ease-in;
+	}
 
-  .btn {
-    margin-top: 2rem;
-    padding: 0.6rem 1.2rem;
-    background: #00ffc3;
-    color: #000;
-    border: none;
-    border-radius: 8px;
-    font-weight: bold;
-    font-size: 0.95rem;
-    transition: background 0.3s ease;
-    display: inline-block;
-    cursor: pointer;
-  }
+	/* Chat Scroll Area */
+	#aiResponse {
+		max-height: calc(100vh - 260px); /* keeps it on screen */
+		overflow-y: auto;
+		padding-bottom: 12px;
+		scroll-behavior: smooth;
+	}
 
-  .btn:hover { background: #00ccaa; }
+	.btn {
+		margin-top: 2rem;
+		padding: 0.6rem 1.2rem;
+		background: #00ffc3;
+		color: #000;
+		border: none;
+		border-radius: 8px;
+		font-weight: bold;
+		font-size: 0.95rem;
+		transition: background 0.3s ease;
+		display: inline-block;
+		cursor: pointer;
+	}
 
-  footer {
-    background: #0f0f0f;
-    text-align: center;
-    padding: 1rem;
-    color: #00ffc3;
-    font-size: 0.9rem;
-    animation: fadeInUp 2s ease-in-out;
-  }
+	.btn:hover { background: #00ccaa; }
 
-  @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
-  @keyframes fadeInDown { from {opacity:0; transform:translateY(-20px);} to {opacity:1; transform:translateY(0);} }
-  @keyframes fadeInUp { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
+	footer {
+		background: #0f0f0f;
+		text-align: center;
+		padding: 1rem;
+		color: #00ffc3;
+		font-size: 0.9rem;
+		animation: fadeInUp 2s ease-in-out;
+	}
 
-  /* Slide Menu */
-  .slide-menu {
-    position: fixed;
-    top:0; right:-220px;
-    width:220px; height:100%;
-    background:#1a1a1a;
-    padding-top:4rem;
-    box-shadow:-2px 0 12px rgba(0,0,0,0.5);
-    transition:right 0.3s ease;
-    z-index:1000;
-  }
+	@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+	@keyframes fadeInDown { from {opacity:0; transform:translateY(-20px);} to {opacity:1; transform:translateY(0);} }
+	@keyframes fadeInUp { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
 
-  .slide-menu a { display:block; padding:12px 20px; text-decoration:none; color:#00ffc3; font-weight:500; border-bottom:1px solid #333; transition:background 0.2s; }
-  .slide-menu a:hover { background-color:#333; }
-  .menu-open { right:0; }
-  .slide-menu .menu-header { font-weight:bold; font-size:1.1rem; padding:12px 20px; border-bottom:1px solid #333; cursor:default; }
+	/* Slide Menu */
+	.slide-menu {
+		position: fixed;
+		top:0; right:-220px;
+		width:220px; height:100%;
+		background:#1a1a1a;
+		padding-top:4rem;
+		box-shadow:-2px 0 12px rgba(0,0,0,0.5);
+		transition:right 0.3s ease;
+		z-index:1000;
+	}
 
-  .menu-btn {
-    background:none; border:none; color:#00ffc3; font-size:1.8rem; cursor:pointer;
-    position:fixed; top:25px; right:20px; z-index:1100;
-  }
+	.slide-menu a { display:block; padding:12px 20px; text-decoration:none; color:#00ffc3; font-weight:500; border-bottom:1px solid #333; transition:background 0.2s; }
+	.slide-menu a:hover { background-color:#333; }
+	.menu-open { right:0; }
+	.slide-menu .menu-header { font-weight:bold; font-size:1.1rem; padding:12px 20px; border-bottom:1px solid #333; cursor:default; }
 
-  /* Chat Box */
-  .input-box { display:flex; align-items:flex-end; gap:0.4rem; margin-top:1rem; }
-  #mic-btn, #sendBtn { flex-shrink:0; height:45px; padding:0 1rem; border-radius:6px; }
-  #userInput {
-    flex:1; padding:0.75rem; font-size:1rem; border-radius:8px; border:none; background:#efebeb; color:#100f0f;
-    resize:none; overflow-y:auto; min-height:45px; max-height:150px; box-sizing:border-box;
-  }
-  @media(max-width:768px) { .input-box { flex-direction:row; } }
+	.menu-btn {
+		background:none; border:none; color:#00ffc3; font-size:1.8rem; cursor:pointer;
+		position:fixed; top:25px; right:20px; z-index:1100;
+	}
 
-  /* Modal */
-  .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.6); display:none; place-items:center; z-index:2000; padding:16px; }
-  .modal-box { background:#111; padding:22px; border-radius:14px; width:min(92vw,360px); box-shadow:0 10px 30px rgba(0,0,0,0.45); color:#fff; text-align:center; display:flex; flex-direction:column; align-items:center; gap:14px; }
-  .modal-box h2 { margin:0; color:#00f5a0; letter-spacing:0.3px; }
-  .input-group { position:relative; width:75%; }
-  .input-group input { width:85%; padding:10px 36px 10px 12px; border-radius:8px; border:none; outline:none; background:#1f1f1f; color:#fff; font-size:0.95rem; }
-  .input-group .toggle-pass { position:absolute; right:10px; top:50%; transform:translateY(-50%); cursor:pointer; color:#aaa; user-select:none; }
-  .modal-actions { width:75%; display:flex; justify-content:space-between; align-items:center; font-size:0.9rem; gap:8px; }
-  .modal-actions a { color:#00f5a0; text-decoration:none; }
-  .submit-btn { width:75%; padding:10px 12px; background:#00f5a0; color:#000; border:none; border-radius:10px; font-weight:700; cursor:pointer; transition: transform 0.06s ease; }
-  .submit-btn:active { transform:translateY(1px); }
-  .close-btn { position:absolute; top:10px; right:12px; font-size:1.2rem; cursor:pointer; color:#ddd; }
-  .switch-auth { margin-top:2px; font-size:0.92rem; }
-  .switch-auth a { color:#00f5a0; text-decoration:none; }
+	/* Chat Box */
+	.input-box { display:flex; align-items:flex-end; gap:0.4rem; margin-top:1rem; }
+	#mic-btn, #sendBtn { flex-shrink:0; height:45px; padding:0 1rem; border-radius:6px; }
+	#userInput {
+		flex:1; padding:0.75rem; font-size:1rem; border-radius:8px; border:none; background:#efebeb; color:#100f0f;
+		resize:none; overflow-y:auto; min-height:45px; max-height:150px; box-sizing:border-box;
+	}
+	@media(max-width:768px) { .input-box { flex-direction:row; } }
+
+	/* Modal */
+	.modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.6); display:none; place-items:center; z-index:2000; padding:16px; }
+	.modal-box { background:#111; padding:22px; border-radius:14px; width:min(92vw,360px); box-shadow:0 10px 30px rgba(0,0,0,0.45); color:#fff; text-align:center; display:flex; flex-direction:column; align-items:center; gap:14px; }
+	.modal-box h2 { margin:0; color:#00f5a0; letter-spacing:0.3px; }
+	.input-group { position:relative; width:75%; }
+	.input-group input { width:85%; padding:10px 36px 10px 12px; border-radius:8px; border:none; outline:none; background:#1f1f1f; color:#fff; font-size:0.95rem; }
+	.input-group .toggle-pass { position:absolute; right:10px; top:50%; transform:translateY(-50%); cursor:pointer; color:#aaa; user-select:none; }
+	.modal-actions { width:75%; display:flex; justify-content:space-between; align-items:center; font-size:0.9rem; gap:8px; }
+	.modal-actions a { color:#00f5a0; text-decoration:none; }
+	.submit-btn { width:75%; padding:10px 12px; background:#00f5a0; color:#000; border:none; border-radius:10px; font-weight:700; cursor:pointer; transition: transform 0.06s ease; }
+	.submit-btn:active { transform:translateY(1px); }
+	.close-btn { position:absolute; top:10px; right:12px; font-size:1.2rem; cursor:pointer; color:#ddd; }
+	.switch-auth { margin-top:2px; font-size:0.92rem; }
+	.switch-auth a { color:#00f5a0; text-decoration:none; }
 </style>
+
 </head>
 
 <body>
@@ -128,39 +137,40 @@
 <div class="slide-menu" id="slideMenu"></div>
 
 <header class="main-header">
-  <h1>Your <span class="highlight">MyPal AI</span></h1>
-  <p id="welcome-text"><em>Loading your AI profile...</em></p>
+	<h1>Your <span class="highlight">MyPal AI</span></h1>
+	<p id="welcome-text"><em>Loading your AI profile...</em></p>
 </header>
 
 <section class="ai-output">
-  <div id="aiResponse" class="response-box">
-    <p><em>Loading your AI...</em></p>
-  </div>
+	<div id="aiResponse" class="response-box">
+		<p><em>Loading your AI...</em></p>
+	</div>
 
-  <div class="input-box">
-    <button id="mic-btn" class="btn" onclick="startListening(handleVoiceCommand)">🎤</button>
-    <textarea id="userInput" placeholder="Say or type something..." rows="1"></textarea>
-    <button id="sendBtn" class="btn">Send</button>
-  </div>
+<form id="chat-form" class="input-box">
+  <button id="mic-btn" class="btn" type="button" onclick="startListening(handleVoiceCommand)">🎤</button>
+  <textarea id="userInput" placeholder="Say or type something..." rows="1"></textarea>
+  <button id="sendBtn" class="btn" type="submit">Send</button>
+</form>
+
 </section>
 
 <!-- Auth Modal -->
 <div class="modal-overlay" id="authModal" role="dialog" aria-modal="true">
-  <div class="modal-box">
-    <span class="close-btn" onclick="closeModal()">×</span>
-    <h2 id="modalTitle">Login</h2>
-    <div class="input-group"><input type="email" id="authEmail" placeholder="Email" required></div>
-    <div class="input-group"><input type="password" id="authPassword" placeholder="Password" required><span class="toggle-pass" onclick="togglePassword()">👁</span></div>
-    <div class="modal-actions">
-      <label><input type="checkbox" id="rememberMe"> Remember me</label>
-    </div>
-    <button class="submit-btn" id="authSubmit">Login</button>
-    <p class="switch-auth" id="switchAuthText">Don't have an account? <a href="#" id="toggleAuthLink">Register</a></p>
-  </div>
+	<div class="modal-box">
+		<span class="close-btn" onclick="closeModal()">×</span>
+		<h2 id="modalTitle">Login</h2>
+		<div class="input-group"><input type="email" id="authEmail" placeholder="Email" required></div>
+		<div class="input-group"><input type="password" id="authPassword" placeholder="Password" required><span class="toggle-pass" onclick="togglePassword()">👁</span></div>
+		<div class="modal-actions">
+			<label><input type="checkbox" id="rememberMe"> Remember me</label>
+		</div>
+		<button class="submit-btn" id="authSubmit">Login</button>
+		<p class="switch-auth" id="switchAuthText">Don't have an account? <a href="#" id="toggleAuthLink">Register</a></p>
+	</div>
 </div>
 
 <footer>
-  <p>© 2025 MyPal AI. All rights reserved.</p>
+	<p>© 2025 MyPal AI. All rights reserved.</p>
 </footer>
 
 <!-- Slide Menu + Auth Handling -->
@@ -182,11 +192,11 @@ let authMode = "Login";
 
 // ===== Modal functions =====
 window.openModal = (mode) => {
-  authMode = mode;
-  modalTitle.textContent = mode;
-  submitBtn.textContent = mode;
-  updateSwitchText();
-  modal.style.display = "grid";
+	authMode = mode;
+	modalTitle.textContent = mode;
+	submitBtn.textContent = mode;
+	updateSwitchText();
+	modal.style.display = "grid";
 };
 
 window.closeModal = () => { modal.style.display = "none"; };
@@ -194,57 +204,57 @@ modal.addEventListener("click", e => { if(e.target===modal) closeModal(); });
 window.togglePassword = () => { passField.type = passField.type==='password'?'text':'password'; };
 
 function updateSwitchText() {
-  if(authMode==='Login') switchAuthText.innerHTML=`Don't have an account? <a href="#" id="toggleAuthLink">Register</a>`;
-  else switchAuthText.innerHTML=`Already registered? <a href="#" id="toggleAuthLink">Sign In</a>`;
-  document.getElementById("toggleAuthLink").onclick = e => {
-    e.preventDefault();
-    authMode = authMode==='Login'?'Register':'Login';
-    modalTitle.textContent = authMode;
-    submitBtn.textContent = authMode;
-    updateSwitchText();
-  };
+	if(authMode==='Login') switchAuthText.innerHTML=`Don't have an account? <a href="#" id="toggleAuthLink">Register</a>`;
+	else switchAuthText.innerHTML=`Already registered? <a href="#" id="toggleAuthLink">Sign In</a>`;
+	document.getElementById("toggleAuthLink").onclick = e => {
+		e.preventDefault();
+		authMode = authMode==='Login'?'Register':'Login';
+		modalTitle.textContent = authMode;
+		submitBtn.textContent = authMode;
+		updateSwitchText();
+	};
 }
 
 submitBtn.onclick = async () => {
-  const email=emailField.value, password=passField.value;
-  try {
-    if(authMode==='Login') await login(email,password);
-    else await signup(email,password);
-    alert(authMode==='Login'?'Logged in!':'Signed up!');
-    closeModal();
-    slideMenu.classList.remove("menu-open");
-  } catch(err){ alert(err.message); }
+	const email=emailField.value, password=passField.value;
+	try {
+		if(authMode==='Login') await login(email,password);
+		else await signup(email,password);
+		alert(authMode==='Login'?'Logged in!':'Signed up!');
+		closeModal();
+		slideMenu.classList.remove("menu-open");
+	} catch(err){ alert(err.message); }
 };
 
 // ===== Slide Menu =====
 function updateMenu(user){
-  slideMenu.innerHTML='';
-  const menuHeader = document.createElement("div");
-  menuHeader.className="menu-header";
-  menuHeader.textContent=" Menu";
-  slideMenu.appendChild(menuHeader);
+	slideMenu.innerHTML='';
+	const menuHeader = document.createElement("div");
+	menuHeader.className="menu-header";
+	menuHeader.textContent=" Menu";
+	slideMenu.appendChild(menuHeader);
 
-  const links=[
-    {name:"Home", href:"index.html"},
-    {name:"Create", href:"create.html"},
-    {name:"Your AI", href:"results.html"},
-    {name:"Settings", href:"settings.html"},
-    {name:"About", href:"about.html"},
-    { name: "FAQ", href: "faq.html" },       // 🔹 Added FAQ
-    { name: "Contact", href: "contact.html"} // 🔹 Added Contact
-  ];
-  links.forEach(link=>{ const a=document.createElement("a"); a.href=link.href; a.textContent=link.name; slideMenu.appendChild(a); });
+	const links=[
+		{name:"Home", href:"index.html"},
+		{name:"Create", href:"create.html"},
+		{name:"Your AI", href:"results.html"},
+		{name:"Settings", href:"settings.html"},
+		{name:"About", href:"about.html"},
+		{ name: "FAQ", href: "faq.html" }, 			// 🔹 Added FAQ
+		{ name: "Contact", href: "contact.html"} // 🔹 Added Contact
+	];
+	links.forEach(link=>{ const a=document.createElement("a"); a.href=link.href; a.textContent=link.name; slideMenu.appendChild(a); });
 
-  if(user){
-    const dash = document.createElement("a");
-    dash.href="dashboard.html"; dash.textContent="Dashboard"; slideMenu.appendChild(dash);
-    const signOut = document.createElement("a");
-    signOut.href="#"; signOut.textContent="Sign Out"; signOut.onclick=async()=>{ await logout(); alert("Logged out"); slideMenu.classList.remove("menu-open"); };
-    slideMenu.appendChild(signOut);
-  } else {
-    const loginLink=document.createElement("a"); loginLink.href="#"; loginLink.textContent="Sign In"; loginLink.onclick=()=>openModal("Login"); slideMenu.appendChild(loginLink);
-    const signupLink=document.createElement("a"); signupLink.href="#"; signupLink.textContent="Sign Up"; signupLink.onclick=()=>openModal("Register"); slideMenu.appendChild(signupLink);
-  }
+	if(user){
+		const dash = document.createElement("a");
+		dash.href="dashboard.html"; dash.textContent="Dashboard"; slideMenu.appendChild(dash);
+		const signOut = document.createElement("a");
+		signOut.href="#"; signOut.textContent="Sign Out"; signOut.onclick=async()=>{ await logout(); alert("Logged out"); slideMenu.classList.remove("menu-open"); };
+		slideMenu.appendChild(signOut);
+	} else {
+		const loginLink=document.createElement("a"); loginLink.href="#"; loginLink.textContent="Sign In"; loginLink.onclick=()=>openModal("Login"); slideMenu.appendChild(loginLink);
+		const signupLink=document.createElement("a"); signupLink.href="#"; signupLink.textContent="Sign Up"; signupLink.onclick=()=>openModal("Register"); slideMenu.appendChild(signupLink);
+	}
 }
 
 menuBtn.onclick=()=>{ slideMenu.classList.toggle("menu-open"); updateMenu(auth.currentUser); };
@@ -253,6 +263,21 @@ onAuthStateChanged(auth,user=>updateMenu(user));
 
 <script src="assets/js/adaptive.js"></script>
 <script type="module" src="assets/js/main.js"></script>
+
+<!-- Notifications + Reminders -->
+<script type="module">
+	import { initNotifications } from "./assets/js/notifications.js";
+	import { initReminders, tryCreateReminderFromText } from "./assets/js/reminders.js";
+
+	// Ask permission (if needed) and boot reminder engine
+	initNotifications();
+	initReminders();
+
+	// OPTIONAL: If you have a chat input, you can auto-capture reminder intents:
+	// Example:
+	// const userText = "Remind me to drink water at 19:00";
+	// tryCreateReminderFromText(userText);
+</script>
 
 <script>
 const textarea = document.getElementById("userInput");
@@ -264,11 +289,11 @@ textarea.addEventListener("input",()=>{ textarea.style.height="auto"; textarea.s
 import { updateAIProfile } from "./assets/js/main.js";
 
 document.addEventListener("DOMContentLoaded", () => {
-  updateAIProfile();
+	updateAIProfile();
 });
 document.addEventListener("profileSwitched", updateAIProfile);
 window.addEventListener("storage", (e) => {
-  if (e.key === "myPalAICurrentProfile") updateAIProfile();
+	if (e.key === "myPalAICurrentProfile") updateAIProfile();
 });
 </script>
 

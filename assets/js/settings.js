@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const resetBtn = document.getElementById("resetBtn");
   const previewBox = document.getElementById("previewMessage");
   const aiNameInput = document.getElementById("aiNameInput");
+  const remindersToggle = document.getElementById("remindersToggle");
 
   const synth = window.speechSynthesis;
   let voices = [];
@@ -36,7 +37,14 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function defaultProfile() {
-    return { id: "default", name: "", voice: "default", personality: "confident", plugins: [] };
+    return { 
+      id: "default", 
+      name: "", 
+      voice: "default", 
+      personality: "confident", 
+      reminders: "off",   // default to off
+      plugins: [] 
+    };
   }
 
   async function loadActiveProfile(userId) {
@@ -57,9 +65,11 @@ document.addEventListener("DOMContentLoaded", () => {
     aiNameInput.value = profile.name || "";
     form.voice.value = profile.voice || "default";
     form.personality.value = profile.personality || "confident";
+    remindersToggle.value = profile.reminders || "off";
 
     if (profile.name) localStorage.setItem("mypal_username", profile.name);
     localStorage.setItem("myPalAICurrentProfile", JSON.stringify(profile));
+    localStorage.setItem("mypal.reminders.enabled", profile.reminders); // 🔹 sync toggle separately
 
     updatePreview(profile, false);
   }
@@ -67,9 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
   async function saveProfile(profile, userId) {
     try {
       if (userId) {
-        // Save into list of profiles
         await setDoc(doc(db, "profiles", userId, "list", profile.id), profile, { merge: true });
-        // Save as activeProfile
         await setDoc(doc(db, "activeProfile", userId), profile, { merge: true });
       }
     } catch (err) {
@@ -78,8 +86,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     localStorage.setItem("myPalAICurrentProfile", JSON.stringify(profile));
     localStorage.setItem("mypal_username", profile.name);
+    localStorage.setItem("mypal.reminders.enabled", profile.reminders); // 🔹 save reminders toggle
 
-    // Broadcast
     window.dispatchEvent(new StorageEvent("storage", {
       key: "myPalAICurrentProfile",
       newValue: JSON.stringify(profile)
@@ -106,6 +114,7 @@ document.addEventListener("DOMContentLoaded", () => {
       name: aiNameInput.value.trim(),
       voice: form.voice.value,
       personality: form.personality.value,
+      reminders: remindersToggle.value, // 🔹 save reminders state
       plugins: JSON.parse(localStorage.getItem("myPalAICurrentProfile"))?.plugins || []
     };
 
@@ -123,6 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
     aiNameInput.value = "";
     form.voice.value = "default";
     form.personality.value = "confident";
+    remindersToggle.value = "off";
     previewBox.textContent = "Hello! I'm your new AI companion 💬";
   });
 });
