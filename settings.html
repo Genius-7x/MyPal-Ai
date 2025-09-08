@@ -334,19 +334,32 @@
   </main>
 
   <!-- Auth Modal -->
-  <div class="modal-overlay" id="authModal" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <span class="close-btn" onclick="closeModal()">×</span>
-      <h2 id="modalTitle">Login</h2>
-      <div class="input-group"><input type="email" id="authEmail" placeholder="Email" required></div>
-      <div class="input-group"><input type="password" id="authPassword" placeholder="Password" required><span class="toggle-pass" onclick="togglePassword()">👁</span></div>
-      <div class="modal-actions">
-        <label><input type="checkbox" id="rememberMe"> Remember me</label>
-      </div>
-      <button class="submit-btn" id="authSubmit">Login</button>
-      <p class="switch-auth" id="switchAuthText">Don't have an account? <a href="#" id="toggleAuthLink">Register</a></p>
+<div class="modal-overlay" id="authModal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <span class="close-btn" onclick="closeModal()">×</span>
+    <h2 id="modalTitle">Login</h2>
+    
+    <div class="input-group">
+      <input type="email" id="authEmail" placeholder="Email" required>
     </div>
+
+    <div class="input-group">
+      <input type="password" id="authPassword" placeholder="Password" required>
+      <span class="toggle-pass" onclick="togglePassword()">👁</span>
+    </div>
+
+    <div class="modal-actions">
+      <label><input type="checkbox" id="rememberMe"> Remember me</label>
+      <a href="#" id="forgotPasswordLink">Forgot Password?</a> <!-- ✅ Added -->
+    </div>
+
+    <button class="submit-btn" id="authSubmit">Login</button>
+    
+    <p class="switch-auth" id="switchAuthText">
+      Don't have an account? <a href="#" id="toggleAuthLink">Register</a>
+    </p>
   </div>
+</div>
 
   <footer>
     <p>© 2025 MyPal AI. All rights reserved.</p>

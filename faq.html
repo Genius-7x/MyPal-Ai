@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FAQ | MyPal AI</title>
-  
+
   <!-- Prevent caching -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
@@ -19,9 +19,25 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
   <style>
-    body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0d0d0d; color: #f2f2f2; line-height: 1.6; }
-    header { background: linear-gradient(to right, #0f0f0f, #1a1a1a); padding: 4rem 2rem 2rem; text-align: center; }
-    header h1 { font-size: 2.5rem; margin: 0; color: #fff; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0d0d0d;
+      color: #f2f2f2;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(to right, #0f0f0f, #1a1a1a);
+      padding: 4rem 2rem 2rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin: 0;
+      color: #fff;
+    }
 
     /* Accordion FAQ */
     .faq-section { padding: 2rem; max-width: 800px; margin: auto; }
@@ -38,6 +54,110 @@
     .menu-btn { background: none; border: none; color: #00ffc3; font-size: 1.8rem; cursor: pointer; position: fixed; top: 25px; right: 20px; z-index: 1100; }
 
     footer { background: #0f0f0f; text-align: center; padding: 1rem; font-size: 0.9rem; color: #00ffc3; }
+
+    /* ===== Modal (same as index.html) ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      place-items: center;
+      z-index: 2000;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: #111;
+      padding: 22px;
+      border-radius: 14px;
+      width: min(92vw, 360px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      color: #fff;
+      text-align: center;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .modal-box h2 {
+      margin: 0;
+      color: #00f5a0;
+      letter-spacing: 0.3px;
+    }
+
+    .input-group {
+      position: relative;
+      width: 75%;
+    }
+
+    .input-group input {
+      width: 85%;
+      padding: 10px 36px 10px 12px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      background: #1f1f1f;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+
+    .input-group .toggle-pass {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #aaa;
+      user-select: none;
+    }
+
+    .modal-actions {
+      width: 75%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      gap: 8px;
+    }
+
+    .modal-actions a { color: #00f5a0; text-decoration: none; }
+
+    .submit-btn {
+      width: 75%;
+      padding: 10px 12px;
+      background: #00f5a0;
+      color: #000;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .06s ease;
+    }
+
+    .submit-btn:active { transform: translateY(1px); }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: #ddd;
+    }
+
+    .switch-auth {
+      margin-top: 2px;
+      font-size: 0.92rem;
+    }
+
+    .switch-auth a { color: #00f5a0; text-decoration: none; }
+
+    @media (max-width: 360px) {
+      .modal-actions { flex-direction: column; align-items: flex-start; }
+      .modal-actions > * { width: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -57,38 +177,60 @@
         <div class="faq-question">What is MyPal AI?</div>
         <div class="faq-answer">MyPal AI is your personal AI companion, designed to adapt to your mood, preferences, and personality settings. It works fully online with cloud sync support.</div>
       </div>
-
       <div class="faq-item">
         <div class="faq-question">How do I get started?</div>
         <div class="faq-answer">Simply go to the Create page, take the personality test, and set up your preferences. Once done, your AI companion will be ready instantly.</div>
       </div>
-
       <div class="faq-item">
         <div class="faq-question">Do I need an account?</div>
         <div class="faq-answer">Yes. MyPal AI is fully online. Your preferences and AI personality are linked to your account so you can log in anywhere and keep everything synced.</div>
       </div>
-
       <div class="faq-item">
         <div class="faq-question">Can I customize my AI?</div>
         <div class="faq-answer">Absolutely. You can change your AI’s name, voice type, and personality traits anytime in the Settings page.</div>
       </div>
-
       <div class="faq-item">
         <div class="faq-question">Is MyPal AI safe?</div>
         <div class="faq-answer">Yes. MyPal AI has built-in restrictions against harmful content and ensures ethical use.</div>
       </div>
-
-     <div class="faq-item">
-  <div class="faq-question">What’s already available now?</div>
-  <div class="faq-answer">MyPal AI already supports personalization, plugins, cloud-based memory, and seamless sync across your devices — so your AI is always up to date wherever you go.</div>
-</div>
-
+      <div class="faq-item">
+        <div class="faq-question">What’s already available now?</div>
+        <div class="faq-answer">MyPal AI already supports personalization, plugins, cloud-based memory, and seamless sync across your devices — so your AI is always up to date wherever you go.</div>
+      </div>
     </section>
   </main>
 
   <footer>
     <p>© 2025 MyPal AI. All rights reserved.</p>
   </footer>
+
+  <!-- Floating Auth Modal (same as index.html) -->
+  <div class="modal-overlay" id="authModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <span class="close-btn" onclick="closeModal()">×</span>
+      <h2 id="modalTitle">Login</h2>
+
+      <div class="input-group">
+        <input type="email" id="authEmail" placeholder="Email" required>
+      </div>
+
+      <div class="input-group">
+        <input type="password" id="authPassword" placeholder="Password" required>
+        <span class="toggle-pass" onclick="togglePassword()">👁</span>
+      </div>
+
+      <div class="modal-actions">
+        <label><input type="checkbox" id="rememberMe"> Remember me</label>
+        <a href="#" id="forgotPasswordLink">Forgot Password?</a>
+      </div>
+
+      <button class="submit-btn" id="authSubmit">Login</button>
+
+      <p class="switch-auth" id="switchAuthText">
+        Don't have an account? <a href="#" id="toggleAuthLink">Register</a>
+      </p>
+    </div>
+  </div>
 
   <!-- Script -->
   <script type="module">
@@ -97,9 +239,83 @@
 
     const menuBtn = document.getElementById("menuBtn");
     const slideMenu = document.getElementById("slideMenu");
+    const modal = document.getElementById("authModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const emailField = document.getElementById("authEmail");
+    const passField = document.getElementById("authPassword");
+    const submitBtn = document.getElementById("authSubmit");
+    const toggleAuthLink = document.getElementById("toggleAuthLink");
+    const switchAuthText = document.getElementById("switchAuthText");
+
+    let authMode = "Login";
+
+    function openModal(mode) {
+      authMode = mode;
+      modalTitle.textContent = mode;
+      submitBtn.textContent = mode;
+      updateSwitchText();
+      modal.style.display = "grid";
+    }
+    window.openModal = openModal;
+
+    window.closeModal = () => { modal.style.display = "none"; };
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    window.togglePassword = () => {
+      passField.type = passField.type === "password" ? "text" : "password";
+    };
+
+    function updateSwitchText() {
+      if (authMode === "Login") {
+        switchAuthText.innerHTML = `Don't have an account? <a href="#" id="toggleAuthLink">Register</a>`;
+      } else {
+        switchAuthText.innerHTML = `Already registered? <a href="#" id="toggleAuthLink">Sign In</a>`;
+      }
+      document.getElementById("toggleAuthLink").onclick = (e) => {
+        e.preventDefault();
+        authMode = (authMode === "Login") ? "Register" : "Login";
+        modalTitle.textContent = authMode;
+        submitBtn.textContent = authMode;
+        updateSwitchText();
+      };
+    }
+
+    toggleAuthLink.onclick = (e) => {
+      e.preventDefault();
+      authMode = "Register";
+      modalTitle.textContent = authMode;
+      submitBtn.textContent = authMode;
+      updateSwitchText();
+    };
+
+    submitBtn.onclick = async () => {
+      const email = emailField.value;
+      const password = passField.value;
+      try {
+        if (authMode === "Login") {
+          await login(email, password);
+          alert("Logged in!");
+        } else {
+          await signup(email, password);
+          alert("Signed up!");
+        }
+        closeModal();
+        slideMenu.classList.remove("menu-open");
+      } catch(err) {
+        alert(err.message);
+      }
+    };
 
     function updateMenu(user) {
       slideMenu.innerHTML = "";
+      const menuHeader = document.createElement("div");
+      menuHeader.className = "menu-header";
+      menuHeader.textContent = " Menu";
+      slideMenu.appendChild(menuHeader);
+
       const links = [
         { name: "Home", href: "index.html" },
         { name: "Create", href: "create.html" },
@@ -109,46 +325,48 @@
         { name: "FAQ", href: "faq.html" },
         { name: "Contact", href: "contact.html" }
       ];
-      links.forEach(link => { 
-        const a = document.createElement("a"); 
-        a.href = link.href; 
-        a.textContent = link.name; 
-        slideMenu.appendChild(a); 
+      links.forEach(link => {
+        const a = document.createElement("a");
+        a.href = link.href;
+        a.textContent = link.name;
+        slideMenu.appendChild(a);
       });
-      if(user){
+
+      if (user) {
         const dashboard = document.createElement("a");
         dashboard.href = "dashboard.html";
         dashboard.textContent = "Dashboard";
         slideMenu.appendChild(dashboard);
+
         const signOut = document.createElement("a");
         signOut.href = "#";
         signOut.textContent = "Sign Out";
-        signOut.onclick = async () => { 
-          await logout(); 
-          alert("Logged out"); 
-          slideMenu.classList.remove("menu-open"); 
+        signOut.onclick = async () => {
+          await logout();
+          alert("Logged out");
+          slideMenu.classList.remove("menu-open");
         };
         slideMenu.appendChild(signOut);
       } else {
         const loginLink = document.createElement("a");
         loginLink.href = "#";
         loginLink.textContent = "Sign In";
-        loginLink.onclick = () => alert("Open login modal here");
+        loginLink.onclick = () => { openModal("Login"); };
         slideMenu.appendChild(loginLink);
 
         const signupLink = document.createElement("a");
         signupLink.href = "#";
         signupLink.textContent = "Sign Up";
-        signupLink.onclick = () => alert("Open signup modal here");
+        signupLink.onclick = () => { openModal("Register"); };
         slideMenu.appendChild(signupLink);
       }
     }
 
-    menuBtn.onclick = () => { 
-      slideMenu.classList.toggle("menu-open"); 
-      updateMenu(auth.currentUser); 
+    menuBtn.onclick = () => {
+      slideMenu.classList.toggle("menu-open");
+      updateMenu(auth.currentUser);
     };
-    onAuthStateChanged(auth, user => updateMenu(user));
+    onAuthStateChanged(auth, (user) => { updateMenu(user); });
 
     // FAQ accordion
     document.querySelectorAll(".faq-question").forEach(q => {

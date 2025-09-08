@@ -2,152 +2,375 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact | MyPal AI</title>
-  
-  <!-- Prevent caching -->
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta http-equiv="Pragma" content="no-cache" />
-  <meta http-equiv="Expires" content="0" />
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>MyPal AI | Contact</title>
 
-  <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/style.css" />
+	<!-- PWA -->
+	<link rel="manifest" href="/manifest.json">
+	<meta name="theme-color" content="#00ffc3" />
+	<meta name="mobile-web-app-capable" content="yes" />
+	<meta name="apple-mobile-web-app-capable" content="yes" />
+	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
-  <meta name="theme-color" content="#00ffc3" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+	<link rel="stylesheet" href="assets/css/style.css" />
 
-  <style>
-    body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0d0d0d; color: #f2f2f2; line-height: 1.6; }
-    header { background: linear-gradient(to right, #0f0f0f, #1a1a1a); padding: 4rem 2rem 2rem; text-align: center; }
-    header h1 { font-size: 2.5rem; margin: 0; color: #fff; }
+<style>
+	/* ===== Base Styles ===== */
+	body {
+		margin: 0;
+		font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+		background: #0d0d0d;
+		color: #f2f2f2;
+	}
 
-    .contact-section { padding: 2rem; max-width: 800px; margin: auto; }
-    .contact-item { margin-bottom: 1.5rem; padding: 1rem; border: 1px solid #333; border-radius: 10px; background: #111; }
-    .contact-item h3 { margin: 0 0 0.5rem; color: #00ffc3; }
-    .contact-item p { margin: 0.2rem 0; }
-    .contact-item a { color: #00ffc3; text-decoration: none; }
-    .contact-item a:hover { text-decoration: underline; }
+	/* ===== Header ===== */
+	header {
+		background: linear-gradient(to right, #0f0f0f, #1a1a1a);
+		padding: 4rem 2rem 2rem;
+		text-align: center;
+		position: relative;
+		animation: fadeInDown 1s ease-in-out;
+	}
 
-    /* Slide-in menu */
-    .slide-menu { position: fixed; top: 0; right: -220px; width: 220px; height: 100%; background-color: #1a1a1a; padding-top: 4rem; box-shadow: -2px 0 12px rgba(0,0,0,0.5); transition: right 0.3s ease; z-index: 1000; }
-    .slide-menu a { display: block; padding: 12px 20px; text-decoration: none; color: #00ffc3; border-bottom: 1px solid #333; }
-    .slide-menu a:hover { background-color: #333; }
-    .menu-open { right: 0; }
-    .menu-btn { background: none; border: none; color: #00ffc3; font-size: 1.8rem; cursor: pointer; position: fixed; top: 25px; right: 20px; z-index: 1100; }
+	header h1 {
+		font-size: 2.5rem;
+		margin: 0;
+		color: #fff;
+	}
 
-    footer { background: #0f0f0f; text-align: center; padding: 1rem; font-size: 0.9rem; color: #00ffc3; }
-  </style>
+	/* ===== Slide Menu ===== */
+	.slide-menu {
+		position: fixed;
+		top: 0;
+		right: -220px;
+		width: 220px;
+		height: 100%;
+		background-color: #1a1a1a;
+		padding-top: 4rem;
+		box-shadow: -2px 0 12px rgba(0, 0, 0, 0.5);
+		transition: right 0.3s ease;
+		z-index: 1000;
+	}
+	.slide-menu a {
+		display: block;
+		padding: 12px 20px;
+		text-decoration: none;
+		color: #00ffc3;
+		font-weight: 500;
+		border-bottom: 1px solid #333;
+		transition: background 0.2s;
+	}
+	.slide-menu a:hover { background-color: #333; }
+	.slide-menu .menu-header { font-weight: bold; font-size: 1.1rem; padding: 12px 20px; border-bottom: 1px solid #333; cursor: default; }
+	.menu-open { right: 0; }
+
+	.menu-btn {
+		background: none;
+		border: none;
+		color: #00ffc3;
+		font-size: 1.8rem;
+		cursor: pointer;
+		position: fixed;
+		top: 25px;
+		right: 20px;
+		z-index: 1100;
+	}
+
+	/* ===== Contact Section ===== */
+	.contact-section {
+		padding: 2rem;
+		max-width: 800px;
+		margin: auto;
+		animation: fadeIn 1.5s ease-in-out;
+	}
+	.contact-item {
+		margin-bottom: 1.5rem;
+		padding: 1rem;
+		border: 1px solid #333;
+		border-radius: 10px;
+		background: #111;
+	}
+	.contact-item h3 { margin: 0 0 0.5rem; color: #00ffc3; }
+	.contact-item p { margin: 0.2rem 0; }
+	.contact-item a { color: #00ffc3; text-decoration: none; }
+	.contact-item a:hover { text-decoration: underline; }
+
+	/* ===== Footer ===== */
+	footer { background: #0f0f0f; text-align: center; padding: 1rem; color: #00ffc3; font-size: 0.9rem; animation: fadeInUp 2s ease-in-out; }
+
+	/* ===== Animations ===== */
+	@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+	@keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px);} to { opacity: 1; transform: translateY(0);} }
+	@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px);} to { opacity: 1; transform: translateY(0);} }
+
+	/* ===== Modal (same as index.html) ===== */
+	.modal-overlay {
+		position: fixed;
+		inset: 0;
+		background: rgba(0,0,0,0.6);
+		display: none;
+		place-items: center;
+		z-index: 2000;
+		padding: 16px;
+	}
+	.modal-box {
+		background: #111;
+		padding: 22px;
+		border-radius: 14px;
+		width: min(92vw, 360px);
+		box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+		color: #fff;
+		text-align: center;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 14px;
+	}
+	.modal-box h2 { margin: 0; color: #00f5a0; letter-spacing: 0.3px; }
+	.input-group { position: relative; width: 75%; }
+	.input-group input {
+		width: 85%; padding: 10px 36px 10px 12px;
+		border-radius: 8px; border: none; outline: none;
+		background: #1f1f1f; color: #fff; font-size: 0.95rem;
+	}
+	.input-group .toggle-pass {
+		position: absolute; right: 10px; top: 50%;
+		transform: translateY(-50%); cursor: pointer;
+		color: #aaa; user-select: none;
+	}
+	.modal-actions {
+		width: 75%;
+		display: flex; justify-content: space-between; align-items: center;
+		font-size: 0.9rem; gap: 8px;
+	}
+	.modal-actions a { color: #00f5a0; text-decoration: none; }
+	.submit-btn {
+		width: 75%; padding: 10px 12px;
+		background: #00f5a0; color: #000;
+		border: none; border-radius: 10px;
+		font-weight: 700; cursor: pointer;
+		transition: transform .06s ease;
+	}
+	.submit-btn:active { transform: translateY(1px); }
+	.close-btn {
+		position: absolute; top: 10px; right: 12px;
+		font-size: 1.2rem; cursor: pointer; color: #ddd;
+	}
+	.switch-auth { margin-top: 2px; font-size: 0.92rem; }
+	.switch-auth a { color: #00f5a0; text-decoration: none; }
+	@media (max-width: 360px) {
+		.modal-actions { flex-direction: column; align-items: flex-start; }
+		.modal-actions > * { width: 100%; }
+	}
+</style>
 </head>
 <body>
-  <!-- Hamburger Menu Button -->
-  <button class="menu-btn" id="menuBtn">☰</button>
+	<button class="menu-btn" id="menuBtn">☰</button>
+	<div class="slide-menu" id="slideMenu"></div>
 
-  <!-- Slide-in Menu -->
-  <div class="slide-menu" id="slideMenu"></div>
+	<header><h1>Contact Us</h1></header>
 
-  <header>
-    <h1>Contact Us</h1>
-  </header>
+	<main>
+		<section class="contact-section">
+			<div class="contact-item">
+				<h3>Email</h3>
+				<p><a href="#" id="emailLink">oreadeyeye1@gmail.com</a></p>
+			</div>
+			<div class="contact-item">
+				<h3>Phone / WhatsApp</h3>
+				<p>
+					<a href="tel:+2348066955837">📞 Call</a> | 
+					<a href="https://wa.me/2348066955837" target="_blank">💬 WhatsApp</a>
+				</p>
+			</div>
+			<div class="contact-item">
+				<h3>Social Media</h3>
+				<p>Coming soon...</p>
+			</div>
+		</section>
+	</main>
 
-  <main>
-    <section class="contact-section">
-      <div class="contact-item">
-        <h3>Email</h3>
-        <p><a href="#" id="emailLink">oreadeyeye1@gmail.com</a></p>
-      </div>
+	<!-- Floating Auth Modal -->
+	<div class="modal-overlay" id="authModal" role="dialog" aria-modal="true">
+		<div class="modal-box">
+			<span class="close-btn" onclick="closeModal()">×</span>
+			<h2 id="modalTitle">Login</h2>
 
-      <div class="contact-item">
-        <h3>Phone / WhatsApp</h3>
-<p>
-  <a href="tel:+2348066955837">📞 Call</a> | 
-  <a href="https://wa.me/2348066955837" target="_blank">💬 WhatsApp</a>
-</p>
+			<div class="input-group">
+				<input type="email" id="authEmail" placeholder="Email" required>
+			</div>
+			<div class="input-group">
+				<input type="password" id="authPassword" placeholder="Password" required>
+				<span class="toggle-pass" onclick="togglePassword()">👁</span>
+			</div>
+			<div class="modal-actions">
+				<label><input type="checkbox" id="rememberMe"> Remember me</label>
+				<a href="#" id="forgotPasswordLink">Forgot Password?</a>
+			</div>
+			<button class="submit-btn" id="authSubmit">Login</button>
+			<p class="switch-auth" id="switchAuthText">
+				Don't have an account? <a href="#" id="toggleAuthLink">Register</a>
+			</p>
+		</div>
+	</div>
 
-      </div>
+	<footer><p>© 2025 MyPal AI. All rights reserved.</p></footer>
 
-      <div class="contact-item">
-        <h3>Social Media</h3>
-        <p>Coming soon...</p>
-      </div>
-    </section>
-  </main>
+	<!-- Firebase Init -->
+	<script type="module">
+		import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+		const firebaseConfig = {
+			apiKey: "AIzaSyAnwJZ3vXmkt-yc_3SfS0tfsxdl3yfPkO8",
+			authDomain: "mypal-ai-41bb7.firebaseapp.com",
+			projectId: "mypal-ai-41bb7",
+			storageBucket: "mypal-ai-41bb7.firebasestorage.app",
+			messagingSenderId: "402069506682",
+			appId: "1:402069506682:web:72c558fcca81cfee3d49c3"
+		};
+		export const app = initializeApp(firebaseConfig);
+	</script>
 
-  <footer>
-    <p>© 2025 MyPal AI. All rights reserved.</p>
-  </footer>
+	<!-- Auth + Slide Menu -->
+	<script type="module">
+		import { signup, login, logout, auth } from "./assets/js/auth.js";
+		import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
-  <!-- Script -->
-  <script type="module">
-    import { auth, login, signup, logout } from './assets/js/auth.js';
-    import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
+		const menuBtn = document.getElementById("menuBtn");
+		const slideMenu = document.getElementById("slideMenu");
+		const modal = document.getElementById("authModal");
+		const modalTitle = document.getElementById("modalTitle");
+		const emailField = document.getElementById("authEmail");
+		const passField = document.getElementById("authPassword");
+		const submitBtn = document.getElementById("authSubmit");
+		const toggleAuthLink = document.getElementById("toggleAuthLink");
+		const switchAuthText = document.getElementById("switchAuthText");
 
-    const menuBtn = document.getElementById("menuBtn");
-    const slideMenu = document.getElementById("slideMenu");
+		let authMode = "Login";
 
-    function updateMenu(user) {
-      slideMenu.innerHTML = "";
-      const links = [
-        { name: "Home", href: "index.html" },
-        { name: "Create", href: "create.html" },
-        { name: "Your AI", href: "results.html" },
-        { name: "Settings", href: "settings.html" },
-        { name: "About", href: "about.html" },
-        { name: "FAQ", href: "faq.html" },
-        { name: "Contact", href: "contact.html" }
-      ];
-      links.forEach(link => { 
-        const a = document.createElement("a"); 
-        a.href = link.href; 
-        a.textContent = link.name; 
-        slideMenu.appendChild(a); 
-      });
+		function openModal(mode) {
+			authMode = mode;
+			modalTitle.textContent = mode;
+			submitBtn.textContent = mode;
+			updateSwitchText();
+			modal.style.display = "grid";
+		}
+		window.openModal = openModal;
+		window.closeModal = () => { modal.style.display = "none"; };
 
-      if(user){
-        const dashboard = document.createElement("a");
-        dashboard.href = "dashboard.html";
-        dashboard.textContent = "Dashboard";
-        slideMenu.appendChild(dashboard);
+		modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+		window.togglePassword = () => { passField.type = passField.type === "password" ? "text" : "password"; };
 
-        const signOut = document.createElement("a");
-        signOut.href = "#";
-        signOut.textContent = "Sign Out";
-        signOut.onclick = async () => { 
-          await logout(); 
-          alert("Logged out"); 
-          slideMenu.classList.remove("menu-open"); 
-        };
-        slideMenu.appendChild(signOut);
-      } else {
-        const loginLink = document.createElement("a");
-        loginLink.href = "#";
-        loginLink.textContent = "Sign In";
-        loginLink.onclick = () => alert("Open login modal here");
-        slideMenu.appendChild(loginLink);
+		function updateSwitchText() {
+			if (authMode === "Login") {
+				switchAuthText.innerHTML = `Don't have an account? <a href="#" id="toggleAuthLink">Register</a>`;
+			} else {
+				switchAuthText.innerHTML = `Already registered? <a href="#" id="toggleAuthLink">Sign In</a>`;
+			}
+			document.getElementById("toggleAuthLink").onclick = (e) => {
+				e.preventDefault();
+				authMode = (authMode === "Login") ? "Register" : "Login";
+				modalTitle.textContent = authMode;
+				submitBtn.textContent = authMode;
+				updateSwitchText();
+			};
+		}
 
-        const signupLink = document.createElement("a");
-        signupLink.href = "#";
-        signupLink.textContent = "Sign Up";
-        signupLink.onclick = () => alert("Open signup modal here");
-        slideMenu.appendChild(signupLink);
-      }
-    }
+		toggleAuthLink.onclick = (e) => {
+			e.preventDefault();
+			authMode = "Register";
+			modalTitle.textContent = authMode;
+			submitBtn.textContent = authMode;
+			updateSwitchText();
+		};
 
-    menuBtn.onclick = () => { 
-      slideMenu.classList.toggle("menu-open"); 
-      updateMenu(auth.currentUser); 
-    };
-    onAuthStateChanged(auth, user => updateMenu(user));
+		submitBtn.onclick = async () => {
+			const email = emailField.value;
+			const password = passField.value;
+			try {
+				if (authMode === "Login") {
+					await login(email, password);
+					alert("Logged in!");
+				} else {
+					await signup(email, password);
+					alert("Signed up!");
+				}
+				closeModal();
+				slideMenu.classList.remove("menu-open");
+			} catch(err) {
+				alert(err.message);
+			}
+		};
 
-    // Email link with app + web fallback
-    document.getElementById("emailLink").addEventListener("click", (e) => {
-      e.preventDefault();
-      window.location.href = "mailto:oreadeyeye1@gmail.com";
-      setTimeout(() => {
-        window.open("https://mail.google.com/mail/?view=cm&to=oreadeyeye1@gmail.com", "_blank");
-      }, 1500);
-    });
-  </script>
+		function updateMenu(user) {
+			slideMenu.innerHTML = "";
+			const menuHeader = document.createElement("div");
+			menuHeader.className = "menu-header";
+			menuHeader.textContent = " Menu";
+			slideMenu.appendChild(menuHeader);
+
+			const links = [
+				{ name: "Home", href: "index.html" },
+				{ name: "Create", href: "create.html" },
+				{ name: "Your AI", href: "results.html" },
+				{ name: "Settings", href: "settings.html" },
+				{ name: "About", href: "about.html" },
+				{ name: "FAQ", href: "faq.html" },
+				{ name: "Contact", href: "contact.html" }
+			];
+			links.forEach(link => {
+				const a = document.createElement("a");
+				a.href = link.href;
+				a.textContent = link.name;
+				slideMenu.appendChild(a);
+			});
+
+			if (user) {
+				const dashboard = document.createElement("a");
+				dashboard.href = "dashboard.html";
+				dashboard.textContent = "Dashboard";
+				slideMenu.appendChild(dashboard);
+
+				const signOut = document.createElement("a");
+				signOut.href = "#";
+				signOut.textContent = "Sign Out";
+				signOut.onclick = async () => {
+					await logout();
+					alert("Logged out");
+					slideMenu.classList.remove("menu-open");
+				};
+				slideMenu.appendChild(signOut);
+			} else {
+				const loginLink = document.createElement("a");
+				loginLink.href = "#";
+				loginLink.textContent = "Sign In";
+				loginLink.onclick = () => { openModal("Login"); };
+				slideMenu.appendChild(loginLink);
+
+				const signupLink = document.createElement("a");
+				signupLink.href = "#";
+				signupLink.textContent = "Sign Up";
+				signupLink.onclick = () => { openModal("Register"); };
+				slideMenu.appendChild(signupLink);
+			}
+		}
+
+		menuBtn.onclick = () => {
+			slideMenu.classList.toggle("menu-open");
+			updateMenu(auth.currentUser);
+		};
+		onAuthStateChanged(auth, (user) => { updateMenu(user); });
+	</script>
+
+	<!-- Contact Email Fallback -->
+	<script>
+		document.getElementById("emailLink").addEventListener("click", (e) => {
+			e.preventDefault();
+			window.location.href = "mailto:oreadeyeye1@gmail.com";
+			setTimeout(() => {
+				window.open("https://mail.google.com/mail/?view=cm&to=oreadeyeye1@gmail.com", "_blank");
+			}, 1500);
+		});
+	</script>
 </body>
 </html>

@@ -145,8 +145,11 @@ async function speak(text, onEnd) {
 
   utterance.onend = () => {
     isSpeaking = false;
-    // 🚩 FIX: Restart recognition after speaking is complete
-    startWakeWordListener();
+    // 🚩 FINAL FIX: Wait 1 second before restarting recognition
+    console.log("⌛ AI finished speaking. Waiting 1 second before restarting listener...");
+    setTimeout(() => {
+      startWakeWordListener();
+    }, 1000); // 1000ms (1 second) delay
     if (onEnd) onEnd();
   };
 
