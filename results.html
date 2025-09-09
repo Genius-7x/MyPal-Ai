@@ -10,438 +10,441 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
     <style>
-        /* Existing Styles */
-        body {
-            margin: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #0d0d0d;
-            color: #f2f2f2;
-        }
+/* Existing Styles */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0d0d0d;
+    color: #f2f2f2;
+}
 
-        /* All content, including the header, will now be contained in main-content */
-        .main-content-wrapper {
-            transition: margin-left 0.3s ease;
-            margin-left: 0;
-            width: 100%;
-        }
+/* All content, including the header, will now be contained in main-content */
+.main-content-wrapper {
+    transition: margin-left 0.3s ease;
+    margin-left: 0;
+    width: 100%;
+}
 
-        /* NEW: When the sidebar is expanded, push the main content to the right */
-        .main-content-wrapper.shifted {
-            margin-left: 280px;
-        }
-        
-        /* Updated header styling for a full-width look */
-        header {
-            background: linear-gradient(to right, #0f0f0f, #1a1a1a);
-            padding: 4rem 2rem 2rem 2rem;
-            text-align: center;
-            position: relative;
-            animation: fadeInDown 1s ease-in-out;
-            width: 100%; /* Make header span full width */
-            box-sizing: border-box; /* Include padding in width calculation */
-        }
+/* NEW: When the sidebar is expanded, push the main content to the right */
+.main-content-wrapper.shifted {
+    margin-left: 280px;
+}
 
-        header h1 {
-            font-size: 2.5rem;
-            margin: 0;
-            color: #ffffff;
-        }
+/* Updated header styling for a full-width look */
+header {
+    background: linear-gradient(to right, #0f0f0f, #1a1a1a);
+    padding: 4rem 2rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    animation: fadeInDown 1s ease-in-out;
+    width: 100%; /* Make header span full width */
+    box-sizing: border-box; /* Include padding in width calculation */
+}
 
-        header p {
-            margin-top: 0.5rem;
-            color: #00ffc3;
-        }
+header h1 {
+    font-size: 2.5rem;
+    margin: 0;
+    color: #ffffff;
+}
 
-        .btn {
-            margin-top: 2rem;
-            padding: 0.6rem 1.2rem;
-            background: #00ffc3;
-            color: #000;
-            border: none;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 0.95rem;
-            transition: background 0.3s ease;
-            display: inline-block;
-            cursor: pointer;
-        }
+header p {
+    margin-top: 0.5rem;
+    color: #00ffc3;
+}
 
-        .btn:hover { background: #00ccaa; }
+.btn {
+    margin-top: 2rem;
+    padding: 0.6rem 1.2rem;
+    background: #00ffc3;
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    transition: background 0.3s ease;
+    display: inline-block;
+    cursor: pointer;
+}
 
-        /* UPDATED FOOTER STYLE */
-        .chat-disclaimer-footer {
-            background: #0d0d0d;
-            color: #ccc;
-            text-align: center;
-            padding: 8px 15px;
-            font-size: 0.8rem;
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            z-index: 999;
-            box-sizing: border-box;
-            box-shadow: none;
-        }
+.btn:hover { background: #00ccaa; }
 
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+/* UPDATED FOOTER STYLE */
+.chat-disclaimer-footer {
+    background: #0d0d0d;
+    color: #ccc;
+    text-align: center;
+    padding: 8px 15px;
+    font-size: 0.8rem;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    box-sizing: border-box;
+    box-shadow: none;
+}
 
-        /* Main Menu (Top Right) */
-        .slide-menu {
-            position: fixed;
-            top: 0;
-            right: -220px;
-            width: 220px;
-            height: 100%;
-            background: #1a1a1a;
-            padding-top: 4rem;
-            box-shadow: -2px 0 12px rgba(0, 0, 0, 0.5);
-            transition: right 0.3s ease;
-            z-index: 1000;
-        }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
-        .slide-menu a {
-            display: block;
-            padding: 12px 20px;
-            text-decoration: none;
-            color: #00ffc3;
-            font-weight: 500;
-            border-bottom: 1px solid #333;
-            transition: background 0.2s;
-        }
+/* Main Menu (Top Right) */
+.slide-menu {
+    position: fixed;
+    top: 0;
+    right: -220px;
+    width: 220px;
+    height: 100%;
+    background: #1a1a1a;
+    padding-top: 4rem;
+    box-shadow: -2px 0 12px rgba(0, 0, 0, 0.5);
+    transition: right 0.3s ease;
+    z-index: 1000;
+}
 
-        .slide-menu a:hover { background-color: #333; }
-        .menu-open { right: 0; }
-        .slide-menu .menu-header { font-weight: bold; font-size: 1.1rem; padding: 12px 20px; border-bottom: 1px solid #333; cursor: default; }
+.slide-menu a {
+    display: block;
+    padding: 12px 20px;
+    text-decoration: none;
+    color: #00ffc3;
+    font-weight: 500;
+    border-bottom: 1px solid #333;
+    transition: background 0.2s;
+}
 
-        .menu-btn {
-            background: none;
-            border: none;
-            color: #00ffc3;
-            font-size: 1.8rem;
-            cursor: pointer;
-            position: fixed;
-            top: 25px;
-            right: 20px;
-            z-index: 1100;
-        }
+.slide-menu a:hover { background-color: #333; }
+.menu-open { right: 0; }
+.slide-menu .menu-header { font-weight: bold; font-size: 1.1rem; padding: 12px 20px; border-bottom: 1px solid #333; cursor: default; }
 
-        /* Chat Box */
-        .input-box { display: flex; align-items: flex-end; gap: 0.4rem; margin-top: 1rem; }
-        #mic-btn, #sendBtn { flex-shrink: 0; height: 45px; padding: 0 1rem; border-radius: 6px; }
-        #userInput {
-            flex: 1;
-            padding: 0.75rem;
-            font-size: 1rem;
-            border-radius: 8px;
-            border: none;
-            background: #efebeb;
-            color: #100f0f;
-            resize: none;
-            overflow-y: auto;
-            min-height: 45px;
-            max-height: 150px;
-            box-sizing: border-box;
-        }
-        @media(max-width: 768px) { .input-box { flex-direction: row; } }
+.menu-btn {
+    background: none;
+    border: none;
+    color: #00ffc3;
+    font-size: 1.8rem;
+    cursor: pointer;
+    position: fixed;
+    top: 25px;
+    right: 20px;
+    z-index: 1100;
+}
 
-        /* Modal */
-        .modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); display: none; place-items: center; z-index: 2000; padding: 16px; }
-        .modal-box { background: #111; padding: 22px; border-radius: 14px; width: min(92vw, 360px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); color: #fff; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-        .modal-box h2 { margin: 0; color: #00f5a0; letter-spacing: 0.3px; }
-        .input-group { position: relative; width: 75%; }
-        .input-group input { width: 85%; padding: 10px 36px 10px 12px; border-radius: 8px; border: none; outline: none; background: #1f1f1f; color: #fff; font-size: 0.95rem; }
-        .input-group .toggle-pass { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #aaa; user-select: none; }
-        .modal-actions { width: 75%; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; gap: 8px; }
-        .modal-actions a { color: #00f5a0; text-decoration: none; }
-        .submit-btn { width: 75%; padding: 10px 12px; background: #00f5a0; color: #000; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; transition: transform 0.06s ease; }
-        .submit-btn:active { transform: translateY(1px); }
-        .close-btn { position: absolute; top: 10px; right: 12px; font-size: 1.2rem; cursor: pointer; color: #ddd; }
-        .switch-auth { margin-top: 2px; font-size: 0.92rem; }
-        .switch-auth a { color: #00f5a0; text-decoration: none; }
+/* Chat Box */
+.input-box { display: flex; align-items: flex-end; gap: 0.4rem; margin-top: 1rem; }
+#mic-btn, #sendBtn { flex-shrink: 0; height: 45px; padding: 0 1rem; border-radius: 6px; }
+#userInput {
+    flex: 1;
+    padding: 0.75rem;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: none;
+    background: #efebeb;
+    color: #100f0f;
+    resize: none;
+    overflow-y: auto;
+    min-height: 45px;
+    max-height: 150px;
+    box-sizing: border-box;
+}
+@media(max-width: 768px) { .input-box { flex-direction: row; } }
 
-        /* --- UPDATED STYLES FOR CHAT HISTORY SIDEBAR --- */
-        .main-container {
-            display: flex;
-            height: 100vh;
-            width: 100%;
-            overflow: hidden;
-        }
-        
-        /* Desktop Sidebar: Now always a fixed bar */
-        .chat-sidebar {
-            background: #1a1a1a;
-            width: 50px; /* Collapsed width for icons only */
-            flex-shrink: 0;
-            transition: width 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            border-right: 1px solid #333;
-            position: fixed;
-            top: 0;
-            left: 0;
-            bottom: 0;
-            z-index: 1000;
-            box-sizing: border-box;
-            overflow-x: hidden; /* Hide horizontal overflow during collapse/expand */
-        }
+/* Modal */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); display: none; place-items: center; z-index: 2000; padding: 16px; }
+.modal-box { background: #111; padding: 22px; border-radius: 14px; width: min(92vw, 360px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); color: #fff; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.modal-box h2 { margin: 0; color: #00f5a0; letter-spacing: 0.3px; }
+.input-group { position: relative; width: 75%; }
+.input-group input { width: 85%; padding: 10px 36px 10px 12px; border-radius: 8px; border: none; outline: none; background: #1f1f1f; color: #fff; font-size: 0.95rem; }
+.input-group .toggle-pass { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #aaa; user-select: none; }
+.modal-actions { width: 75%; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; gap: 8px; }
+.modal-actions a { color: #00f5a0; text-decoration: none; }
+.submit-btn { width: 75%; padding: 10px 12px; background: #00f5a0; color: #000; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; transition: transform 0.06s ease; }
+.submit-btn:active { transform: translateY(1px); }
+.close-btn { position: absolute; top: 10px; right: 12px; font-size: 1.2rem; cursor: pointer; color: #ddd; }
+.switch-auth { margin-top: 2px; font-size: 0.92rem; }
+.switch-auth a { color: #00f5a0; text-decoration: none; }
 
-        .chat-sidebar.expanded {
-            width: 280px; /* Expanded width */
-        }
+/* --- UPDATED STYLES FOR CHAT HISTORY SIDEBAR --- */
+.main-container {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+}
 
-        .main-content-wrapper.shifted {
-            margin-left: 50px; /* Adjusted margin for collapsed sidebar */
-        }
+/* Desktop Sidebar: Now always a fixed bar */
+.chat-sidebar {
+    background: #1a1a1a;
+    width: 50px; /* Collapsed width for icons only */
+    flex-shrink: 0;
+    transition: width 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #333;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1000;
+    box-sizing: border-box;
+    overflow-x: hidden; /* Hide horizontal overflow during collapse/expand */
+}
 
-        .main-content-wrapper.shifted.expanded {
-            margin-left: 280px; /* Adjusted margin for expanded sidebar */
-        }
+.chat-sidebar.expanded {
+    width: 280px; /* Expanded width */
+}
 
-        .sidebar-top {
-            display: flex;
-            justify-content: flex-start;
-            align-items: center;
-            padding: 15px 10px;
-            gap: 10px;
-            height: 70px;
-            flex-shrink: 0;
-            position: relative; /* Needed for absolute positioning of text */
-        }
-        
-        /* Centering the toggle button when collapsed */
-        .chat-sidebar:not(.expanded) .sidebar-top {
-            justify-content: center;
-        }
+.main-content-wrapper.shifted {
+    margin-left: 50px; /* Adjusted margin for collapsed sidebar */
+}
 
-        .chat-toggle-btn {
-            background: none;
-            border: none;
-            color: #00ffc3;
-            font-size: 1.8rem;
-            cursor: pointer;
-            z-index: 1100;
-            padding: 0;
-            margin: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+.main-content-wrapper.shifted.expanded {
+    margin-left: 280px; /* Adjusted margin for expanded sidebar */
+}
 
-        /* Hide "MyPal AI" text when collapsed */
-        .sidebar-top .logo-text {
-            font-size: 1.1rem;
-            font-weight: bold;
-            color: #f2f2f2;
-            white-space: nowrap; /* Prevent text wrapping */
-            opacity: 1;
-            transition: opacity 0.3s ease;
-        }
+.sidebar-top {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 15px 10px;
+    gap: 10px;
+    height: 70px;
+    flex-shrink: 0;
+    position: relative; /* Needed for absolute positioning of text */
+}
 
-        .chat-sidebar:not(.expanded) .sidebar-top .logo-text {
-            opacity: 0;
-            width: 0; /* Hide the text completely by setting width to 0 */
-            overflow: hidden;
-        }
+/* Centering the toggle button when collapsed */
+.chat-sidebar:not(.expanded) .sidebar-top {
+    justify-content: center;
+}
 
-        .sidebar-content {
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-            overflow-y: auto;
-            /* Hide content when collapsed */
-            opacity: 1;
-            transition: opacity 0.3s ease;
-        }
+.chat-toggle-btn {
+    background: none;
+    border: none;
+    color: #00ffc3;
+    font-size: 1.8rem;
+    cursor: pointer;
+    z-index: 1100;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
-        .chat-sidebar:not(.expanded) .sidebar-content {
-            opacity: 0;
-            pointer-events: none; /* Disable interactions */
-            visibility: hidden; /* Hide completely from screen readers */
-        }
-        
-        .sidebar-bottom {
-            flex-shrink: 0;
-            display: flex;
-            flex-direction: column;
-            padding: 15px;
-            border-top: 1px solid #333;
-            position: relative; /* Needed for absolute positioning of icons */
-        }
+/* Hide "MyPal AI" text when collapsed */
+.sidebar-top .logo-text {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #f2f2f2;
+    white-space: nowrap; /* Prevent text wrapping */
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
 
-        /* Centering the bottom link icon when collapsed */
-        .chat-sidebar:not(.expanded) .sidebar-bottom {
-            align-items: center;
-        }
+.chat-sidebar:not(.expanded) .sidebar-top .logo-text {
+    opacity: 0;
+    width: 0; /* Hide the text completely by setting width to 0 */
+    overflow: hidden;
+}
 
-        .bottom-link {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 12px;
-            border-radius: 8px;
-            color: #f2f2f2;
-            text-decoration: none;
-            transition: background 0.2s ease;
-            width: 100%; /* Ensure full width in expanded state */
-        }
+.sidebar-content {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    overflow-y: auto;
+    /* Hide content when collapsed */
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
 
-        .bottom-link:hover {
-            background: #3a3a3a;
-        }
+.chat-sidebar:not(.expanded) .sidebar-content {
+    opacity: 0;
+    pointer-events: none; /* Disable interactions */
+    visibility: hidden; /* Hide completely from screen readers */
+}
 
-        /* Hide bottom link text when collapsed */
-        .chat-sidebar:not(.expanded) .bottom-link span {
-            opacity: 0;
-            width: 0;
-            overflow: hidden;
-            white-space: nowrap;
-        }
-        .chat-sidebar:not(.expanded) .bottom-link svg {
-            margin: 0 auto; /* Center icon when text is hidden */
-        }
+.sidebar-bottom {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    border-top: 1px solid #333;
+    position: relative; /* Needed for absolute positioning of icons */
+}
 
-        /* New Chat button styling */
-        .new-chat-btn {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 12px;
-            border-radius: 8px;
-            color: #f2f2f2;
-            text-decoration: none;
-            margin: 10px;
-            background: #2a2a2a;
-            transition: background 0.2s ease;
-        }
+/* Centering the bottom link icon when collapsed */
+.chat-sidebar:not(.expanded) .sidebar-bottom {
+    align-items: center;
+}
 
-        .new-chat-btn:hover {
-            background: #3a3a3a;
-        }
-        
-        /* New styling for the Recent Chats header and list */
-        .recent-section {
-            overflow-y: auto;
-        }
-        
-        .recent-section h2 {
-            font-size: 0.9rem;
-            font-weight: normal;
-            margin: 10px 10px 5px 10px;
-            color: #999;
-        }
+.bottom-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 8px;
+    color: #f2f2f2;
+    text-decoration: none;
+    transition: background 0.2s ease;
+    width: 100%; /* Ensure full width in expanded state */
+}
 
-        .recent-section a {
-            display: block;
-            padding: 12px;
-            border-radius: 8px;
-            color: #f2f2f2;
-            text-decoration: none;
-            margin: 5px 10px;
-            background: transparent;
-            transition: background 0.2s ease;
-        }
-        
-        .recent-section a:hover {
-            background: #3a3a3a;
-        }
-        
-        /* New styles to center main content */
-        .main-content {
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 20px;
-            overflow-y: auto;
-            padding-bottom: 80px; 
-        }
-        
-        .ai-output {
-            max-width: 800px;
-            width: 100%;
-            margin: 0;
-            background: transparent;
-            box-shadow: none;
-            animation: none;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
-        
-        #aiResponse {
-            max-height: calc(100vh - 260px);
-            overflow-y: auto;
-            padding-bottom: 12px;
-            scroll-behavior: smooth;
-        }
-        
-        /* Mobile styles for the sidebar */
-        @media (max-width: 768px) {
-            .main-container {
-                flex-direction: column;
-            }
+.bottom-link:hover {
+    background: #3a3a3a;
+}
 
-            .chat-sidebar {
-                width: 100%;
-                height: 100%;
-                position: fixed;
-                top: 0;
-                left: 0;
-                z-index: 1000;
-                transition: transform 0.3s ease;
-                transform: translateX(-100%);
-                padding-top: 60px;
-                box-sizing: border-box;
-                /* On mobile, when expanded, the logo text should be visible */
-                overflow-x: auto; /* Allow overflow so content like "MyPal AI" can be seen */
-            }
-            
-            .chat-sidebar.expanded {
-                transform: translateX(0);
-            }
+/* Hide bottom link text when collapsed */
+.chat-sidebar:not(.expanded) .bottom-link span {
+    opacity: 0;
+    width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+.chat-sidebar:not(.expanded) .bottom-link svg {
+    margin: 0 auto; /* Center icon when text is hidden */
+}
 
-            /* On mobile, always show logo text when sidebar is expanded */
-            .chat-sidebar.expanded .sidebar-top .logo-text {
-                opacity: 1;
-                width: auto;
-            }
-            /* On mobile, when collapsed, the logo text should be hidden */
-            .chat-sidebar:not(.expanded) .sidebar-top .logo-text {
-                opacity: 0;
-                width: 0;
-            }
-            
-            .main-content {
-                margin-top: 0;
-            }
-            
-            .menu-btn {
-                position: fixed;
-                top: 25px;
-                right: 20px;
-                z-index: 1100;
-            }
+/* New Chat button styling */
+.new-chat-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 8px;
+    color: #f2f2f2;
+    text-decoration: none;
+    margin: 10px;
+    background: #2a2a2a;
+    transition: background 0.2s ease;
+}
 
-            .chat-toggle-btn {
-                position: fixed;
-                top: 25px;
-                left: 20px;
-                z-index: 1100;
-                color: #00ffc3;
-            }
+.new-chat-btn:hover {
+    background: #3a3a3a;
+}
 
-            /* Adjust main-content-wrapper for mobile so it doesn't shift */
-            .main-content-wrapper.shifted {
-                margin-left: 0;
-            }
-            .main-content-wrapper.shifted.expanded {
-                margin-left: 0;
-            }
-        }
-    </style>
+/* New styling for the Recent Chats header and list */
+.recent-section {
+    overflow-y: auto;
+}
+
+.recent-section h2 {
+    font-size: 0.9rem;
+    font-weight: normal;
+    margin: 10px 10px 5px 10px;
+    color: #999;
+}
+
+.recent-section a {
+    display: block;
+    padding: 12px;
+    border-radius: 8px;
+    color: #f2f2f2;
+    text-decoration: none;
+    margin: 5px 10px;
+    background: transparent;
+    transition: background 0.2s ease;
+}
+
+.recent-section a:hover {
+    background: #3a3a3a;
+}
+
+/* New styles to center main content */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    overflow-y: auto;
+    padding-bottom: 80px;
+}
+
+.ai-output {
+    max-width: 800px;
+    width: 100%;
+    margin: 0;
+    background: transparent;
+    box-shadow: none;
+    animation: none;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+#aiResponse {
+    max-height: calc(100vh - 260px);
+    overflow-y: auto;
+    padding-bottom: 12px;
+    scroll-behavior: smooth;
+}
+
+/* * --- MOBILE STYLES (max-width: 768px) --- 
+* * The main change is here:
+* 1. The chat-toggle-btn (left side) is now shown.
+* 2. The menu-btn (right side) is now hidden.
+*/
+@media (max-width: 768px) {
+    .main-container {
+        flex-direction: column;
+    }
+
+    .chat-sidebar {
+        width: 100%;
+        height: 100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        transition: transform 0.3s ease;
+        transform: translateX(-100%);
+        padding-top: 60px;
+        box-sizing: border-box;
+        overflow-x: auto;
+    }
+
+    .chat-sidebar.expanded {
+        transform: translateX(0);
+    }
+
+    /* On mobile, always show logo text when sidebar is expanded */
+    .chat-sidebar.expanded .sidebar-top .logo-text {
+        opacity: 1;
+        width: auto;
+    }
+    /* On mobile, when collapsed, the logo text should be hidden */
+    .chat-sidebar:not(.expanded) .sidebar-top .logo-text {
+        opacity: 0;
+        width: 0;
+    }
+
+    .main-content {
+        margin-top: 0;
+    }
+
+    /* HIDE the top-right menu button on mobile */
+    .menu-btn {
+        display: none;
+    }
+
+    /* SHOW the top-left chat toggle button on mobile */
+    .chat-toggle-btn {
+        display: block; /* Make sure it's visible */
+        position: fixed;
+        top: 25px;
+        left: 20px;
+        z-index: 1100;
+        color: #00ffc3;
+    }
+
+    /* Adjust main-content-wrapper for mobile so it doesn't shift */
+    .main-content-wrapper.shifted {
+        margin-left: 0;
+    }
+    .main-content-wrapper.shifted.expanded {
+        margin-left: 0;
+    }
+}
+</style>
 </head>
 
 <body>
