@@ -175,7 +175,7 @@ header p {
     background: #1a1a1a;
     width: 50px; /* Collapsed width for icons only */
     flex-shrink: 0;
-    transition: width 0.3s ease;
+    transition: width 0.3s ease, transform 0.3s ease; /* Added transform to transition */
     display: flex;
     flex-direction: column;
     border-right: 1px solid #333;
@@ -192,11 +192,14 @@ header p {
     width: 280px; /* Expanded width */
 }
 
-.main-content-wrapper.shifted {
-    margin-left: 50px; /* Adjusted margin for collapsed sidebar */
+.main-content-wrapper {
+    transition: margin-left 0.3s ease;
+    margin-left: 50px; /* Default desktop margin for collapsed sidebar */
+    width: 100%;
+    box-sizing: border-box;
 }
 
-.main-content-wrapper.shifted.expanded {
+.main-content-wrapper.expanded {
     margin-left: 280px; /* Adjusted margin for expanded sidebar */
 }
 
@@ -378,16 +381,17 @@ header p {
     scroll-behavior: smooth;
 }
 
-/* * --- MOBILE STYLES (max-width: 768px) --- 
-* * The main change is here:
-* 1. The chat-toggle-btn (left side) is now shown.
-* 2. The menu-btn (right side) is now hidden.
+/*
+* The mobile styles are completely rewritten to be more robust.
+* 1. The main sidebar is now hidden by default on mobile via transform.
+* 2. The mobile-only toggle button is shown and correctly positioned.
+* 3. The desktop-only menu button is hidden.
 */
 @media (max-width: 768px) {
     .main-container {
         flex-direction: column;
     }
-
+    
     .chat-sidebar {
         width: 100%;
         height: 100%;
@@ -395,40 +399,22 @@ header p {
         top: 0;
         left: 0;
         z-index: 1000;
-        transition: transform 0.3s ease;
-        transform: translateX(-100%);
+        transform: translateX(-100%); /* Hides sidebar by default on mobile */
         padding-top: 60px;
         box-sizing: border-box;
         overflow-x: auto;
     }
-
+    
     .chat-sidebar.expanded {
-        transform: translateX(0);
+        transform: translateX(0); /* Shows sidebar when 'expanded' class is added */
     }
 
-    /* On mobile, always show logo text when sidebar is expanded */
-    .chat-sidebar.expanded .sidebar-top .logo-text {
-        opacity: 1;
-        width: auto;
-    }
-    /* On mobile, when collapsed, the logo text should be hidden */
-    .chat-sidebar:not(.expanded) .sidebar-top .logo-text {
-        opacity: 0;
-        width: 0;
+    .main-content-wrapper {
+        margin-left: 0 !important; /* Forces no margin shift on mobile */
     }
 
-    .main-content {
-        margin-top: 0;
-    }
-
-    /* HIDE the top-right menu button on mobile */
-    .menu-btn {
-        display: none;
-    }
-
-    /* SHOW the top-left chat toggle button on mobile */
     .chat-toggle-btn {
-        display: block; /* Make sure it's visible */
+        display: block; /* Show the chat toggle button on mobile */
         position: fixed;
         top: 25px;
         left: 20px;
@@ -436,12 +422,14 @@ header p {
         color: #00ffc3;
     }
 
-    /* Adjust main-content-wrapper for mobile so it doesn't shift */
-    .main-content-wrapper.shifted {
-        margin-left: 0;
+    .menu-btn {
+        display: none; /* Hide the right menu button on mobile */
     }
-    .main-content-wrapper.shifted.expanded {
-        margin-left: 0;
+
+    /* On mobile, sidebar logo text should be visible when expanded */
+    .chat-sidebar.expanded .sidebar-top .logo-text {
+        opacity: 1;
+        width: auto;
     }
 }
 </style>
@@ -581,12 +569,7 @@ header p {
                 const isMobile = window.innerWidth <= 768;
                 if (!isMobile) {
                     sidebar.classList.toggle('expanded');
-                    // Adjust the main content wrapper margin based on sidebar state
-                    if (sidebar.classList.contains('expanded')) {
-                        mainContentWrapper.style.marginLeft = '280px';
-                    } else {
-                        mainContentWrapper.style.marginLeft = '50px';
-                    }
+                    mainContentWrapper.classList.toggle('expanded'); /* Corrected: toggled expanded class on the wrapper */
                 } else {
                     sidebar.classList.toggle('expanded');
                 }
@@ -596,7 +579,7 @@ header p {
             const initialIsMobile = window.innerWidth <= 768;
             if (!initialIsMobile) {
                 // Default to collapsed on desktop, so set initial margin
-                mainContentWrapper.style.marginLeft = '50px';
+                mainContentWrapper.classList.remove('expanded');
             }
             
             chatToggleBtn.addEventListener('click', toggleSidebar);
@@ -607,14 +590,9 @@ header p {
                 if (isMobile) {
                     // On mobile, ensure sidebar is not expanded as a desktop-style shift
                     sidebar.classList.remove('expanded');
-                    mainContentWrapper.style.marginLeft = '0'; // No shift on mobile
                 } else {
                     // On desktop, re-apply the default collapsed state if it was mobile
-                    if (!sidebar.classList.contains('expanded')) {
-                        mainContentWrapper.style.marginLeft = '50px';
-                    } else {
-                        mainContentWrapper.style.marginLeft = '280px';
-                    }
+                    sidebar.classList.remove('expanded'); /* Ensures it's always collapsed on desktop by default */
                 }
             });
         });
