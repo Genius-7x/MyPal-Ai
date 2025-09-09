@@ -27,10 +27,6 @@
 
         /* NEW: When the sidebar is expanded, push the main content to the right */
         .main-content-wrapper.shifted {
-            margin-left: 50px;
-        }
-
-        .main-content-wrapper.shifted.expanded {
             margin-left: 280px;
         }
         
@@ -196,6 +192,14 @@
             width: 280px; /* Expanded width */
         }
 
+        .main-content-wrapper.shifted {
+            margin-left: 50px; /* Adjusted margin for collapsed sidebar */
+        }
+
+        .main-content-wrapper.shifted.expanded {
+            margin-left: 280px; /* Adjusted margin for expanded sidebar */
+        }
+
         .sidebar-top {
             display: flex;
             justify-content: flex-start;
@@ -204,7 +208,7 @@
             gap: 10px;
             height: 70px;
             flex-shrink: 0;
-            position: relative;
+            position: relative; /* Needed for absolute positioning of text */
         }
         
         /* Centering the toggle button when collapsed */
@@ -231,14 +235,14 @@
             font-size: 1.1rem;
             font-weight: bold;
             color: #f2f2f2;
-            white-space: nowrap;
+            white-space: nowrap; /* Prevent text wrapping */
             opacity: 1;
             transition: opacity 0.3s ease;
         }
 
         .chat-sidebar:not(.expanded) .sidebar-top .logo-text {
             opacity: 0;
-            width: 0;
+            width: 0; /* Hide the text completely by setting width to 0 */
             overflow: hidden;
         }
 
@@ -254,8 +258,8 @@
 
         .chat-sidebar:not(.expanded) .sidebar-content {
             opacity: 0;
-            pointer-events: none;
-            visibility: hidden;
+            pointer-events: none; /* Disable interactions */
+            visibility: hidden; /* Hide completely from screen readers */
         }
         
         .sidebar-bottom {
@@ -264,7 +268,7 @@
             flex-direction: column;
             padding: 15px;
             border-top: 1px solid #333;
-            position: relative;
+            position: relative; /* Needed for absolute positioning of icons */
         }
 
         /* Centering the bottom link icon when collapsed */
@@ -281,7 +285,7 @@
             color: #f2f2f2;
             text-decoration: none;
             transition: background 0.2s ease;
-            width: 100%;
+            width: 100%; /* Ensure full width in expanded state */
         }
 
         .bottom-link:hover {
@@ -296,7 +300,7 @@
             white-space: nowrap;
         }
         .chat-sidebar:not(.expanded) .bottom-link svg {
-            margin: 0 auto;
+            margin: 0 auto; /* Center icon when text is hidden */
         }
 
         /* New Chat button styling */
@@ -391,17 +395,20 @@
                 transform: translateX(-100%);
                 padding-top: 60px;
                 box-sizing: border-box;
-                overflow-x: auto;
+                /* On mobile, when expanded, the logo text should be visible */
+                overflow-x: auto; /* Allow overflow so content like "MyPal AI" can be seen */
             }
             
             .chat-sidebar.expanded {
                 transform: translateX(0);
             }
 
+            /* On mobile, always show logo text when sidebar is expanded */
             .chat-sidebar.expanded .sidebar-top .logo-text {
                 opacity: 1;
                 width: auto;
             }
+            /* On mobile, when collapsed, the logo text should be hidden */
             .chat-sidebar:not(.expanded) .sidebar-top .logo-text {
                 opacity: 0;
                 width: 0;
@@ -426,6 +433,7 @@
                 color: #00ffc3;
             }
 
+            /* Adjust main-content-wrapper for mobile so it doesn't shift */
             .main-content-wrapper.shifted {
                 margin-left: 0;
             }
@@ -570,6 +578,7 @@
                 const isMobile = window.innerWidth <= 768;
                 if (!isMobile) {
                     sidebar.classList.toggle('expanded');
+                    // Adjust the main content wrapper margin based on sidebar state
                     if (sidebar.classList.contains('expanded')) {
                         mainContentWrapper.style.marginLeft = '280px';
                     } else {
@@ -580,25 +589,31 @@
                 }
             };
             
-            const handleResize = () => {
+            // Set initial state based on desktop or mobile
+            const initialIsMobile = window.innerWidth <= 768;
+            if (!initialIsMobile) {
+                // Default to collapsed on desktop, so set initial margin
+                mainContentWrapper.style.marginLeft = '50px';
+            }
+            
+            chatToggleBtn.addEventListener('click', toggleSidebar);
+
+            // Add event listener for window resize to handle responsiveness
+            window.addEventListener('resize', () => {
                 const isMobile = window.innerWidth <= 768;
                 if (isMobile) {
+                    // On mobile, ensure sidebar is not expanded as a desktop-style shift
                     sidebar.classList.remove('expanded');
-                    mainContentWrapper.style.marginLeft = '0';
+                    mainContentWrapper.style.marginLeft = '0'; // No shift on mobile
                 } else {
+                    // On desktop, re-apply the default collapsed state if it was mobile
                     if (!sidebar.classList.contains('expanded')) {
                         mainContentWrapper.style.marginLeft = '50px';
                     } else {
                         mainContentWrapper.style.marginLeft = '280px';
                     }
                 }
-            };
-
-            // Set initial state based on desktop or mobile
-            handleResize();
-            
-            chatToggleBtn.addEventListener('click', toggleSidebar);
-            window.addEventListener('resize', handleResize);
+            });
         });
     </script>
     <script type="module">
