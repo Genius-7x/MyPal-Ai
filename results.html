@@ -423,9 +423,12 @@ header p {
     }
 
     .menu-btn {
-        display: none; /* Hide the right menu button on mobile */
+        display: block; /* SHOW the right menu button on mobile */
+        position: fixed;
+        top: 25px;
+        right: 20px;
     }
-
+    
     /* On mobile, sidebar logo text should be visible when expanded */
     .chat-sidebar.expanded .sidebar-top .logo-text {
         opacity: 1;
