@@ -1,611 +1,405 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Your AI | MyPal AI</title>
-    <link rel="stylesheet" href="assets/css/style.css" />
-    <meta name="theme-color" content="#00ffc3" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your AI | MyPal AI</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <meta name="theme-color" content="#00ffc3" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
-    <style>
-/* Existing Styles */
-body {
-    margin: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: #0d0d0d;
-    color: #f2f2f2;
-}
+  <style>
+    /* ---------- GENERAL ---------- */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0d0d0d;
+      color: #f2f2f2;
+    }
 
-/* All content, including the header, will now be contained in main-content */
-.main-content-wrapper {
-    transition: margin-left 0.3s ease;
-    margin-left: 0;
-    width: 100%;
-}
-
-/* NEW: When the sidebar is expanded, push the main content to the right */
-.main-content-wrapper.shifted {
-    margin-left: 280px;
-}
-
-/* Updated header styling for a full-width look */
-header {
-    background: linear-gradient(to right, #0f0f0f, #1a1a1a);
-    padding: 4rem 2rem 2rem 2rem;
-    text-align: center;
-    position: relative;
-    animation: fadeInDown 1s ease-in-out;
-    width: 100%; /* Make header span full width */
-    box-sizing: border-box; /* Include padding in width calculation */
-}
-
-header h1 {
-    font-size: 2.5rem;
-    margin: 0;
-    color: #ffffff;
-}
-
-header p {
-    margin-top: 0.5rem;
-    color: #00ffc3;
-}
-
-.btn {
-    margin-top: 2rem;
-    padding: 0.6rem 1.2rem;
-    background: #00ffc3;
-    color: #000;
-    border: none;
-    border-radius: 8px;
-    font-weight: bold;
-    font-size: 0.95rem;
-    transition: background 0.3s ease;
-    display: inline-block;
-    cursor: pointer;
-}
-
-.btn:hover { background: #00ccaa; }
-
-/* UPDATED FOOTER STYLE */
-.chat-disclaimer-footer {
-    background: #0d0d0d;
-    color: #ccc;
-    text-align: center;
-    padding: 8px 15px;
-    font-size: 0.8rem;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    z-index: 999;
-    box-sizing: border-box;
-    box-shadow: none;
-}
-
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-
-/* Main Menu (Top Right) */
-.slide-menu {
-    position: fixed;
-    top: 0;
-    right: -220px;
-    width: 220px;
-    height: 100%;
-    background: #1a1a1a;
-    padding-top: 4rem;
-    box-shadow: -2px 0 12px rgba(0, 0, 0, 0.5);
-    transition: right 0.3s ease;
-    z-index: 1000;
-}
-
-.slide-menu a {
-    display: block;
-    padding: 12px 20px;
-    text-decoration: none;
-    color: #00ffc3;
-    font-weight: 500;
-    border-bottom: 1px solid #333;
-    transition: background 0.2s;
-}
-
-.slide-menu a:hover { background-color: #333; }
-.menu-open { right: 0; }
-.slide-menu .menu-header { font-weight: bold; font-size: 1.1rem; padding: 12px 20px; border-bottom: 1px solid #333; cursor: default; }
-
-.menu-btn {
-    background: none;
-    border: none;
-    color: #00ffc3;
-    font-size: 1.8rem;
-    cursor: pointer;
-    position: fixed;
-    top: 25px;
-    right: 20px;
-    z-index: 1100;
-}
-
-/* Chat Box */
-.input-box { display: flex; align-items: flex-end; gap: 0.4rem; margin-top: 1rem; }
-#mic-btn, #sendBtn { flex-shrink: 0; height: 45px; padding: 0 1rem; border-radius: 6px; }
-#userInput {
-    flex: 1;
-    padding: 0.75rem;
-    font-size: 1rem;
-    border-radius: 8px;
-    border: none;
-    background: #efebeb;
-    color: #100f0f;
-    resize: none;
-    overflow-y: auto;
-    min-height: 45px;
-    max-height: 150px;
-    box-sizing: border-box;
-}
-@media(max-width: 768px) { .input-box { flex-direction: row; } }
-
-/* Modal */
-.modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); display: none; place-items: center; z-index: 2000; padding: 16px; }
-.modal-box { background: #111; padding: 22px; border-radius: 14px; width: min(92vw, 360px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); color: #fff; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.modal-box h2 { margin: 0; color: #00f5a0; letter-spacing: 0.3px; }
-.input-group { position: relative; width: 75%; }
-.input-group input { width: 85%; padding: 10px 36px 10px 12px; border-radius: 8px; border: none; outline: none; background: #1f1f1f; color: #fff; font-size: 0.95rem; }
-.input-group .toggle-pass { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #aaa; user-select: none; }
-.modal-actions { width: 75%; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; gap: 8px; }
-.modal-actions a { color: #00f5a0; text-decoration: none; }
-.submit-btn { width: 75%; padding: 10px 12px; background: #00f5a0; color: #000; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; transition: transform 0.06s ease; }
-.submit-btn:active { transform: translateY(1px); }
-.close-btn { position: absolute; top: 10px; right: 12px; font-size: 1.2rem; cursor: pointer; color: #ddd; }
-.switch-auth { margin-top: 2px; font-size: 0.92rem; }
-.switch-auth a { color: #00f5a0; text-decoration: none; }
-
-/* --- UPDATED STYLES FOR CHAT HISTORY SIDEBAR --- */
-.main-container {
-    display: flex;
-    height: 100vh;
-    width: 100%;
-    overflow: hidden;
-}
-
-/* Desktop Sidebar: Now always a fixed bar */
-.chat-sidebar {
-    background: #1a1a1a;
-    width: 50px; /* Collapsed width for icons only */
-    flex-shrink: 0;
-    transition: width 0.3s ease, transform 0.3s ease; /* Added transform to transition */
-    display: flex;
-    flex-direction: column;
-    border-right: 1px solid #333;
-    position: fixed;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    z-index: 1000;
-    box-sizing: border-box;
-    overflow-x: hidden; /* Hide horizontal overflow during collapse/expand */
-}
-
-.chat-sidebar.expanded {
-    width: 280px; /* Expanded width */
-}
-
-.main-content-wrapper {
-    transition: margin-left 0.3s ease;
-    margin-left: 50px; /* Default desktop margin for collapsed sidebar */
-    width: 100%;
-    box-sizing: border-box;
-}
-
-.main-content-wrapper.expanded {
-    margin-left: 280px; /* Adjusted margin for expanded sidebar */
-}
-
-.sidebar-top {
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    padding: 15px 10px;
-    gap: 10px;
-    height: 70px;
-    flex-shrink: 0;
-    position: relative; /* Needed for absolute positioning of text */
-}
-
-/* Centering the toggle button when collapsed */
-.chat-sidebar:not(.expanded) .sidebar-top {
-    justify-content: center;
-}
-
-.chat-toggle-btn {
-    background: none;
-    border: none;
-    color: #00ffc3;
-    font-size: 1.8rem;
-    cursor: pointer;
-    z-index: 1100;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* Hide "MyPal AI" text when collapsed */
-.sidebar-top .logo-text {
-    font-size: 1.1rem;
-    font-weight: bold;
-    color: #f2f2f2;
-    white-space: nowrap; /* Prevent text wrapping */
-    opacity: 1;
-    transition: opacity 0.3s ease;
-}
-
-.chat-sidebar:not(.expanded) .sidebar-top .logo-text {
-    opacity: 0;
-    width: 0; /* Hide the text completely by setting width to 0 */
-    overflow: hidden;
-}
-
-.sidebar-content {
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
-    overflow-y: auto;
-    /* Hide content when collapsed */
-    opacity: 1;
-    transition: opacity 0.3s ease;
-}
-
-.chat-sidebar:not(.expanded) .sidebar-content {
-    opacity: 0;
-    pointer-events: none; /* Disable interactions */
-    visibility: hidden; /* Hide completely from screen readers */
-}
-
-.sidebar-bottom {
-    flex-shrink: 0;
-    display: flex;
-    flex-direction: column;
-    padding: 15px;
-    border-top: 1px solid #333;
-    position: relative; /* Needed for absolute positioning of icons */
-}
-
-/* Centering the bottom link icon when collapsed */
-.chat-sidebar:not(.expanded) .sidebar-bottom {
-    align-items: center;
-}
-
-.bottom-link {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px;
-    border-radius: 8px;
-    color: #f2f2f2;
-    text-decoration: none;
-    transition: background 0.2s ease;
-    width: 100%; /* Ensure full width in expanded state */
-}
-
-.bottom-link:hover {
-    background: #3a3a3a;
-}
-
-/* Hide bottom link text when collapsed */
-.chat-sidebar:not(.expanded) .bottom-link span {
-    opacity: 0;
-    width: 0;
-    overflow: hidden;
-    white-space: nowrap;
-}
-.chat-sidebar:not(.expanded) .bottom-link svg {
-    margin: 0 auto; /* Center icon when text is hidden */
-}
-
-/* New Chat button styling */
-.new-chat-btn {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px;
-    border-radius: 8px;
-    color: #f2f2f2;
-    text-decoration: none;
-    margin: 10px;
-    background: #2a2a2a;
-    transition: background 0.2s ease;
-}
-
-.new-chat-btn:hover {
-    background: #3a3a3a;
-}
-
-/* New styling for the Recent Chats header and list */
-.recent-section {
-    overflow-y: auto;
-}
-
-.recent-section h2 {
-    font-size: 0.9rem;
-    font-weight: normal;
-    margin: 10px 10px 5px 10px;
-    color: #999;
-}
-
-.recent-section a {
-    display: block;
-    padding: 12px;
-    border-radius: 8px;
-    color: #f2f2f2;
-    text-decoration: none;
-    margin: 5px 10px;
-    background: transparent;
-    transition: background 0.2s ease;
-}
-
-.recent-section a:hover {
-    background: #3a3a3a;
-}
-
-/* New styles to center main content */
-.main-content {
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 20px;
-    overflow-y: auto;
-    padding-bottom: 80px;
-}
-
-.ai-output {
-    max-width: 800px;
-    width: 100%;
-    margin: 0;
-    background: transparent;
-    box-shadow: none;
-    animation: none;
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
-}
-
-#aiResponse {
-    max-height: calc(100vh - 260px);
-    overflow-y: auto;
-    padding-bottom: 12px;
-    scroll-behavior: smooth;
-}
-
-/*
-* The mobile styles are completely rewritten to be more robust.
-* 1. The main sidebar is now hidden by default on mobile via transform.
-* 2. The mobile-only toggle button is shown and correctly positioned.
-* 3. The desktop-only menu button is hidden.
-*/
-@media (max-width: 768px) {
     .main-container {
-        flex-direction: column;
-    }
-    
-    .chat-sidebar {
-        width: 100%;
-        height: 100%;
-        position: fixed;
-        top: 0;
-        left: 0;
-        z-index: 1000;
-        transform: translateX(-100%); /* Hides sidebar by default on mobile */
-        padding-top: 60px;
-        box-sizing: border-box;
-        overflow-x: auto;
-    }
-    
-    .chat-sidebar.expanded {
-        transform: translateX(0); /* Shows sidebar when 'expanded' class is added */
+      display: flex;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
     }
 
     .main-content-wrapper {
-        margin-left: 0 !important; /* Forces no margin shift on mobile */
+      transition: margin-left 0.3s ease;
+      margin-left: 50px; /* collapsed default */
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .main-content-wrapper.expanded {
+      margin-left: 280px;
     }
 
-    .chat-toggle-btn {
-        display: block; /* Show the chat toggle button on mobile */
-        position: fixed;
-        top: 25px;
-        left: 20px;
-        z-index: 1100;
-        color: #00ffc3;
+    /* ---------- HEADER ---------- */
+    header {
+      background: linear-gradient(to right, #0f0f0f, #1a1a1a);
+      padding: 4rem 2rem 2rem 2rem;
+      text-align: center;
+      position: relative;
+      animation: fadeInDown 1s ease-in-out;
+      width: 100%;
+      box-sizing: border-box;
     }
+    header h1 {
+      font-size: 2.5rem;
+      margin: 0;
+      color: #fff;
+    }
+    header p {
+      margin-top: 0.5rem;
+      color: #00ffc3;
+    }
+
+    .btn {
+      margin-top: 2rem;
+      padding: 0.6rem 1.2rem;
+      background: #00ffc3;
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 0.95rem;
+      transition: background 0.3s ease;
+      cursor: pointer;
+    }
+    .btn:hover { background: #00ccaa; }
+
+    /* ---------- FOOTER ---------- */
+    .chat-disclaimer-footer {
+      background: #0d0d0d;
+      color: #ccc;
+      text-align: center;
+      padding: 8px 15px;
+      font-size: 0.8rem;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      z-index: 999;
+      box-sizing: border-box;
+    }
+
+    /* ---------- TOP RIGHT SLIDE MENU ---------- */
+    .slide-menu {
+      position: fixed;
+      top: 0;
+      right: -220px;
+      width: 220px;
+      height: 100%;
+      background: #1a1a1a;
+      padding-top: 4rem;
+      box-shadow: -2px 0 12px rgba(0,0,0,0.5);
+      transition: right 0.3s ease;
+      z-index: 1000;
+    }
+    .slide-menu a {
+      display: block;
+      padding: 12px 20px;
+      text-decoration: none;
+      color: #00ffc3;
+      border-bottom: 1px solid #333;
+      font-weight: 500;
+    }
+    .slide-menu a:hover { background: #333; }
+    .slide-menu .menu-header {
+      font-weight: bold;
+      font-size: 1.1rem;
+      padding: 12px 20px;
+      border-bottom: 1px solid #333;
+    }
+    .menu-open { right: 0; }
 
     .menu-btn {
-        display: none; /* Hide the right menu button on mobile */
+      background: none;
+      border: none;
+      color: #00ffc3;
+      font-size: 1.8rem;
+      cursor: pointer;
+      position: fixed;
+      top: 25px;
+      right: 20px;
+      z-index: 1100;
     }
 
-    /* On mobile, sidebar logo text should be visible when expanded */
-    .chat-sidebar.expanded .sidebar-top .logo-text {
-        opacity: 1;
-        width: auto;
+    /* ---------- CHAT SIDEBAR (LEFT) ---------- */
+    .chat-sidebar {
+      background: #1a1a1a;
+      width: 50px;
+      flex-shrink: 0;
+      transition: width 0.3s ease, transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid #333;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      z-index: 1000;
+      overflow-x: hidden;
     }
-}
-</style>
+    .chat-sidebar.expanded { width: 280px; }
+
+    .sidebar-top {
+      display: flex;
+      align-items: center;
+      padding: 15px 10px;
+      height: 70px;
+    }
+    .chat-sidebar:not(.expanded) .sidebar-top { justify-content: center; }
+
+    .chat-toggle-btn {
+      background: none;
+      border: none;
+      color: #00ffc3;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    .logo-text {
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin-left: 8px;
+    }
+    .chat-sidebar:not(.expanded) .logo-text { display: none; }
+
+    .sidebar-content {
+      flex-grow: 1;
+      overflow-y: auto;
+      opacity: 1;
+      transition: opacity 0.3s ease;
+    }
+    .chat-sidebar:not(.expanded) .sidebar-content {
+      opacity: 0; pointer-events: none; visibility: hidden;
+    }
+
+    .sidebar-bottom {
+      border-top: 1px solid #333;
+      padding: 15px;
+    }
+
+    .bottom-link, .new-chat-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 8px;
+      color: #f2f2f2;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .bottom-link:hover, .new-chat-btn:hover { background: #3a3a3a; }
+    .new-chat-btn { margin: 10px; background: #2a2a2a; }
+
+    .recent-section h2 {
+      font-size: 0.9rem;
+      color: #999;
+      margin: 10px;
+    }
+    .recent-section a {
+      display: block;
+      padding: 12px;
+      border-radius: 8px;
+      margin: 5px 10px;
+      text-decoration: none;
+      color: #f2f2f2;
+    }
+    .recent-section a:hover { background: #3a3a3a; }
+
+    /* ---------- MAIN CONTENT ---------- */
+    .main-content {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      padding-bottom: 80px;
+      overflow-y: auto;
+    }
+    .ai-output {
+      max-width: 800px;
+      width: 100%;
+      flex-grow: 1;
+    }
+    #aiResponse {
+      max-height: calc(100vh - 260px);
+      overflow-y: auto;
+    }
+
+    /* ---------- CHAT INPUT ---------- */
+    .input-box {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.4rem;
+      margin-top: 1rem;
+    }
+    #userInput {
+      flex: 1;
+      padding: 0.75rem;
+      border-radius: 8px;
+      background: #efebeb;
+      color: #111;
+      border: none;
+      resize: none;
+      min-height: 45px;
+      max-height: 150px;
+    }
+    #mic-btn, #sendBtn {
+      flex-shrink: 0;
+      height: 45px;
+      padding: 0 1rem;
+      border-radius: 6px;
+    }
+
+    /* ---------- MODAL ---------- */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      place-items: center;
+      z-index: 2000;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #111;
+      padding: 22px;
+      border-radius: 14px;
+      width: min(92vw, 360px);
+      color: #fff;
+      text-align: center;
+    }
+    .close-btn { position: absolute; top: 10px; right: 12px; cursor: pointer; }
+
+    /* ---------- MOBILE ---------- */
+    @media (max-width: 768px) {
+      .main-container { flex-direction: column; }
+      .chat-sidebar {
+        width: 100%;
+        height: 100%;
+        transform: translateX(-100%);
+        padding-top: 60px;
+      }
+      .chat-sidebar.expanded { transform: translateX(0); }
+      .main-content-wrapper { margin-left: 0 !important; }
+      .chat-toggle-btn { position: fixed; top: 25px; left: 20px; z-index: 1100; }
+      .menu-btn { display: none; }
+    }
+  </style>
 </head>
 
 <body>
-    <button class="menu-btn" id="menuBtn">☰</button>
-    <div class="slide-menu" id="slideMenu"></div>
-    
-    <div class="main-container">
-        <aside class="chat-sidebar" id="chat-sidebar">
-            <div class="sidebar-top">
-                <button class="chat-toggle-btn" id="chat-toggle-btn">☰</button>
-                <span class="logo-text">MyPal AI</span>
-            </div>
+  <!-- Top-right menu -->
+  <button class="menu-btn" id="menuBtn">☰</button>
+  <div class="slide-menu" id="slideMenu"></div>
 
-            <div class="sidebar-content">
-                <a href="#" class="new-chat-btn">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus-square"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
-                    New Chat
-                </a>
-
-                <div class="recent-section">
-                    <h2>Recent</h2>
-                    <div class="chat-history-content" id="chat-history-list">
-                        <a href="#">Coding Help</a>
-                        <a href="#">Story Idea</a>
-                        <a href="#">Budget Planning</a>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="sidebar-bottom">
-                 <a href="#" class="bottom-link">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.39a2 2 0 0 0 .73 2.73l.15.08a2 2 0 0 1 1 1.73v.55a2 2 0 0 1-1 1.73l-.15.08a2 2 0 0 0-.73 2.73l.22.39a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73v.18a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.73v-.55a2 2 0 0 1 1-1.73l.15-.08a2 2 0 0 0 .73-2.73l-.22-.39a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
-                    <span>Settings & help</span>
-                 </a>
-            </div>
-        </aside>
-
-        <div class="main-content-wrapper" id="main-content-wrapper">
-            <div class="main-content">
-                <header class="main-header">
-                    <h1>Your <span class="highlight">MyPal AI</span></h1>
-                    <p id="welcome-text"><em>Loading your AI profile...</em></p>
-                </header>
-
-                <section class="ai-output">
-                    <div id="aiResponse" class="response-box">
-                        <p><em>Loading your AI...</em></p>
-                    </div>
-
-                    <form id="chat-form" class="input-box">
-                        <button id="mic-btn" class="btn" type="button" onclick="startListening(handleVoiceCommand)">🎤</button>
-                        <textarea id="userInput" placeholder="Say or type something..." rows="1"></textarea>
-                        <button id="sendBtn" class="btn" type="submit">Send</button>
-                    </form>
-                </section>
-            </div>
-            <div class="chat-disclaimer-footer">
-                MyPal can make mistakes, so make sure to double-check for important information.
-            </div>
+  <div class="main-container">
+    <!-- Left sidebar -->
+    <aside class="chat-sidebar" id="chat-sidebar">
+      <div class="sidebar-top">
+        <button class="chat-toggle-btn" id="chat-toggle-btn">☰</button>
+        <span class="logo-text">MyPal AI</span>
+      </div>
+      <div class="sidebar-content">
+        <a href="#" class="new-chat-btn">➕ New Chat</a>
+        <div class="recent-section">
+          <h2>Recent</h2>
+          <div class="chat-history-content">
+            <a href="#">Coding Help</a>
+            <a href="#">Story Idea</a>
+            <a href="#">Budget Planning</a>
+          </div>
         </div>
+      </div>
+      <div class="sidebar-bottom">
+        <a href="#" class="bottom-link">⚙️ <span>Settings & Help</span></a>
+      </div>
+    </aside>
 
+    <!-- Main content -->
+    <div class="main-content-wrapper" id="main-content-wrapper">
+      <div class="main-content">
+        <header class="main-header">
+          <h1>Your <span class="highlight">MyPal AI</span></h1>
+          <p id="welcome-text"><em>Loading your AI profile...</em></p>
+        </header>
+        <section class="ai-output">
+          <div id="aiResponse"><p><em>Loading your AI...</em></p></div>
+          <form id="chat-form" class="input-box">
+            <button id="mic-btn" class="btn" type="button">🎤</button>
+            <textarea id="userInput" placeholder="Say or type something..." rows="1"></textarea>
+            <button id="sendBtn" class="btn" type="submit">Send</button>
+          </form>
+        </section>
+      </div>
+      <div class="chat-disclaimer-footer">MyPal can make mistakes, double-check info.</div>
     </div>
+  </div>
 
-    <div class="modal-overlay" id="authModal" role="dialog" aria-modal="true">
-        <div class="modal-box">
-            <span class="close-btn" onclick="closeModal()">×</span>
-            <h2 id="modalTitle">Login</h2>
-            
-            <div class="input-group">
-                <input type="email" id="authEmail" placeholder="Email" required>
-            </div>
-
-            <div class="input-group">
-                <input type="password" id="authPassword" placeholder="Password" required>
-                <span class="toggle-pass" onclick="togglePassword()">👁</span>
-            </div>
-
-            <div class="modal-actions">
-                <label><input type="checkbox" id="rememberMe"> Remember me</label>
-                <a href="#" id="forgotPasswordLink">Forgot Password?</a>
-            </div>
-
-            <button class="submit-btn" id="authSubmit">Login</button>
-            
-            <p class="switch-auth" id="switchAuthText">
-                Don't have an account? <a href="#" id="toggleAuthLink">Register</a>
-            </p>
-        </div>
+  <!-- Auth modal -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-box">
+      <span class="close-btn" onclick="closeModal()">×</span>
+      <h2 id="modalTitle">Login</h2>
+      <input type="email" id="authEmail" placeholder="Email" />
+      <input type="password" id="authPassword" placeholder="Password" />
+      <button id="authSubmit" class="submit-btn">Login</button>
+      <p id="switchAuthText">Don't have an account? <a href="#">Register</a></p>
     </div>
+  </div>
 
-    <script type="module">
-        import { auth, login, signup, logout } from "./assets/js/auth.js";
-        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-        const menuBtn = document.getElementById("menuBtn");
-        const slideMenu = document.getElementById("slideMenu");
-        const modal = document.getElementById("authModal");
-        const modalTitle = document.getElementById("modalTitle");
-        const emailField = document.getElementById("authEmail");
-        const passField = document.getElementById("authPassword");
-        const submitBtn = document.getElementById("authSubmit");
-        const switchAuthText = document.getElementById("switchAuthText");
-        let authMode = "Login";
-        window.openModal = (mode) => { authMode = mode; modalTitle.textContent = mode; submitBtn.textContent = mode; updateSwitchText(); modal.style.display = "grid"; };
-        window.closeModal = () => { modal.style.display = "none"; };
-        modal.addEventListener("click", e => { if(e.target === modal) closeModal(); });
-        window.togglePassword = () => { passField.type = passField.type === 'password' ? 'text' : 'password'; };
-        function updateSwitchText() { if(authMode === 'Login') switchAuthText.innerHTML = `Don't have an account? <a href="#" id="toggleAuthLink">Register</a>`; else switchAuthText.innerHTML = `Already registered? <a href="#" id="toggleAuthLink">Sign In</a>`; document.getElementById("toggleAuthLink").onclick = e => { e.preventDefault(); authMode = authMode === 'Login' ? 'Register' : 'Login'; modalTitle.textContent = authMode; submitBtn.textContent = authMode; updateSwitchText(); }; }
-        submitBtn.onclick = async () => { const email = emailField.value, password = passField.value; try { if(authMode === 'Login') await login(email, password); else await signup(email, password); alert(authMode === 'Login' ? 'Logged in!' : 'Signed up!'); closeModal(); slideMenu.classList.remove("menu-open"); } catch(err){ alert(err.message); } };
-        function updateMenu(user) { slideMenu.innerHTML = ''; const menuHeader = document.createElement("div"); menuHeader.className = "menu-header"; menuHeader.textContent = " Menu"; slideMenu.appendChild(menuHeader); const links = [ {name: "Home", href: "index.html"}, {name: "Create", href: "create.html"}, {name: "Your AI", href: "results.html"}, {name: "Settings", href: "settings.html"}, {name: "About", href: "about.html"}, {name: "FAQ", href: "faq.html"}, {name: "Contact", href: "contact.html"} ]; links.forEach(link => { const a = document.createElement("a"); a.href = link.href; a.textContent = link.name; slideMenu.appendChild(a); }); if(user) { const dash = document.createElement("a"); dash.href = "dashboard.html"; dash.textContent = "Dashboard"; slideMenu.appendChild(dash); const signOut = document.createElement("a"); signOut.href = "#"; signOut.textContent = "Sign Out"; signOut.onclick = async () => { await logout(); alert("Logged out"); slideMenu.classList.remove("menu-open"); }; slideMenu.appendChild(signOut); } else { const loginLink = document.createElement("a"); loginLink.href = "#"; loginLink.textContent = "Sign In"; loginLink.onclick = () => openModal("Login"); slideMenu.appendChild(loginLink); const signupLink = document.createElement("a"); signupLink.href = "#"; signupLink.textContent = "Sign Up"; signupLink.onclick = () => openModal("Register"); slideMenu.appendChild(signupLink); } }
-        menuBtn.onclick = () => { slideMenu.classList.toggle("menu-open"); updateMenu(auth.currentUser); };
-        onAuthStateChanged(auth, user => updateMenu(user));
-    </script>
-    <script src="assets/js/adaptive.js"></script>
-    <script type="module" src="assets/js/main.js"></script>
-    <script type="module">
-        import { initNotifications } from "./assets/js/notifications.js";
-        import { initReminders, tryCreateReminderFromText } from "./assets/js/reminders.js";
-        initNotifications();
-        initReminders();
-    </script>
-    <script>
-        const textarea = document.getElementById("userInput");
-        textarea.addEventListener("input", () => {
-            textarea.style.height = "auto";
-            textarea.style.height = textarea.scrollHeight + "px";
-        });
-        
-        document.addEventListener('DOMContentLoaded', () => {
-            const sidebar = document.getElementById('chat-sidebar');
-            const chatToggleBtn = document.getElementById('chat-toggle-btn');
-            const mainContentWrapper = document.getElementById('main-content-wrapper');
-            
-            const toggleSidebar = () => {
-                const isMobile = window.innerWidth <= 768;
-                if (!isMobile) {
-                    sidebar.classList.toggle('expanded');
-                    mainContentWrapper.classList.toggle('expanded'); /* Corrected: toggled expanded class on the wrapper */
-                } else {
-                    sidebar.classList.toggle('expanded');
-                }
-            };
-            
-            // Set initial state based on desktop or mobile
-            const initialIsMobile = window.innerWidth <= 768;
-            if (!initialIsMobile) {
-                // Default to collapsed on desktop, so set initial margin
-                mainContentWrapper.classList.remove('expanded');
-            }
-            
-            chatToggleBtn.addEventListener('click', toggleSidebar);
+  <!-- Scripts -->
+  <script type="module">
+    import { auth, login, signup, logout } from "./assets/js/auth.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
-            // Add event listener for window resize to handle responsiveness
-            window.addEventListener('resize', () => {
-                const isMobile = window.innerWidth <= 768;
-                if (isMobile) {
-                    // On mobile, ensure sidebar is not expanded as a desktop-style shift
-                    sidebar.classList.remove('expanded');
-                } else {
-                    // On desktop, re-apply the default collapsed state if it was mobile
-                    sidebar.classList.remove('expanded'); /* Ensures it's always collapsed on desktop by default */
-                }
-            });
-        });
-    </script>
-    <script type="module">
-        import { updateAIProfile } from "./assets/js/main.js";
-        document.addEventListener("DOMContentLoaded", () => {
-            updateAIProfile();
-        });
-        document.addEventListener("profileSwitched", updateAIProfile);
-        window.addEventListener("storage", (e) => {
-            if (e.key === "myPalAICurrentProfile") updateAIProfile();
-        });
-    </script>
+    const menuBtn = document.getElementById("menuBtn");
+    const slideMenu = document.getElementById("slideMenu");
+
+    function updateMenu(user) {
+      slideMenu.innerHTML = '<div class="menu-header">Menu</div>';
+      const links = [
+        {name: "Home", href: "index.html"},
+        {name: "Create", href: "create.html"},
+        {name: "Your AI", href: "results.html"},
+        {name: "Settings", href: "settings.html"},
+        {name: "About", href: "about.html"}
+      ];
+      links.forEach(l=>{
+        let a=document.createElement("a");a.href=l.href;a.textContent=l.name;slideMenu.appendChild(a);
+      });
+      if(user){
+        let dash=document.createElement("a");dash.href="dashboard.html";dash.textContent="Dashboard";slideMenu.appendChild(dash);
+        let out=document.createElement("a");out.href="#";out.textContent="Sign Out";
+        out.onclick=async()=>{await logout();slideMenu.classList.remove("menu-open");};
+        slideMenu.appendChild(out);
+      }else{
+        let loginLink=document.createElement("a");loginLink.href="#";loginLink.textContent="Sign In";loginLink.onclick=()=>openModal("Login");slideMenu.appendChild(loginLink);
+        let signupLink=document.createElement("a");signupLink.href="#";signupLink.textContent="Sign Up";signupLink.onclick=()=>openModal("Register");slideMenu.appendChild(signupLink);
+      }
+    }
+
+    menuBtn.onclick=()=>{slideMenu.classList.toggle("menu-open");updateMenu(auth.currentUser);};
+    onAuthStateChanged(auth,u=>updateMenu(u));
+  </script>
+
+  <script>
+    const sidebar=document.getElementById('chat-sidebar');
+    const chatToggleBtn=document.getElementById('chat-toggle-btn');
+    const mainContentWrapper=document.getElementById('main-content-wrapper');
+
+    const toggleSidebar=()=>{
+      const isMobile=window.innerWidth<=768;
+      if(!isMobile){ sidebar.classList.toggle('expanded'); mainContentWrapper.classList.toggle('expanded'); }
+      else { sidebar.classList.toggle('expanded'); }
+    };
+    chatToggleBtn.addEventListener('click',toggleSidebar);
+
+    window.addEventListener('resize',()=>{
+      if(window.innerWidth>768){ sidebar.classList.remove('expanded'); mainContentWrapper.classList.remove('expanded'); }
+    });
+  </script>
 </body>
 </html>
