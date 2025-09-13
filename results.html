@@ -608,11 +608,12 @@ header p {
     <script src="assets/js/adaptive.js"></script>
     <script type="module" src="assets/js/main.js"></script>
     <script type="module">
-        import { initNotifications } from "./assets/js/notifications.js";
-        import { initReminders, tryCreateReminderFromText } from "./assets/js/reminders.js";
-        initNotifications();
-        initReminders();
-    </script>
+  import { initNotifications } from "/assets/js/notifications.js";
+  import { initReminders, tryCreateReminderFromText } from "/assets/js/reminders.js";
+
+  initNotifications();
+  initReminders();
+</script>
     <script>
         const textarea = document.getElementById("userInput");
         textarea.addEventListener("input", () => {
