@@ -15,9 +15,14 @@ const speech = require("@google-cloud/speech");
 // ========================
 // Firebase Admin Setup
 // ========================
-const serviceAccount = require("./serviceAccountKey.json");
+const serviceAccountPath = path.join(__dirname, "serviceAccountKey.json");
+if (!fs.existsSync(serviceAccountPath)) {
+  console.error("❌ serviceAccountKey.json not found");
+  process.exit(1);
+}
+
 admin.initializeApp({
-  credential: admin.credential.cert(serviceAccount),
+  credential: admin.credential.cert(require(serviceAccountPath)),
 });
 const db = admin.firestore();
 
@@ -32,8 +37,8 @@ app.use(bodyParser.json({ limit: "50mb" }));
 // ========================
 // File storage for AI Profiles
 // ========================
-const PROFILES_FILE = "./profiles.json";
-const ACTIVE_PROFILE_FILE = "./activeProfile.json";
+const PROFILES_FILE = path.join(__dirname, "profiles.json");
+const ACTIVE_PROFILE_FILE = path.join(__dirname, "activeProfile.json");
 
 const readProfiles = () =>
   JSON.parse(fs.existsSync(PROFILES_FILE) ? fs.readFileSync(PROFILES_FILE) : "[]");
@@ -51,7 +56,8 @@ const writeActiveProfile = (profile) =>
 // ========================
 let tryCreateReminderFromText = async () => null;
 try {
-  ({ tryCreateReminderFromText } = require("./reminders.js"));
+  const reminders = require("./reminders.js");
+  tryCreateReminderFromText = reminders.tryCreateReminderFromText || tryCreateReminderFromText;
 } catch (err) {
   console.warn("⚠️ reminders.js not found. Reminder feature disabled.");
 }
@@ -76,24 +82,18 @@ const sttClient = new speech.SpeechClient();
 // ========================
 app.post("/api/tts", async (req, res) => {
   try {
-    const {
-      text,
-      voiceName = "en-US-Wavenet-F",
-      languageCode = "en-US",
-      gender = "FEMALE",
-    } = req.body;
+    const { text, voiceName = "en-US-Wavenet-F", languageCode = "en-US", gender = "FEMALE" } =
+      req.body;
 
-    const ttsRequest = {
+    const [response] = await ttsClient.synthesizeSpeech({
       input: { text },
       voice: { languageCode, name: voiceName, ssmlGender: gender },
       audioConfig: { audioEncoding: "MP3" },
-    };
-
-    const [response] = await ttsClient.synthesizeSpeech(ttsRequest);
+    });
 
     res.set({
       "Content-Type": "audio/mpeg",
-      "Content-Disposition": `inline; filename="speech.mp3"`,
+      "Content-Disposition": 'inline; filename="speech.mp3"',
     });
     res.send(response.audioContent);
   } catch (err) {
@@ -110,16 +110,11 @@ app.post("/api/stt", async (req, res) => {
     const { audioBase64, languageCode = "en-US" } = req.body;
     const audioBuffer = Buffer.from(audioBase64, "base64");
 
-    const sttRequest = {
+    const [response] = await sttClient.recognize({
       audio: { content: audioBuffer.toString("base64") },
-      config: {
-        encoding: "LINEAR16",
-        sampleRateHertz: 16000,
-        languageCode,
-      },
-    };
+      config: { encoding: "LINEAR16", sampleRateHertz: 16000, languageCode },
+    });
 
-    const [response] = await sttClient.recognize(sttRequest);
     const transcription = response.results
       .map((r) => r.alternatives[0].transcript)
       .join(" ");
@@ -139,17 +134,12 @@ app.post("/api/ask", async (req, res) => {
   if (!prompt) return res.status(400).json({ error: "Prompt is required." });
 
   const activeProfile = readActiveProfile();
-  const personality =
-    activeProfile?.personality || "friendly and helpful companion";
+  const personality = activeProfile?.personality || "friendly and helpful companion";
 
   const baseInstruction = `
 You are MyPal AI. Your personality is: ${personality}.
-You can:
-- Answer user questions naturally
-- Set reminders if the user says "remind me..."
-- Respond with a friendly confirmation if an action is performed
-- Never say you can't perform an action if the system handles it
-Be concise and friendly.
+Answer naturally, set reminders if requested, confirm actions,
+and be concise and friendly.
 `;
 
   try {
@@ -157,11 +147,10 @@ Be concise and friendly.
 
     const reminderCreated = await tryCreateReminderFromText(prompt);
     if (reminderCreated) {
-      finalResponse = `✅ Got it! I’ve scheduled your reminder: "${reminderCreated.text}" at ${new Date(
+      finalResponse = `✅ Got it! Reminder scheduled: "${reminderCreated.text}" at ${new Date(
         reminderCreated.at
       ).toLocaleTimeString()}.`;
     } else {
-      console.log("🌐 Using online GPT-5...");
       const response = await chatModel.invoke([
         { role: "system", content: baseInstruction },
         { role: "user", content: prompt },
@@ -179,7 +168,7 @@ Be concise and friendly.
 
     res.json({ response: finalResponse });
   } catch (err) {
-    console.error("❌ AI processing error:", err);
+    console.error("AI Error:", err);
     res.status(500).json({ error: "AI service failed." });
   }
 });
@@ -190,9 +179,7 @@ Be concise and friendly.
 app.post("/api/learn", async (req, res) => {
   const { prompt, response: aiResponse, userId } = req.body;
   if (!prompt || !aiResponse || !userId)
-    return res
-      .status(400)
-      .json({ error: "Missing prompt, response, or userId" });
+    return res.status(400).json({ error: "Missing prompt, response, or userId" });
 
   try {
     await db.collection("users").doc(userId).collection("learning").add({
@@ -200,7 +187,6 @@ app.post("/api/learn", async (req, res) => {
       response: aiResponse,
       timestamp: new Date(),
     });
-    console.log("Learning data saved:", { prompt, aiResponse, userId });
     res.json({ success: true });
   } catch (err) {
     console.error("Learning save failed:", err);
