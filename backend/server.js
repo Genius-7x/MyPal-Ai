@@ -1,3 +1,6 @@
+// ========================
+// Dependencies
+// ========================
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
@@ -17,31 +20,41 @@ admin.initializeApp({
   credential: admin.credential.cert(serviceAccount),
 });
 const db = admin.firestore();
-module.exports.db = db;
 
 // ========================
 // Express App Setup
 // ========================
 const app = express();
 const port = process.env.PORT || 3000;
-
 app.use(cors());
 app.use(bodyParser.json({ limit: "50mb" }));
 
 // ========================
-// File storage for AI Profiles (backend)
+// File storage for AI Profiles
 // ========================
 const PROFILES_FILE = "./profiles.json";
 const ACTIVE_PROFILE_FILE = "./activeProfile.json";
 
-// Helpers
 const readProfiles = () =>
   JSON.parse(fs.existsSync(PROFILES_FILE) ? fs.readFileSync(PROFILES_FILE) : "[]");
-const writeProfiles = (data) => fs.writeFileSync(PROFILES_FILE, JSON.stringify(data, null, 2));
+const writeProfiles = (data) =>
+  fs.writeFileSync(PROFILES_FILE, JSON.stringify(data, null, 2));
 const readActiveProfile = () =>
-  fs.existsSync(ACTIVE_PROFILE_FILE) ? JSON.parse(fs.readFileSync(ACTIVE_PROFILE_FILE)) : null;
+  fs.existsSync(ACTIVE_PROFILE_FILE)
+    ? JSON.parse(fs.readFileSync(ACTIVE_PROFILE_FILE))
+    : null;
 const writeActiveProfile = (profile) =>
   fs.writeFileSync(ACTIVE_PROFILE_FILE, JSON.stringify(profile, null, 2));
+
+// ========================
+// Helper Modules
+// ========================
+let tryCreateReminderFromText = async () => null;
+try {
+  ({ tryCreateReminderFromText } = require("./reminders.js"));
+} catch (err) {
+  console.warn("⚠️ reminders.js not found. Reminder feature disabled.");
+}
 
 // ========================
 // GPT-5 Online Model Setup
@@ -49,7 +62,7 @@ const writeActiveProfile = (profile) =>
 const chatModel = new ChatOpenAI({
   openAIApiKey: process.env.OPENAI_API_KEY,
   modelName: "gpt-5",
-  temperature: 0.8,
+  temperature: 1,
 });
 
 // ========================
@@ -58,10 +71,17 @@ const chatModel = new ChatOpenAI({
 const ttsClient = new textToSpeech.TextToSpeechClient();
 const sttClient = new speech.SpeechClient();
 
-// ------------------- TTS Endpoint (stream audio directly) -------------------
+// ========================
+// TTS Endpoint
+// ========================
 app.post("/api/tts", async (req, res) => {
   try {
-    const { text, voiceName = "en-US-Wavenet-F", languageCode = "en-US", gender = "FEMALE" } = req.body;
+    const {
+      text,
+      voiceName = "en-US-Wavenet-F",
+      languageCode = "en-US",
+      gender = "FEMALE",
+    } = req.body;
 
     const ttsRequest = {
       input: { text },
@@ -71,20 +91,20 @@ app.post("/api/tts", async (req, res) => {
 
     const [response] = await ttsClient.synthesizeSpeech(ttsRequest);
 
-    // Stream audio directly
     res.set({
       "Content-Type": "audio/mpeg",
       "Content-Disposition": `inline; filename="speech.mp3"`,
     });
     res.send(response.audioContent);
-
   } catch (err) {
     console.error("TTS Error:", err);
     res.status(500).json({ success: false, error: err.message });
   }
 });
 
-// ------------------- STT Endpoint -------------------
+// ========================
+// STT Endpoint
+// ========================
 app.post("/api/stt", async (req, res) => {
   try {
     const { audioBase64, languageCode = "en-US" } = req.body;
@@ -93,7 +113,7 @@ app.post("/api/stt", async (req, res) => {
     const sttRequest = {
       audio: { content: audioBuffer.toString("base64") },
       config: {
-        encoding: "LINEAR16", 
+        encoding: "LINEAR16",
         sampleRateHertz: 16000,
         languageCode,
       },
@@ -119,16 +139,35 @@ app.post("/api/ask", async (req, res) => {
   if (!prompt) return res.status(400).json({ error: "Prompt is required." });
 
   const activeProfile = readActiveProfile();
-  const personality = activeProfile ? activeProfile.personality : "friendly and helpful companion";
-  const baseInstruction = `You are an AI with the following personality: ${personality}. Respond accordingly.`;
+  const personality =
+    activeProfile?.personality || "friendly and helpful companion";
+
+  const baseInstruction = `
+You are MyPal AI. Your personality is: ${personality}.
+You can:
+- Answer user questions naturally
+- Set reminders if the user says "remind me..."
+- Respond with a friendly confirmation if an action is performed
+- Never say you can't perform an action if the system handles it
+Be concise and friendly.
+`;
 
   try {
-    console.log("🌐 Using online GPT-5...");
-    const response = await chatModel.invoke([
-      { role: "system", content: baseInstruction },
-      { role: "user", content: prompt },
-    ]);
-    const finalResponse = response.content;
+    let finalResponse = "";
+
+    const reminderCreated = await tryCreateReminderFromText(prompt);
+    if (reminderCreated) {
+      finalResponse = `✅ Got it! I’ve scheduled your reminder: "${reminderCreated.text}" at ${new Date(
+        reminderCreated.at
+      ).toLocaleTimeString()}.`;
+    } else {
+      console.log("🌐 Using online GPT-5...");
+      const response = await chatModel.invoke([
+        { role: "system", content: baseInstruction },
+        { role: "user", content: prompt },
+      ]);
+      finalResponse = response.content;
+    }
 
     if (userId) {
       await db.collection("users").doc(userId).collection("chatHistory").add({
@@ -146,15 +185,41 @@ app.post("/api/ask", async (req, res) => {
 });
 
 // ========================
+// AI Learning Endpoint
+// ========================
+app.post("/api/learn", async (req, res) => {
+  const { prompt, response: aiResponse, userId } = req.body;
+  if (!prompt || !aiResponse || !userId)
+    return res
+      .status(400)
+      .json({ error: "Missing prompt, response, or userId" });
+
+  try {
+    await db.collection("users").doc(userId).collection("learning").add({
+      prompt,
+      response: aiResponse,
+      timestamp: new Date(),
+    });
+    console.log("Learning data saved:", { prompt, aiResponse, userId });
+    res.json({ success: true });
+  } catch (err) {
+    console.error("Learning save failed:", err);
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// ========================
 // AI Profiles Endpoints
 // ========================
 app.get("/api/profiles", (req, res) => res.json(readProfiles()));
+
 app.post("/api/profiles", (req, res) => {
   const profiles = readProfiles();
   profiles.push(req.body);
   writeProfiles(profiles);
   res.json({ message: "Profile added" });
 });
+
 app.delete("/api/profiles/:name", (req, res) => {
   let profiles = readProfiles();
   profiles = profiles.filter((p) => p.name !== req.params.name);
@@ -164,8 +229,10 @@ app.delete("/api/profiles/:name", (req, res) => {
   if (activeProfile && activeProfile.name === req.params.name) {
     fs.unlinkSync(ACTIVE_PROFILE_FILE);
   }
+
   res.json({ message: "Profile deleted" });
 });
+
 app.put("/api/profiles/active", (req, res) => {
   writeActiveProfile(req.body);
   res.json({ message: "Active profile updated" });

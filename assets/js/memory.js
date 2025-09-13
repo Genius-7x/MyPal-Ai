@@ -1,21 +1,54 @@
 // memory.js
+const STORAGE_KEY = "mypal_chats";
 
-// Save user memory to localStorage
-function saveMemory(key, value) {
-  localStorage.setItem(`mypal_${key}`, JSON.stringify(value));
+// Save chat/messages to localStorage
+export function saveMemory(chatName, messages) {
+    if (!chatName) return;
+    try {
+        const storedChats = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        storedChats[chatName] = storedChats[chatName] || {};
+        storedChats[chatName].messages = messages;
+        storedChats[chatName].pinned = storedChats[chatName].pinned || false;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(storedChats));
+    } catch (err) {
+        console.error("saveMemory error:", err);
+    }
 }
 
-// Load user memory from localStorage
-function loadMemory(key) {
-  const data = localStorage.getItem(`mypal_${key}`);
-  return data ? JSON.parse(data) : null;
+// Load chat/messages from localStorage
+export function loadMemory(chatName) {
+    try {
+        const storedChats = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        return storedChats[chatName]?.messages || [];
+    } catch {
+        return [];
+    }
 }
 
-// Clear specific memory key
-function clearMemory(key) {
-  localStorage.removeItem(`mypal_${key}`);
+// Remove a specific chat
+export function clearMemory(chatName) {
+    try {
+        const storedChats = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        delete storedChats[chatName];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(storedChats));
+    } catch (err) {
+        console.error("clearMemory error:", err);
+    }
 }
 
-// Example usage:
-// saveMemory("username", "Oreoluwa");
-// const name = loadMemory("username");
+// Get all saved chats
+export function getAllChats() {
+    try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    } catch {
+        return {};
+    }
+}
+
+// Toggle pin/unpin a chat
+export function togglePinMemory(chatName) {
+    const storedChats = getAllChats();
+    if (!storedChats[chatName]) return;
+    storedChats[chatName].pinned = !storedChats[chatName].pinned;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(storedChats));
+}

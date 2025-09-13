@@ -382,11 +382,10 @@ header p {
     scroll-behavior: smooth;
 }
 
-/*
-* The mobile styles are completely rewritten to be more robust.
-* 1. The main sidebar is now hidden by default on mobile via transform.
-* 2. The mobile-only toggle button is shown and correctly positioned.
-* 3. The desktop-only menu button is hidden.
+/* * The mobile styles are completely rewritten to be more robust. 
+* 1. The main sidebar is now hidden by default on mobile via transform. 
+* 2. The mobile-only toggle button is shown and correctly positioned. 
+* 3. The desktop-only menu button is hidden. 
 */
 @media (max-width: 768px) {
     .main-container {
@@ -436,6 +435,56 @@ header p {
         width: auto;
     }
 }
+/* New CSS for the three-dots dropdown */
+/* Hide chat actions by default */
+.chat-actions {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    right: 10px;
+    top: 35px;
+    background: #222;
+    border: 1px solid #333;
+    border-radius: 6px;
+    padding: 6px;
+    z-index: 2000;
+}
+/* Each action button styled like a dropdown item */
+.chat-actions button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #00ffc3;
+    font-size: 0.9rem;
+    padding: 5px 8px;
+    text-align: left;
+    width: 100%;
+}
+.chat-actions button:hover {
+    background: #333;
+}
+/* Three-dots button */
+.chat-menu-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    color: #ccc;
+    cursor: pointer;
+}
+.chat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #2a2a2a;
+    margin: 6px 10px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: background 0.2s;
+    position: relative; /* Added to make the dropdown position relative to the item */
+}
+.chat-item:hover {
+    background: #3a3a3a;
+}
 </style>
 </head>
 
@@ -459,18 +508,25 @@ header p {
                 <div class="recent-section">
                     <h2>Recent</h2>
                     <div class="chat-history-content" id="chat-history-list">
-                        <a href="#">Coding Help</a>
-                        <a href="#">Story Idea</a>
-                        <a href="#">Budget Planning</a>
+                        <div class="chat-item" data-chat-id="chat_1">
+                            <a href="#">Coding Help</a>
+                            <button class="chat-menu-btn">⋮</button>
+                            <div class="chat-actions">
+                                <button class="rename-btn">Rename</button>
+                                <button class="pin-btn">Pin</button>
+                                <button class="delete-btn">Delete</button>
+                                <button class="share-btn">Share</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
             
             <div class="sidebar-bottom">
-                 <a href="#" class="bottom-link">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.39a2 2 0 0 0 .73 2.73l.15.08a2 2 0 0 1 1 1.73v.55a2 2 0 0 1-1 1.73l-.15.08a2 2 0 0 0-.73 2.73l.22.39a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73v.18a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.73v-.55a2 2 0 0 1 1-1.73l.15-.08a2 2 0 0 0 .73-2.73l-.22-.39a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
-                    <span>Settings & help</span>
-                 </a>
+                     <a href="#" class="bottom-link">
+                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.39a2 2 0 0 0 .73 2.73l.15.08a2 2 0 0 1 1 1.73v.55a2 2 0 0 1-1 1.73l-.15.08a2 2 0 0 0-.73 2.73l.22.39a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73v.18a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.73v-.55a2 2 0 0 1 1-1.73l.15-.08a2 2 0 0 0 .73-2.73l-.22-.39a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                     <span>Settings & help</span>
+                     </a>
             </div>
         </aside>
 
@@ -611,5 +667,113 @@ header p {
             if (e.key === "myPalAICurrentProfile") updateAIProfile();
         });
     </script>
+    
+    <script type="module">
+        import { getAllChats, saveMemory, clearMemory } from "./assets/js/memory.js";
+
+        const chatList = document.getElementById("chat-history-list");
+
+        // Load existing chats
+        function renderChats() {
+            chatList.innerHTML = "";
+            const chats = getAllChats();
+
+            // Check if there are chats to render
+            if (Object.keys(chats).length === 0) {
+                const noChatsMessage = document.createElement("div");
+                noChatsMessage.innerHTML = "<p style='text-align: center; color: #777; font-size: 0.9em; margin-top: 20px;'>No chat history yet.</p>";
+                chatList.appendChild(noChatsMessage);
+                return;
+            }
+
+            Object.keys(chats).forEach(chatId => {
+                const div = document.createElement("div");
+                div.className = "chat-item";
+                div.dataset.chatId = chatId;
+
+                div.innerHTML = `
+                    <a href="#">${chatId}</a>
+                    <button class="chat-menu-btn">⋮</button>
+                    <div class="chat-actions">
+                        <button class="rename-btn">Rename</button>
+                        <button class="pin-btn">Pin</button>
+                        <button class="share-btn">Share</button>
+                        <button class="delete-btn">Delete</button>
+                        </div>
+                `;
+
+                // Toggle menu
+                const menuBtn = div.querySelector(".chat-menu-btn");
+                const actions = div.querySelector(".chat-actions");
+
+                menuBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    // Close all other menus first
+                    document.querySelectorAll(".chat-actions").forEach(menu => {
+                        if (menu !== actions) menu.style.display = "none";
+                    });
+                    // Toggle this one
+                    actions.style.display = actions.style.display === "flex" ? "none" : "flex";
+                };
+                
+                // Close menu when clicking outside
+                document.addEventListener("click", () => {
+                    actions.style.display = "none";
+                });
+
+
+                // Rename 
+                div.querySelector(".rename-btn").onclick = () => {
+                    const newName = prompt("Enter new chat name:", chatId);
+                    if (newName && newName !== chatId) {
+                        const chats = getAllChats();
+                        chats[newName] = chats[chatId];
+                        delete chats[chatId];
+                        localStorage.setItem("mypal_chats", JSON.stringify(chats));
+                        renderChats();
+                    }
+                };
+
+                // Pin
+                div.querySelector(".pin-btn").onclick = () => {
+                    const pinned = JSON.parse(localStorage.getItem("pinnedChats") || "[]");
+                    if (!pinned.includes(chatId)) pinned.unshift(chatId);
+                    localStorage.setItem("pinnedChats", JSON.stringify(pinned));
+                    alert("Chat pinned!");
+                };
+
+                // Delete
+                div.querySelector(".delete-btn").onclick = () => {
+                    if (confirm("Delete this chat?")) {
+                        clearMemory(chatId);
+                        renderChats();
+                    }
+                };
+
+                // Share
+                div.querySelector(".share-btn").onclick = () => {
+                    const shareUrl = `${window.location.origin}/results.html?chat=${encodeURIComponent(chatId)}`;
+                    navigator.clipboard.writeText(shareUrl).then(() => {
+                        alert("Share link copied to clipboard!");
+                    });
+                };
+
+                chatList.appendChild(div);
+            });
+        }
+
+        renderChats();
+    </script>
+    
+    <script type="module">
+        import { initNewChat } from "./assets/js/new-chat.js";
+        import { initSaveChat } from "./assets/js/save-chat.js";
+
+        document.addEventListener("DOMContentLoaded", () => {
+            initNewChat();
+            initSaveChat();
+        });
+    </script>
+
 </body>
 </html>
